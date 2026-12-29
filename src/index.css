@@ -1,0 +1,1147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Tycoon Meadow (Light) — Warm sage-ivory canvas, forest-slate ink, viridian command headers & burnished amber trim */
+  :root {
+    --bg-canvas: #f4faf7;
+    --bg-window-top: #ffffff;
+    --bg-window-bottom: #e8f4ee;
+    --bg-header-top: #0f5149;
+    --bg-header-bottom: #0a3833;
+    --bg-panel: #fbfefd;
+    --bg-panel-muted: #e6f2ec;
+    --bg-hover: #d4eae0;
+    --bg-input: #ffffff;
+    --border-outer: #0f5149;
+    --border-inner: #92590c;
+    --border-subtle: #9ec4b6;
+    --border-input: #5c8276;
+    --ink-primary: #0e2421;
+    --ink-secondary: #22443e;
+    --ink-muted: #2f4f4a;
+    --ink-on-drake: #f0fdf9;
+    --accent-emerald: #0b5d50;
+    --accent-crystal: #854d0e;
+    --accent-crimson: #be123c;
+    --world-1: #065f46;
+    --world-1-bg: #d1fae5;
+    --world-2: #8a3b08;
+    --world-2-bg: #ffedd5;
+    --world-3: #075985;
+    --world-3-bg: #e0f2fe;
+    --world-rift: #9f1239;
+    --world-rift-bg: #ffe4e6;
+    --school-white: #7c4a03;
+    --school-white-bg: #fef3c7;
+    --school-black: #5b21b6;
+    --school-black-bg: #ede9fe;
+    --school-time: #075985;
+    --school-time-bg: #e0f2fe;
+    --school-summon: #065f46;
+    --school-summon-bg: #d1fae5;
+    --school-blue: #1d4ed8;
+    --school-blue-bg: #dbeafe;
+    --school-song: #9f1239;
+    --school-song-bg: #ffe4e6;
+    --crystal-starter: #334155;
+    --crystal-starter-bg: #e2e8f0;
+    --crystal-wind: #065f46;
+    --crystal-wind-bg: #d1fae5;
+    --crystal-water: #075985;
+    --crystal-water-bg: #e0f2fe;
+    --crystal-fire: #9a3412;
+    --crystal-fire-bg: #ffedd5;
+    --crystal-earth: #7c4a03;
+    --crystal-earth-bg: #fef3c7;
+    --crystal-mime: #5b21b6;
+    --crystal-mime-bg: #ede9fe;
+    --focus-ring: #0f5149;
+    --window-shadow: 0 10px 26px -10px rgba(10, 56, 51, 0.2);
+  }
+
+  /* Wind Drake Night (Dark, default) — Pine-teal abyss, viridian command headers, emerald & crystal-shard gold frames */
+  .dark {
+    --bg-canvas: #071a1c;
+    --bg-window-top: #0f2e32;
+    --bg-window-bottom: #092023;
+    --bg-header-top: #0f4c46;
+    --bg-header-bottom: #082d2d;
+    --bg-panel: #0c2629;
+    --bg-panel-muted: #081c1f;
+    --bg-hover: #143d41;
+    --bg-input: #051315;
+    --border-outer: #34d399;
+    --border-inner: #d49e1f;
+    --border-subtle: rgba(110, 231, 183, 0.26);
+    --border-input: rgba(110, 231, 183, 0.45);
+    --ink-primary: #f0fdf9;
+    --ink-secondary: #bde5dc;
+    --ink-muted: #93cec2;
+    --ink-on-drake: #f0fdf9;
+    --accent-emerald: #5eead4;
+    --accent-crystal: #fbbf24;
+    --accent-crimson: #fda4af;
+    --world-1: #6ee7b7;
+    --world-1-bg: rgba(16, 185, 129, 0.22);
+    --world-2: #fdba74;
+    --world-2-bg: rgba(234, 88, 12, 0.24);
+    --world-3: #7dd3fc;
+    --world-3-bg: rgba(14, 165, 233, 0.22);
+    --world-rift: #fda4af;
+    --world-rift-bg: rgba(244, 63, 94, 0.24);
+    --school-white: #fde68a;
+    --school-white-bg: rgba(251, 191, 36, 0.22);
+    --school-black: #d8b4fe;
+    --school-black-bg: rgba(168, 85, 247, 0.24);
+    --school-time: #7dd3fc;
+    --school-time-bg: rgba(14, 165, 233, 0.24);
+    --school-summon: #6ee7b7;
+    --school-summon-bg: rgba(16, 185, 129, 0.22);
+    --school-blue: #93c5fd;
+    --school-blue-bg: rgba(59, 130, 246, 0.26);
+    --school-song: #fda4af;
+    --school-song-bg: rgba(244, 63, 94, 0.24);
+    --crystal-starter: #e2e8f0;
+    --crystal-starter-bg: rgba(148, 163, 184, 0.24);
+    --crystal-wind: #6ee7b7;
+    --crystal-wind-bg: rgba(16, 185, 129, 0.22);
+    --crystal-water: #7dd3fc;
+    --crystal-water-bg: rgba(14, 165, 233, 0.24);
+    --crystal-fire: #fdba74;
+    --crystal-fire-bg: rgba(234, 88, 12, 0.24);
+    --crystal-earth: #fde68a;
+    --crystal-earth-bg: rgba(217, 119, 6, 0.24);
+    --crystal-mime: #d8b4fe;
+    --crystal-mime-bg: rgba(168, 85, 247, 0.24);
+    --focus-ring: #fbbf24;
+    --window-shadow: 0 18px 42px -14px rgba(2, 12, 14, 0.9);
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(15, 81, 73, 0.1), transparent 46%),
+      radial-gradient(circle at 88% 8%, rgba(146, 89, 12, 0.11), transparent 36%);
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 14% 0%, rgba(16, 185, 129, 0.22), transparent 46%),
+      radial-gradient(circle at 86% 8%, rgba(251, 191, 36, 0.12), transparent 32%),
+      radial-gradient(circle at 50% 100%, rgba(15, 76, 70, 0.48), transparent 55%);
+  }
+
+  body.ff5-scroll-locked {
+    overflow: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.015em;
+  }
+
+  code,
+  kbd,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Wind Drake & Four-Crystal Command Window */
+  .ff5-window {
+    background: linear-gradient(180deg, var(--bg-window-top) 0%, var(--bg-window-bottom) 100%);
+    border: 2px solid var(--border-outer);
+    box-shadow:
+      inset 0 0 0 2px var(--border-inner),
+      var(--window-shadow);
+    border-radius: 0.5rem;
+    color: var(--ink-primary);
+  }
+
+  .ff5-window-header {
+    background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
+    color: var(--ink-on-drake);
+    border-bottom: 2px solid var(--border-inner);
+    border-top-left-radius: 0.35rem;
+    border-top-right-radius: 0.35rem;
+  }
+
+  .ff5-drake-bar {
+    background: linear-gradient(180deg, #0f4c46 0%, #082d2d 100%);
+    color: #f0fdf9;
+    border-bottom: 2px solid #fbbf24;
+    box-shadow: 0 6px 24px -8px rgba(4, 18, 20, 0.85);
+  }
+
+  .ff5-panel {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff5-panel-muted {
+    background-color: var(--bg-panel-muted);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+  }
+
+  .ff5-divider {
+    border-color: var(--border-subtle);
+  }
+
+  /* Buttons */
+  .ff5-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-panel);
+    color: var(--ink-primary);
+    transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    cursor: pointer;
+  }
+
+  .ff5-btn:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    border-color: var(--border-outer);
+  }
+
+  .ff5-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Crystal-Shard Gold Primary CTA */
+  .ff5-btn-primary {
+    background: linear-gradient(180deg, #fde68a 0%, #fbbf24 100%);
+    border: 1px solid #92590c;
+    color: #071a1c;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  }
+
+  .ff5-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #fef08a 0%, #fcd34d 100%);
+    border-color: #713f12;
+    color: #041214;
+  }
+
+  /* Viridian Active Filter / Secondary CTA */
+  .ff5-btn-viridian {
+    background: linear-gradient(180deg, #115e59 0%, #0a3833 100%);
+    border: 1px solid #34d399;
+    color: #f0fdf9;
+  }
+
+  .ff5-btn-viridian:hover:not(:disabled) {
+    background: linear-gradient(180deg, #14736c 0%, #0d4a44 100%);
+    border-color: #fbbf24;
+  }
+
+  .ff5-btn-emerald {
+    background: linear-gradient(180deg, #047857 0%, #065f46 100%);
+    border: 1px solid #6ee7b7;
+    color: #ffffff;
+  }
+
+  .ff5-btn-emerald:hover:not(:disabled) {
+    background: linear-gradient(180deg, #065f46 0%, #064e3b 100%);
+  }
+
+  .ff5-btn-danger {
+    background-color: #9f1239;
+    border: 1px solid #fda4af;
+    color: #ffffff;
+  }
+
+  .ff5-btn-danger:hover:not(:disabled) {
+    background-color: #be123c;
+  }
+
+  /* Top-rail controls on always-viridian Wind Drake command bar & headers */
+  .ff5-rail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.7rem;
+    border-radius: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #f0fdf9;
+    background-color: rgba(7, 26, 28, 0.68);
+    border: 1px solid rgba(52, 211, 153, 0.55);
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ff5-rail-btn:hover:not(:disabled) {
+    background-color: rgba(17, 94, 89, 0.92);
+    border-color: #fbbf24;
+  }
+
+  .ff5-rail-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .ff5-rail-btn-active {
+    background-color: rgba(251, 191, 36, 0.22);
+    border-color: #fbbf24;
+    color: #fef08a;
+  }
+
+  /* High-contrast inline spoiler reveal button */
+  .ff5-spoiler-btn {
+    border: 1px solid rgba(146, 89, 12, 0.72);
+    background-color: #fef3c7;
+    color: #3f2204;
+    transition: background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff5-spoiler-btn:hover {
+    background-color: #fde68a;
+    border-color: #713f12;
+  }
+
+  .dark .ff5-spoiler-btn {
+    border-color: rgba(251, 191, 36, 0.72);
+    background-color: rgba(251, 191, 36, 0.16);
+    color: #fef08a;
+  }
+
+  .dark .ff5-spoiler-btn:hover {
+    background-color: rgba(251, 191, 36, 0.28);
+    border-color: #fef08a;
+  }
+
+  .ff5-window-header .ff5-spoiler-btn {
+    border-color: rgba(251, 191, 36, 0.82);
+    background-color: rgba(7, 26, 28, 0.68);
+    color: #fef08a;
+  }
+
+  .ff5-window-header .ff5-spoiler-btn:hover {
+    background-color: rgba(7, 26, 28, 0.88);
+    border-color: #fef08a;
+  }
+
+  /* Form controls */
+  .ff5-input {
+    width: 100%;
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    transition: border-color 140ms ease;
+  }
+
+  .ff5-input::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .ff5-input:focus {
+    border-color: var(--focus-ring);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  .ff5-select {
+    border-radius: 0.4rem;
+    border: 1px solid var(--border-input);
+    background-color: var(--bg-input);
+    color: var(--ink-primary);
+    padding: 0.45rem 0.7rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  /* Sidebar command menu items */
+  .ff5-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    width: 100%;
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    border: 1px solid transparent;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    cursor: pointer;
+  }
+
+  .ff5-nav-item:hover {
+    background-color: var(--bg-hover);
+    color: var(--ink-primary);
+    border-color: var(--border-subtle);
+  }
+
+  .ff5-nav-item-active {
+    background: linear-gradient(90deg, rgba(15, 81, 73, 0.14) 0%, rgba(146, 89, 12, 0.16) 100%);
+    border-color: #0f5149;
+    color: var(--ink-primary);
+  }
+
+  .dark .ff5-nav-item-active {
+    background: linear-gradient(90deg, rgba(52, 211, 153, 0.22) 0%, rgba(15, 76, 70, 0.65) 100%);
+    border-color: #fbbf24;
+    color: #f0fdf9;
+  }
+
+  /* Text utilities backed by Wind Drake variables */
+  .text-ink {
+    color: var(--ink-primary);
+  }
+
+  .text-ink-secondary {
+    color: var(--ink-secondary);
+  }
+
+  .text-ink-muted {
+    color: var(--ink-muted);
+  }
+
+  .text-drake {
+    color: var(--accent-emerald);
+  }
+
+  .text-crystal {
+    color: var(--accent-crystal);
+  }
+
+  /* Native <progress> meters — ZERO inline width styles */
+  .ff5-progress {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 0.625rem;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-panel-muted);
+  }
+
+  .ff5-progress-sm {
+    height: 0.45rem;
+  }
+
+  .ff5-progress::-webkit-progress-bar {
+    background-color: var(--bg-panel-muted);
+    border-radius: 9999px;
+  }
+
+  .ff5-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #0d9488 0%, #34d399 100%);
+    border-radius: 9999px;
+    transition: width 220ms ease;
+  }
+
+  .ff5-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #0d9488 0%, #34d399 100%);
+    border-radius: 9999px;
+  }
+
+  .ff5-progress-drake::-webkit-progress-value {
+    background: linear-gradient(90deg, #10b981 0%, #fbbf24 100%);
+  }
+
+  .ff5-progress-drake::-moz-progress-bar {
+    background: linear-gradient(90deg, #10b981 0%, #fbbf24 100%);
+  }
+
+  .ff5-progress-crystal::-webkit-progress-value {
+    background: linear-gradient(90deg, #b45309 0%, #fcd34d 100%);
+  }
+
+  .ff5-progress-crystal::-moz-progress-bar {
+    background: linear-gradient(90deg, #b45309 0%, #fcd34d 100%);
+  }
+
+  .ff5-progress-emerald::-webkit-progress-value {
+    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+  }
+
+  .ff5-progress-emerald::-moz-progress-bar {
+    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+  }
+
+  .ff5-progress-sky::-webkit-progress-value {
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+  }
+
+  .ff5-progress-sky::-moz-progress-bar {
+    background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%);
+  }
+
+  .ff5-progress-crimson::-webkit-progress-value {
+    background: linear-gradient(90deg, #be123c 0%, #fb7185 100%);
+  }
+
+  .ff5-progress-crimson::-moz-progress-bar {
+    background: linear-gradient(90deg, #be123c 0%, #fb7185 100%);
+  }
+
+  .ff5-progress-header {
+    background-color: rgba(7, 26, 28, 0.78);
+    border-color: rgba(251, 191, 36, 0.45);
+  }
+
+  .ff5-progress-header::-webkit-progress-bar {
+    background-color: rgba(7, 26, 28, 0.78);
+  }
+
+  /* World, Magic School & Crystal Pills */
+  .ff5-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.3;
+    border: 1px solid currentColor;
+  }
+
+  .world-1 {
+    color: var(--world-1);
+    background-color: var(--world-1-bg);
+  }
+
+  .world-2 {
+    color: var(--world-2);
+    background-color: var(--world-2-bg);
+  }
+
+  .world-3 {
+    color: var(--world-3);
+    background-color: var(--world-3-bg);
+  }
+
+  .world-rift {
+    color: var(--world-rift);
+    background-color: var(--world-rift-bg);
+  }
+
+  .school-white {
+    color: var(--school-white);
+    background-color: var(--school-white-bg);
+  }
+
+  .school-black {
+    color: var(--school-black);
+    background-color: var(--school-black-bg);
+  }
+
+  .school-time {
+    color: var(--school-time);
+    background-color: var(--school-time-bg);
+  }
+
+  .school-summon {
+    color: var(--school-summon);
+    background-color: var(--school-summon-bg);
+  }
+
+  .school-blue {
+    color: var(--school-blue);
+    background-color: var(--school-blue-bg);
+  }
+
+  .school-song {
+    color: var(--school-song);
+    background-color: var(--school-song-bg);
+  }
+
+  .crystal-starter {
+    color: var(--crystal-starter);
+    background-color: var(--crystal-starter-bg);
+  }
+
+  .crystal-wind {
+    color: var(--crystal-wind);
+    background-color: var(--crystal-wind-bg);
+  }
+
+  .crystal-water {
+    color: var(--crystal-water);
+    background-color: var(--crystal-water-bg);
+  }
+
+  .crystal-fire {
+    color: var(--crystal-fire);
+    background-color: var(--crystal-fire-bg);
+  }
+
+  .crystal-earth {
+    color: var(--crystal-earth);
+    background-color: var(--crystal-earth-bg);
+  }
+
+  .crystal-mime {
+    color: var(--crystal-mime);
+    background-color: var(--crystal-mime-bg);
+  }
+
+  .ff5-window-header .ff5-pill {
+    background-color: rgba(7, 26, 28, 0.84);
+  }
+
+  .ff5-window-header .world-1 {
+    color: #6ee7b7;
+  }
+
+  .ff5-window-header .world-2 {
+    color: #fdba74;
+  }
+
+  .ff5-window-header .world-3 {
+    color: #7dd3fc;
+  }
+
+  .ff5-window-header .world-rift {
+    color: #fda4af;
+  }
+
+  /* Recovery Status Badges */
+  .recovery-missable {
+    color: #9f1239;
+    background-color: #ffe4e6;
+    border-color: #e11d48;
+  }
+
+  .dark .recovery-missable {
+    color: #fda4af;
+    background-color: rgba(225, 29, 72, 0.25);
+    border-color: rgba(251, 113, 133, 0.65);
+  }
+
+  .recovery-cutoff {
+    color: #7c4a03;
+    background-color: #fef3c7;
+    border-color: #d97706;
+  }
+
+  .dark .recovery-cutoff {
+    color: #fde68a;
+    background-color: rgba(217, 119, 6, 0.24);
+    border-color: rgba(251, 191, 36, 0.62);
+  }
+
+  .recovery-revisitable {
+    color: #065f46;
+    background-color: #d1fae5;
+    border-color: #059669;
+  }
+
+  .dark .recovery-revisitable {
+    color: #6ee7b7;
+    background-color: rgba(16, 185, 129, 0.22);
+    border-color: rgba(52, 211, 153, 0.58);
+  }
+
+  .recovery-gba {
+    color: #5b21b6;
+    background-color: #ede9fe;
+    border-color: #7c3aed;
+  }
+
+  .dark .recovery-gba {
+    color: #d8b4fe;
+    background-color: rgba(139, 92, 246, 0.24);
+    border-color: rgba(216, 180, 254, 0.58);
+  }
+
+  /* Gate & Warning Shells */
+  .ff5-gate-pending {
+    border: 2px solid #b45309;
+    background-color: #fffbeb;
+    color: #0e2421;
+  }
+
+  .dark .ff5-gate-pending {
+    border-color: #fbbf24;
+    background-color: rgba(120, 53, 15, 0.28);
+    color: #f0fdf9;
+  }
+
+  .ff5-gate-ponr {
+    border: 2px solid #be123c;
+    background-color: #fff1f2;
+    color: #0e2421;
+  }
+
+  .dark .ff5-gate-ponr {
+    border-color: #fb7185;
+    background-color: rgba(136, 19, 55, 0.34);
+    color: #f0fdf9;
+  }
+
+  .ff5-gate-safe {
+    border: 2px solid #059669;
+    background-color: #ecfdf5;
+    color: #0e2421;
+  }
+
+  .dark .ff5-gate-safe {
+    border-color: #34d399;
+    background-color: rgba(6, 78, 59, 0.34);
+    color: #f0fdf9;
+  }
+
+  .ff5-ponr-banner {
+    border: 2px solid #be123c;
+    background: linear-gradient(90deg, #ffe4e6 0%, #fff1f2 100%);
+    color: #4c0519;
+  }
+
+  .dark .ff5-ponr-banner {
+    border-color: #fb7185;
+    background: linear-gradient(90deg, rgba(136, 19, 55, 0.48) 0%, rgba(127, 29, 29, 0.34) 100%);
+    color: #ffe4e6;
+  }
+
+  .ff5-drake-banner {
+    border: 1.5px solid #0f5149;
+    background-color: #dff5eb;
+    color: #0e2421;
+  }
+
+  .dark .ff5-drake-banner {
+    border-color: rgba(52, 211, 153, 0.62);
+    background-color: rgba(15, 76, 70, 0.42);
+    color: #f0fdf9;
+  }
+
+  /* Boss quick card accent */
+  .ff5-boss-card {
+    border: 1.5px solid #0f5149;
+    background: linear-gradient(180deg, #f8fdfb 0%, #e4f3ec 100%);
+  }
+
+  .dark .ff5-boss-card {
+    border-color: rgba(251, 191, 36, 0.52);
+    background: linear-gradient(180deg, rgba(15, 76, 70, 0.48) 0%, rgba(7, 26, 28, 0.88) 100%);
+  }
+
+  /* Collapsible <details> styling */
+  .ff5-details {
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.45rem;
+    background-color: var(--bg-panel-muted);
+    overflow: hidden;
+  }
+
+  .ff5-details > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.6rem 0.85rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    user-select: none;
+  }
+
+  .ff5-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ff5-details > summary:hover {
+    background-color: var(--bg-hover);
+  }
+
+  .ff5-details > summary:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  .ff5-details[open] > summary {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .ff5-details-chevron {
+    transition: transform 160ms ease;
+  }
+
+  .ff5-details[open] .ff5-details-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Modal backdrop */
+  .ff5-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(4, 16, 18, 0.82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  /* Jump target pulse */
+  @keyframes ff5TargetFlash {
+    0% {
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.88);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(251, 191, 36, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+    }
+  }
+
+  .ff5-target-highlight {
+    animation: ff5TargetFlash 1.4s ease-out 2;
+    border-color: #fbbf24;
+  }
+
+  /* Bespoke Wind Drake & Four-Crystal SVG Theme-Adaptive Classes */
+  .svg-bg-plate {
+    fill: #e8f4ee;
+    stroke: #0f5149;
+  }
+
+  .dark .svg-bg-plate {
+    fill: #071a1c;
+    stroke: #34d399;
+  }
+
+  .svg-bg-inner {
+    fill: #fbfefd;
+    stroke: #92590c;
+  }
+
+  .dark .svg-bg-inner {
+    fill: #0b2326;
+    stroke: #d49e1f;
+  }
+
+  .svg-title {
+    fill: #0e2421;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+  }
+
+  .dark .svg-title {
+    fill: #f0fdf9;
+  }
+
+  .svg-subtitle {
+    fill: #2f4f4a;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500;
+  }
+
+  .dark .svg-subtitle {
+    fill: #a5d8cb;
+  }
+
+  .svg-label {
+    fill: #0e2421;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+  }
+
+  .dark .svg-label {
+    fill: #f0fdf9;
+  }
+
+  .svg-mono {
+    fill: #0b5d50;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 600;
+  }
+
+  .dark .svg-mono {
+    fill: #fcd34d;
+  }
+
+  .svg-route-line {
+    stroke: #0f5149;
+    fill: none;
+  }
+
+  .dark .svg-route-line {
+    stroke: #34d399;
+  }
+
+  .svg-route-branch {
+    stroke: #92590c;
+    fill: none;
+  }
+
+  .dark .svg-route-branch {
+    stroke: #fbbf24;
+  }
+
+  .svg-accent-stroke {
+    stroke: #9ec4b6;
+  }
+
+  .dark .svg-accent-stroke {
+    stroke: rgba(110, 231, 183, 0.34);
+  }
+
+  .svg-tier-band {
+    fill: #edf7f2;
+    stroke: #9ec4b6;
+  }
+
+  .dark .svg-tier-band {
+    fill: #103034;
+    stroke: rgba(110, 231, 183, 0.35);
+  }
+
+  .svg-node-box {
+    fill: #ffffff;
+    stroke: #0f5149;
+    transition: fill 140ms ease, stroke 140ms ease;
+  }
+
+  .dark .svg-node-box {
+    fill: #103034;
+    stroke: #2dd4bf;
+  }
+
+  .svg-node-done {
+    fill: #d1fae5;
+    stroke: #059669;
+  }
+
+  .dark .svg-node-done {
+    fill: rgba(6, 95, 70, 0.5);
+    stroke: #34d399;
+  }
+
+  .svg-node-active {
+    fill: #fef3c7;
+    stroke: #92590c;
+  }
+
+  .dark .svg-node-active {
+    fill: rgba(251, 191, 36, 0.22);
+    stroke: #fbbf24;
+  }
+
+  .svg-node-ponr {
+    fill: #fff1f2;
+    stroke: #be123c;
+  }
+
+  .dark .svg-node-ponr {
+    fill: rgba(136, 19, 55, 0.42);
+    stroke: #fb7185;
+  }
+
+  .svg-ponr-badge {
+    fill: #be123c;
+  }
+
+  .dark .svg-ponr-badge {
+    fill: #fb7185;
+  }
+
+  .svg-ponr-text {
+    fill: #ffffff;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+  }
+
+  .dark .svg-ponr-text {
+    fill: #071a1c;
+  }
+
+  .svg-node-btn {
+    cursor: pointer;
+  }
+
+  .svg-node-btn:hover .svg-node-box,
+  .svg-node-btn:focus-visible .svg-node-box,
+  .svg-node-btn:hover .svg-row-plate,
+  .svg-node-btn:focus-visible .svg-row-plate {
+    stroke: #92590c;
+    stroke-width: 2.4;
+  }
+
+  .dark .svg-node-btn:hover .svg-node-box,
+  .dark .svg-node-btn:focus-visible .svg-node-box,
+  .dark .svg-node-btn:hover .svg-row-plate,
+  .dark .svg-node-btn:focus-visible .svg-row-plate {
+    stroke: #fef08a;
+    stroke-width: 2.4;
+  }
+
+  /* World & Crystal Orbs in SVGs */
+  .svg-world-1 {
+    fill: #10b981;
+  }
+
+  .svg-world-2 {
+    fill: #f97316;
+  }
+
+  .svg-world-3 {
+    fill: #0284c7;
+  }
+
+  .dark .svg-world-3 {
+    fill: #38bdf8;
+  }
+
+  .svg-world-rift {
+    fill: #e11d48;
+  }
+
+  .dark .svg-world-rift {
+    fill: #fb7185;
+  }
+
+  .svg-crystal-starter {
+    fill: #475569;
+  }
+
+  .dark .svg-crystal-starter {
+    fill: #cbd5e1;
+  }
+
+  .svg-crystal-wind {
+    fill: #059669;
+  }
+
+  .dark .svg-crystal-wind {
+    fill: #34d399;
+  }
+
+  .svg-crystal-water {
+    fill: #0284c7;
+  }
+
+  .dark .svg-crystal-water {
+    fill: #38bdf8;
+  }
+
+  .svg-crystal-fire {
+    fill: #ea580c;
+  }
+
+  .dark .svg-crystal-fire {
+    fill: #fb923c;
+  }
+
+  .svg-crystal-earth {
+    fill: #b45309;
+  }
+
+  .dark .svg-crystal-earth {
+    fill: #fbbf24;
+  }
+
+  .svg-crystal-mime {
+    fill: #6d28d9;
+  }
+
+  .dark .svg-crystal-mime {
+    fill: #c084fc;
+  }
+
+  /* High-contrast ABP meter bars in CrystalJobMatrixSchematic */
+  .svg-abp-track {
+    fill: #d4eae0;
+  }
+
+  .dark .svg-abp-track {
+    fill: #061618;
+  }
+
+  .svg-abp-fill {
+    fill: #0f5149;
+  }
+
+  .dark .svg-abp-fill {
+    fill: #34d399;
+  }
+
+  .svg-abp-fill-done {
+    fill: #059669;
+  }
+
+  .dark .svg-abp-fill-done {
+    fill: #fbbf24;
+  }
+
+  .svg-crystal-pill-bg {
+    fill: #0f5149;
+  }
+
+  .dark .svg-crystal-pill-bg {
+    fill: #115e59;
+  }
+
+  .svg-crystal-pill-text {
+    fill: #f0fdf9;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 700;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ff5-target-highlight {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

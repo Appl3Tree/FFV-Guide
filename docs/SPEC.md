@@ -12,7 +12,7 @@
 ## 2. Bespoke Verified Custom Inline SVGs (3)
 1. **`WindDrakeCrest.tsx`** — Wind Drake wings framing a 4-facet Crystal Prism (sanitized `useId()` `<defs>`).
 2. **`ThreeWorldsRouteSchematic.tsx`** (`<svg role="group">`) — Verified 24-stop 3-World + Interdimensional Rift PONR Schematic (World 1 → Karnak 10-Min Escape [PONR #1] → W1→W2 Meteor [PONR #2] → World 2 → Barrier Tower → Castle Exdeath 11F Empty Chest + Genji Helm [PONR #3] → World 3 → Fork Tower [PONR #4] → Interdimensional Rift [Omega, Shinryu, Genji Shield & Armor, Final Boss]).
-3. **`CrystalJobMatrixSchematic.tsx`** (`<svg role="group">`) — Interactive 22-Job Crystal Unlock & Freelancer/Mime Mastery Inheritance Matrix (Freelancer + Wind [6] + Water [5] + Fire [5] + Earth [4] + Mime [1], showing exact ABP totals summing to `12,583 ABP` for `Management Laborer`).
+3. **`CrystalJobMatrixSchematic.tsx`** (`<svg role="group">`) — Interactive 22-Job Crystal Unlock & Freelancer/Mime Mastery Inheritance Matrix (Freelancer + Wind [6] + Water [5] + Fire [5] + Earth [4] + Mime [1], showing exact ABP totals summing to `12,813 ABP` for `Management Laborer`).
 
 ## 3. Navigation & 7 Companion Views (`ActiveView` — Full Gate 0 GameFAQs Parity)
 1. `drakehub` — **Wind Drake Hub** (overall True 100% progress, Next PONR Cutoff card, Playstyle selector, Resume Focus Mode CTA, `ThreeWorldsRouteSchematic`, 4-Genji & 8-Piano & 12-Sealed-Weapons Watch, Edition toggle).

@@ -5,7 +5,7 @@ import { firebaseAuthOrigin } from './src/lib/firebaseAuthDomain';
 const EXPECTED_GUIDE_SLUG = 'ff5';
 
 export default defineConfig(({ command, mode }) => {
-  const env = loadEnv(mode, process.cwd(), '');
+  const env = loadEnv(mode, process.cwd(), 'VITE_');
   const isDev = command === 'serve';
   const safeAuthOrigin = firebaseAuthOrigin(env.VITE_FIREBASE_AUTH_DOMAIN ?? '');
   const configuredSlug = (env.VITE_GUIDE_SLUG ?? EXPECTED_GUIDE_SLUG).trim();

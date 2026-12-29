@@ -119,6 +119,7 @@ export interface WalkthroughStep {
   order: number;
   act: 1 | 2 | 3 | 4;
   actTitle: string;
+  spoilerActTitle?: string;
   worldTag: WorldTag;
   title: string;
   spoilerTitle?: string;
@@ -148,6 +149,7 @@ export interface WalkthroughStep {
 
 export interface BestiaryDrop {
   item: string;
+  spoilerItem?: string;
   kind: 'drop' | 'steal';
 }
 
@@ -181,6 +183,7 @@ export type ItemCatalogCategory = 'weapon' | 'armor' | 'accessory' | 'consumable
 export interface ItemEncyclopediaEntry {
   id: string;
   name: string;
+  spoilerName?: string;
   category: ItemCatalogCategory;
   subCategory: string;
   stats: string;
