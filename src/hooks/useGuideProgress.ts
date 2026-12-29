@@ -89,19 +89,29 @@ function readCloudSessionHint(): string | null {
 function writeCloudSessionHint(signedIn: boolean): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(CLOUD_SESSION_HINT_KEY, signedIn ? '1' : '0');
+    if (signedIn) {
+      window.localStorage.setItem(CLOUD_SESSION_HINT_KEY, '1');
+    } else {
+      window.localStorage.removeItem(CLOUD_SESSION_HINT_KEY);
+    }
   } catch {
     // Ignore restricted storage access
   }
 }
 
-function hasAnyScopedUidRecord(): boolean {
+function hasOriginAuthArtifactInLocalStorage(): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    const prefix = `${STORAGE_KEY}:uid:`;
     for (let i = 0; i < window.localStorage.length; i += 1) {
       const key = window.localStorage.key(i);
-      if (key && key.startsWith(prefix)) {
+      if (
+        key &&
+        (key.startsWith('firebase:authUser:') ||
+          key.includes(':uid:') ||
+          key.includes(':user:') ||
+          (key.endsWith('.cloudSessionHint.v1') &&
+            window.localStorage.getItem(key) === '1'))
+      ) {
         return true;
       }
     }
@@ -111,12 +121,23 @@ function hasAnyScopedUidRecord(): boolean {
   return false;
 }
 
-function shouldAutoBootFirebase(): boolean {
+async function shouldAutoBootFirebase(): Promise<boolean> {
   if (!firebaseEnabled) return false;
-  const hint = readCloudSessionHint();
-  if (hint === '1') return true;
-  if (hint === '0') return false;
-  return hasAnyScopedUidRecord();
+  if (readCloudSessionHint() === '1' || hasOriginAuthArtifactInLocalStorage()) {
+    return true;
+  }
+  if (typeof indexedDB !== 'undefined') {
+    if (typeof indexedDB.databases === 'function') {
+      try {
+        const dbs = await indexedDB.databases();
+        return dbs.some((db) => db?.name === 'firebaseLocalStorageDb');
+      } catch {
+        return true;
+      }
+    }
+    return true;
+  }
+  return false;
 }
 
 function toSafeTimestamp(value: unknown): number | null {
@@ -691,8 +712,9 @@ export function useGuideProgress(): {
       };
     }
 
-    if (shouldAutoBootFirebase()) {
-      void ensureAuthListener().catch((err) => {
+    void shouldAutoBootFirebase().then((shouldBoot) => {
+      if (!shouldBoot || !mountedRef.current) return;
+      return ensureAuthListener().catch((err) => {
         if (!mountedRef.current) return;
         setSyncStatus('error');
         setSyncError(
@@ -702,7 +724,7 @@ export function useGuideProgress(): {
           ),
         );
       });
-    }
+    });
 
     return () => {
       mountedRef.current = false;
