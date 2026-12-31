@@ -345,8 +345,8 @@ export function WalkthroughView({
             </h1>
             <p className="text-xs text-emerald-100 sm:text-sm">
               24 verified stops · {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) ·{' '}
-              {TOTAL_HIDDEN_ITEMS} hidden items ({TOTAL_MISSABLE_HIDDEN} missable) · live PONR
-              gates, boss cards &amp; lazy-loaded Bestiary dossiers.
+              {TOTAL_HIDDEN_ITEMS} hidden items ({TOTAL_MISSABLE_HIDDEN} missable) · Point of No
+              Return gates, boss cards &amp; Bestiary details.
             </p>
           </div>
 
@@ -447,7 +447,7 @@ export function WalkthroughView({
                     )}
                     <span className="min-w-0 break-words">
                       {nextOpenGate.gate.isPermanentPonr
-                        ? 'Next PONR Cutoff Gate'
+                        ? 'Next Point of No Return'
                         : 'Next Preparation Gate'}{' '}
                       · {nextOpenGate.remaining} Remaining
                     </span>
@@ -591,7 +591,7 @@ export function WalkthroughView({
                   className={`ff5-btn px-2.5 py-1 text-xs ${ponrOnly ? 'ff5-btn-danger' : ''}`}
                 >
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>PONR / Missables</span>
+                  <span>Cutoffs &amp; Missables</span>
                 </button>
               </div>
             </div>
@@ -680,30 +680,25 @@ export function WalkthroughView({
                     </div>
 
                     <div className="flex flex-col items-start gap-1.5 sm:items-end sm:text-right">
-                      <div className="flex flex-wrap items-center gap-1.5 rounded bg-black/30 px-2.5 py-1 font-mono text-xs text-emerald-100">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs tabular-nums text-emerald-100/90">
                         <span>
+                          Chests{' '}
                           <strong className="text-white">
                             {step.cumulativeChests}/{TOTAL_CHESTS}
-                          </strong>{' '}
-                          ch
+                          </strong>
                           {step.chestDelta > 0 && ` (+${step.chestDelta})`}
                         </span>
-                        <span>·</span>
+                        <span aria-hidden="true">·</span>
                         <span>
+                          Hidden{' '}
                           <strong className="text-white">
                             {step.cumulativeHiddenItems}/{TOTAL_HIDDEN_ITEMS}
-                          </strong>{' '}
-                          hid
+                          </strong>
                           {step.hiddenItemDelta > 0 && ` (+${step.hiddenItemDelta})`}
                         </span>
-                        {step.missableChestCount > 0 && (
-                          <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
-                            {step.missableChestCount}m ch
-                          </span>
-                        )}
-                        {step.missableHiddenCount > 0 && (
-                          <span className="rounded bg-rose-400 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
-                            {step.missableHiddenCount}m hid
+                        {(step.missableChestCount > 0 || step.missableHiddenCount > 0) && (
+                          <span className="inline-flex items-center rounded-full bg-rose-600/90 px-2 py-0.5 text-[11px] font-semibold text-white">
+                            {step.missableChestCount + step.missableHiddenCount} missable
                           </span>
                         )}
                       </div>
@@ -735,7 +730,8 @@ export function WalkthroughView({
                         </p>
                         <p className="mt-0.5 leading-relaxed">
                           This dungeon collapses, sinks, or seals permanently once cleared. Confirm
-                          every missable chest ({step.missableChestCount} ch), local Bestiary entry,
+                          every missable chest ({step.missableChestCount} chests), local Bestiary
+                          entry,
                           and boss steal before triggering the exit sequence.
                         </p>
                       </div>
@@ -836,7 +832,7 @@ export function WalkthroughView({
                     />
                   )}
 
-                  {/* Zero-Redirect Inline Collapsible Walkthrough Dossiers */}
+                  {/* Inline Collapsible Walkthrough Details */}
                   <div className="grid gap-2.5 md:grid-cols-2">
                     {linkedChestLocs.length > 0 && (
                       <details className="ff5-details">
@@ -847,8 +843,9 @@ export function WalkthroughView({
                               Chest &amp; Hidden Sweeps (
                               {linkedChestLocs.filter((c) => Boolean(checked[c.id])).length}/
                               {linkedChestLocs.length} ·{' '}
-                              {linkedChestLocs.reduce((acc, c) => acc + c.chestCount, 0)} ch /{' '}
-                              {linkedChestLocs.reduce((acc, c) => acc + c.hiddenItemCount, 0)} hid)
+                              {linkedChestLocs.reduce((acc, c) => acc + c.chestCount, 0)} chests /{' '}
+                              {linkedChestLocs.reduce((acc, c) => acc + c.hiddenItemCount, 0)}{' '}
+                              hidden)
                             </span>
                           </span>
                           <ChevronDown
@@ -859,13 +856,13 @@ export function WalkthroughView({
                         <div className="space-y-2 p-3">
                           {linkedChestLocs.map((loc) => {
                             const tagParts: string[] = [];
-                            if (loc.chestCount > 0) tagParts.push(`${loc.chestCount} ch`);
-                            if (loc.hiddenItemCount > 0) tagParts.push(`${loc.hiddenItemCount} hid`);
-                            if (loc.missableChestCount > 0) {
-                              tagParts.push(`${loc.missableChestCount}m ch`);
+                            if (loc.chestCount > 0) tagParts.push(`${loc.chestCount} chests`);
+                            if (loc.hiddenItemCount > 0) {
+                              tagParts.push(`${loc.hiddenItemCount} hidden`);
                             }
-                            if (loc.missableHiddenCount > 0) {
-                              tagParts.push(`${loc.missableHiddenCount}m hid`);
+                            const missableTotal = loc.missableChestCount + loc.missableHiddenCount;
+                            if (missableTotal > 0) {
+                              tagParts.push(`${missableTotal} missable`);
                             }
                             return (
                               <CheckBoxRow
@@ -927,7 +924,7 @@ export function WalkthroughView({
                           <div className="space-y-2 p-3">
                             {bestiaryLoading && !bestiaryByNo ? (
                               <p className="py-3 text-center font-mono text-xs text-ink-muted">
-                                Loading Bestiary dossiers…
+                                Loading Bestiary details…
                               </p>
                             ) : (
                               normalizedBestiaryNos.map((no) => {

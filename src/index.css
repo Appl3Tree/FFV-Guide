@@ -26,39 +26,39 @@
     --accent-crystal: #854d0e;
     --accent-crimson: #be123c;
     --world-1: #065f46;
-    --world-1-bg: #d1fae5;
+    --world-1-bg: #e7f7ef;
     --world-2: #8a3b08;
-    --world-2-bg: #ffedd5;
+    --world-2-bg: #fdf2e6;
     --world-3: #075985;
-    --world-3-bg: #e0f2fe;
-    --world-rift: #9f1239;
-    --world-rift-bg: #ffe4e6;
+    --world-3-bg: #eaf5fc;
+    --world-rift: #881337;
+    --world-rift-bg: #fcedf0;
     --school-white: #7c4a03;
-    --school-white-bg: #fef3c7;
+    --school-white-bg: #fcf6e1;
     --school-black: #5b21b6;
-    --school-black-bg: #ede9fe;
+    --school-black-bg: #f3effd;
     --school-time: #075985;
-    --school-time-bg: #e0f2fe;
+    --school-time-bg: #eaf5fc;
     --school-summon: #065f46;
-    --school-summon-bg: #d1fae5;
+    --school-summon-bg: #e7f7ef;
     --school-blue: #1d4ed8;
-    --school-blue-bg: #dbeafe;
-    --school-song: #9f1239;
-    --school-song-bg: #ffe4e6;
+    --school-blue-bg: #ecf2fe;
+    --school-song: #881337;
+    --school-song-bg: #fcedf0;
     --crystal-starter: #334155;
-    --crystal-starter-bg: #e2e8f0;
+    --crystal-starter-bg: #edf1f5;
     --crystal-wind: #065f46;
-    --crystal-wind-bg: #d1fae5;
+    --crystal-wind-bg: #e7f7ef;
     --crystal-water: #075985;
-    --crystal-water-bg: #e0f2fe;
+    --crystal-water-bg: #eaf5fc;
     --crystal-fire: #9a3412;
-    --crystal-fire-bg: #ffedd5;
+    --crystal-fire-bg: #fdf2e6;
     --crystal-earth: #7c4a03;
-    --crystal-earth-bg: #fef3c7;
+    --crystal-earth-bg: #fcf6e1;
     --crystal-mime: #5b21b6;
-    --crystal-mime-bg: #ede9fe;
+    --crystal-mime-bg: #f3effd;
     --focus-ring: #0f5149;
-    --window-shadow: 0 10px 26px -10px rgba(10, 56, 51, 0.2);
+    --window-shadow: 0 6px 18px -10px rgba(10, 56, 51, 0.14);
   }
 
   /* Wind Drake Night (Dark, default) — Pine-teal abyss, viridian command headers, emerald & crystal-shard gold frames */
@@ -74,8 +74,8 @@
     --bg-input: #051315;
     --border-outer: #34d399;
     --border-inner: #d49e1f;
-    --border-subtle: rgba(110, 231, 183, 0.26);
-    --border-input: rgba(110, 231, 183, 0.45);
+    --border-subtle: rgba(110, 231, 183, 0.22);
+    --border-input: rgba(110, 231, 183, 0.42);
     --ink-primary: #f0fdf9;
     --ink-secondary: #bde5dc;
     --ink-muted: #93cec2;
@@ -84,39 +84,39 @@
     --accent-crystal: #fbbf24;
     --accent-crimson: #fda4af;
     --world-1: #6ee7b7;
-    --world-1-bg: rgba(16, 185, 129, 0.22);
+    --world-1-bg: rgba(16, 185, 129, 0.13);
     --world-2: #fdba74;
-    --world-2-bg: rgba(234, 88, 12, 0.24);
+    --world-2-bg: rgba(234, 88, 12, 0.13);
     --world-3: #7dd3fc;
-    --world-3-bg: rgba(14, 165, 233, 0.22);
+    --world-3-bg: rgba(14, 165, 233, 0.13);
     --world-rift: #fda4af;
-    --world-rift-bg: rgba(244, 63, 94, 0.24);
+    --world-rift-bg: rgba(244, 63, 94, 0.13);
     --school-white: #fde68a;
-    --school-white-bg: rgba(251, 191, 36, 0.22);
+    --school-white-bg: rgba(251, 191, 36, 0.12);
     --school-black: #d8b4fe;
-    --school-black-bg: rgba(168, 85, 247, 0.24);
+    --school-black-bg: rgba(168, 85, 247, 0.13);
     --school-time: #7dd3fc;
-    --school-time-bg: rgba(14, 165, 233, 0.24);
+    --school-time-bg: rgba(14, 165, 233, 0.13);
     --school-summon: #6ee7b7;
-    --school-summon-bg: rgba(16, 185, 129, 0.22);
+    --school-summon-bg: rgba(16, 185, 129, 0.13);
     --school-blue: #93c5fd;
-    --school-blue-bg: rgba(59, 130, 246, 0.26);
+    --school-blue-bg: rgba(59, 130, 246, 0.14);
     --school-song: #fda4af;
-    --school-song-bg: rgba(244, 63, 94, 0.24);
+    --school-song-bg: rgba(244, 63, 94, 0.13);
     --crystal-starter: #e2e8f0;
-    --crystal-starter-bg: rgba(148, 163, 184, 0.24);
+    --crystal-starter-bg: rgba(148, 163, 184, 0.13);
     --crystal-wind: #6ee7b7;
-    --crystal-wind-bg: rgba(16, 185, 129, 0.22);
+    --crystal-wind-bg: rgba(16, 185, 129, 0.13);
     --crystal-water: #7dd3fc;
-    --crystal-water-bg: rgba(14, 165, 233, 0.24);
+    --crystal-water-bg: rgba(14, 165, 233, 0.13);
     --crystal-fire: #fdba74;
-    --crystal-fire-bg: rgba(234, 88, 12, 0.24);
+    --crystal-fire-bg: rgba(234, 88, 12, 0.13);
     --crystal-earth: #fde68a;
-    --crystal-earth-bg: rgba(217, 119, 6, 0.24);
+    --crystal-earth-bg: rgba(217, 119, 6, 0.13);
     --crystal-mime: #d8b4fe;
-    --crystal-mime-bg: rgba(168, 85, 247, 0.24);
+    --crystal-mime-bg: rgba(168, 85, 247, 0.13);
     --focus-ring: #fbbf24;
-    --window-shadow: 0 18px 42px -14px rgba(2, 12, 14, 0.9);
+    --window-shadow: 0 10px 26px -14px rgba(2, 12, 14, 0.72);
   }
 
   html {
@@ -137,16 +137,19 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(circle at 12% 0%, rgba(15, 81, 73, 0.1), transparent 46%),
-      radial-gradient(circle at 88% 8%, rgba(146, 89, 12, 0.11), transparent 36%);
+    background-image: radial-gradient(
+      ellipse 80% 35% at 50% 0%,
+      rgba(15, 81, 73, 0.05),
+      transparent 70%
+    );
   }
 
   .dark body {
-    background-image:
-      radial-gradient(circle at 14% 0%, rgba(16, 185, 129, 0.22), transparent 46%),
-      radial-gradient(circle at 86% 8%, rgba(251, 191, 36, 0.12), transparent 32%),
-      radial-gradient(circle at 50% 100%, rgba(15, 76, 70, 0.48), transparent 55%);
+    background-image: radial-gradient(
+      ellipse 80% 35% at 50% 0%,
+      rgba(16, 185, 129, 0.07),
+      transparent 70%
+    );
   }
 
   body.ff5-scroll-locked {
@@ -177,10 +180,8 @@
   /* Wind Drake & Four-Crystal Command Window */
   .ff5-window {
     background: linear-gradient(180deg, var(--bg-window-top) 0%, var(--bg-window-bottom) 100%);
-    border: 2px solid var(--border-outer);
-    box-shadow:
-      inset 0 0 0 2px var(--border-inner),
-      var(--window-shadow);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--window-shadow);
     border-radius: 0.5rem;
     color: var(--ink-primary);
   }
@@ -188,9 +189,9 @@
   .ff5-window-header {
     background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
     color: var(--ink-on-drake);
-    border-bottom: 2px solid var(--border-inner);
-    border-top-left-radius: 0.35rem;
-    border-top-right-radius: 0.35rem;
+    border-bottom: 1px solid rgba(251, 191, 36, 0.32);
+    border-top-left-radius: 0.45rem;
+    border-top-right-radius: 0.45rem;
   }
 
   .ff5-drake-bar {
@@ -540,7 +541,7 @@
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.3;
-    border: 1px solid currentColor;
+    border: 1px solid var(--border-subtle);
   }
 
   .world-1 {
@@ -624,7 +625,8 @@
   }
 
   .ff5-window-header .ff5-pill {
-    background-color: rgba(7, 26, 28, 0.84);
+    background-color: rgba(7, 26, 28, 0.72);
+    border-color: rgba(110, 231, 183, 0.25);
   }
 
   .ff5-window-header .world-1 {
@@ -658,110 +660,122 @@
 
   .recovery-cutoff {
     color: #7c4a03;
-    background-color: #fef3c7;
-    border-color: #d97706;
+    background-color: #fcf6e1;
+    border-color: rgba(217, 119, 6, 0.35);
   }
 
   .dark .recovery-cutoff {
     color: #fde68a;
-    background-color: rgba(217, 119, 6, 0.24);
-    border-color: rgba(251, 191, 36, 0.62);
+    background-color: rgba(217, 119, 6, 0.14);
+    border-color: rgba(251, 191, 36, 0.32);
   }
 
   .recovery-revisitable {
     color: #065f46;
-    background-color: #d1fae5;
-    border-color: #059669;
+    background-color: #e7f7ef;
+    border-color: rgba(5, 150, 105, 0.32);
   }
 
   .dark .recovery-revisitable {
     color: #6ee7b7;
-    background-color: rgba(16, 185, 129, 0.22);
-    border-color: rgba(52, 211, 153, 0.58);
+    background-color: rgba(16, 185, 129, 0.13);
+    border-color: rgba(52, 211, 153, 0.28);
   }
 
   .recovery-gba {
     color: #5b21b6;
-    background-color: #ede9fe;
-    border-color: #7c3aed;
+    background-color: #f3effd;
+    border-color: rgba(124, 58, 237, 0.32);
   }
 
   .dark .recovery-gba {
     color: #d8b4fe;
-    background-color: rgba(139, 92, 246, 0.24);
-    border-color: rgba(216, 180, 254, 0.58);
+    background-color: rgba(139, 92, 246, 0.14);
+    border-color: rgba(216, 180, 254, 0.3);
   }
 
   /* Gate & Warning Shells */
   .ff5-gate-pending {
-    border: 2px solid #b45309;
-    background-color: #fffbeb;
+    border: 1px solid rgba(180, 83, 9, 0.3);
+    border-left: 3px solid #b45309;
+    background-color: #fefcf3;
     color: #0e2421;
   }
 
   .dark .ff5-gate-pending {
-    border-color: #fbbf24;
-    background-color: rgba(120, 53, 15, 0.28);
+    border-color: rgba(251, 191, 36, 0.24);
+    border-left-color: #fbbf24;
+    background-color: rgba(120, 53, 15, 0.16);
     color: #f0fdf9;
   }
 
   .ff5-gate-ponr {
-    border: 2px solid #be123c;
-    background-color: #fff1f2;
+    border: 1px solid rgba(190, 18, 60, 0.32);
+    border-left: 3px solid #be123c;
+    background-color: #fff5f6;
     color: #0e2421;
   }
 
   .dark .ff5-gate-ponr {
-    border-color: #fb7185;
-    background-color: rgba(136, 19, 55, 0.34);
+    border-color: rgba(251, 113, 133, 0.28);
+    border-left-color: #fb7185;
+    background-color: rgba(136, 19, 55, 0.2);
     color: #f0fdf9;
   }
 
   .ff5-gate-safe {
-    border: 2px solid #059669;
-    background-color: #ecfdf5;
+    border: 1px solid rgba(5, 150, 105, 0.28);
+    border-left: 3px solid #059669;
+    background-color: #f2fbf7;
     color: #0e2421;
   }
 
   .dark .ff5-gate-safe {
-    border-color: #34d399;
-    background-color: rgba(6, 78, 59, 0.34);
+    border-color: rgba(52, 211, 153, 0.24);
+    border-left-color: #34d399;
+    background-color: rgba(6, 78, 59, 0.2);
     color: #f0fdf9;
   }
 
   .ff5-ponr-banner {
-    border: 2px solid #be123c;
-    background: linear-gradient(90deg, #ffe4e6 0%, #fff1f2 100%);
+    border: 1px solid rgba(190, 18, 60, 0.34);
+    border-left: 3px solid #be123c;
+    background-color: #fff1f2;
     color: #4c0519;
   }
 
   .dark .ff5-ponr-banner {
-    border-color: #fb7185;
-    background: linear-gradient(90deg, rgba(136, 19, 55, 0.48) 0%, rgba(127, 29, 29, 0.34) 100%);
+    border-color: rgba(251, 113, 133, 0.3);
+    border-left-color: #fb7185;
+    background-color: rgba(136, 19, 55, 0.22);
     color: #ffe4e6;
   }
 
   .ff5-drake-banner {
-    border: 1.5px solid #0f5149;
-    background-color: #dff5eb;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #0f5149;
+    background-color: #eaf6f0;
     color: #0e2421;
   }
 
   .dark .ff5-drake-banner {
-    border-color: rgba(52, 211, 153, 0.62);
-    background-color: rgba(15, 76, 70, 0.42);
+    border-color: var(--border-subtle);
+    border-left-color: #34d399;
+    background-color: rgba(15, 76, 70, 0.24);
     color: #f0fdf9;
   }
 
   /* Boss quick card accent */
   .ff5-boss-card {
-    border: 1.5px solid #0f5149;
-    background: linear-gradient(180deg, #f8fdfb 0%, #e4f3ec 100%);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #0f5149;
+    background-color: var(--bg-panel);
   }
 
   .dark .ff5-boss-card {
-    border-color: rgba(251, 191, 36, 0.52);
-    background: linear-gradient(180deg, rgba(15, 76, 70, 0.48) 0%, rgba(7, 26, 28, 0.88) 100%);
+    border-color: var(--border-subtle);
+    border-left-color: #fbbf24;
+    background-color: var(--bg-panel);
   }
 
   /* Collapsible <details> styling */

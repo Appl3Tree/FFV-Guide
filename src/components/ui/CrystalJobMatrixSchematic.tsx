@@ -394,7 +394,7 @@ export function CrystalJobMatrixSchematic({
           className="svg-node-active"
         />
         <text x="168" y="600" fontSize="10.2" className="svg-subtitle">
-          Selected Dossier
+          Selected Job Details
         </text>
         <text x="952" y="600" fontSize="10" textAnchor="end" className="svg-mono">
           BAR WIDTH SCALES TO RED MAGE MAX (1,159 ABP)

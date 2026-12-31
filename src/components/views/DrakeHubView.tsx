@@ -91,9 +91,9 @@ const WORLD_ORDER: readonly {
     pillClass: 'world-3',
     progressClass: 'ff5-progress-sky',
     safeDetail:
-      'Pyramid of Moore, Island Shrine, Fork Tower (Flare/Holy PONR), Great Sea Trench, Istory Falls, Phantom Village, Phoenix Tower & Sunken Tower.',
+      'Pyramid of Moore, Island Shrine, Fork Tower (Flare/Holy Cutoff), Great Sea Trench, Istory Falls, Phantom Village, Phoenix Tower & Sunken Tower.',
     spoilerDetail:
-      'Pyramid of Moore, Island Shrine, Fork Tower (Flare/Holy PONR), Great Sea Trench, Istory Falls, Phantom Village, Phoenix Tower & Sunken Walse (Gogo).',
+      'Pyramid of Moore, Island Shrine, Fork Tower (Flare/Holy Cutoff), Great Sea Trench, Istory Falls, Phantom Village, Phoenix Tower & Sunken Walse (Gogo).',
   },
   {
     tag: 'rift',
@@ -334,16 +334,16 @@ export function DrakeHubView({
       count: `${metrics.stepsDone} / ${orderedSteps.length} stops`,
       value: metrics.stepsDone,
       max: orderedSteps.length,
-      note: '24 verified stops across World 1, World 2, World 3 & the Finale with live PONR gates, inline shops, and boss cards.',
+      note: '24 verified stops across World 1, World 2, World 3 & the Finale with Point of No Return gates, inline shops, and boss cards.',
     },
     {
       view: 'chests' as const,
       title: `${TOTAL_CHESTS} Chests, 12 Weapons & 8 Pianos`,
       icon: Package,
-      count: `${metrics.chestsDone}/${metrics.totalChests} ch · ${metrics.hiddenDone}/${metrics.totalHidden} hid`,
+      count: `${metrics.chestsDone}/${metrics.totalChests} chests · ${metrics.hiddenDone}/${metrics.totalHidden} hidden`,
       value: metrics.chestsDone + metrics.hiddenDone,
       max: metrics.totalChests + metrics.totalHidden,
-      note: `All ${TOTAL_CHESTS} PR chests (${TOTAL_MISSABLE_CHESTS} missable), ${TOTAL_HIDDEN_ITEMS} hidden (${TOTAL_MISSABLE_HIDDEN} missable), 12 Sealed Weapons, Chicken vs. Brave Blade, 8 Pianos & lazy-loaded Items Catalog.`,
+      note: `All ${TOTAL_CHESTS} PR chests (${TOTAL_MISSABLE_CHESTS} missable), ${TOTAL_HIDDEN_ITEMS} hidden (${TOTAL_MISSABLE_HIDDEN} missable), 12 Sealed Weapons, Chicken vs. Brave Blade, 8 Pianos & Items Catalog.`,
     },
     {
       view: 'jobs' as const,
@@ -370,7 +370,7 @@ export function DrakeHubView({
       count: `${metrics.bestiaryDone} / ${BESTIARY_COUNT} entries`,
       value: metrics.bestiaryDone,
       max: BESTIARY_COUNT,
-      note: 'Lazy-loaded #001–#302 PR roster (228 normal + 74 bosses), 4 Genji steals banner, Blue Magic tags, rare spawns & shared-bestiary persistence notes.',
+      note: 'Full #001–#302 PR roster (228 normal + 74 bosses), 4 Genji steals banner, Blue Magic tags, rare spawns & shared-bestiary persistence notes.',
     },
     {
       view: 'achievements' as const,
@@ -463,7 +463,7 @@ export function DrakeHubView({
                   />
                   {nextGate ? (
                     <span className="ml-2 font-mono text-amber-200">
-                      · {nextGate.isPermanentPonr ? 'Next PONR Gate' : 'Next Gate'}:{' '}
+                      · {nextGate.isPermanentPonr ? 'Next Point of No Return' : 'Next Gate'}:{' '}
                       {nextGate.remaining} remaining
                     </span>
                   ) : (
@@ -519,7 +519,7 @@ export function DrakeHubView({
                   key={card.key}
                   type="button"
                   onClick={() => onNavigate(card.view, card.anchorId)}
-                  className={`flex flex-col gap-2 rounded-lg border-2 p-3.5 text-left transition-colors ${
+                  className={`flex flex-col gap-2 rounded-lg p-3.5 text-left transition-colors ${
                     cleared
                       ? 'ff5-gate-safe'
                       : card.urgent
@@ -598,7 +598,7 @@ export function DrakeHubView({
               Choose Your Completion Playstyle
             </h2>
             <p className="text-xs text-ink-muted">
-              Scopes live PONR cutoff gates and dashboard progress without hiding permanent
+              Scopes Point of No Return cutoff gates and dashboard progress without hiding permanent
               missable warnings.
             </p>
           </div>
@@ -654,9 +654,9 @@ export function DrakeHubView({
                 max={Math.max(world.stepsTotal, 1)}
                 aria-label={`${world.safeLabel} stops cleared`}
               />
-              <p className="font-mono text-[11px] font-semibold text-ink-secondary dark:text-emerald-200">
-                {world.chestsInWorld} ch ({world.missableChestsInWorld}m) · {world.hiddenInWorld}{' '}
-                hid
+              <p className="font-mono text-[11px] font-semibold tabular-nums text-ink-secondary dark:text-emerald-200">
+                {world.chestsInWorld} chests ({world.missableChestsInWorld} missable) ·{' '}
+                {world.hiddenInWorld} hidden
               </p>
               <p className="text-xs leading-relaxed text-ink-muted">
                 {spoilerSafe ? world.safeDetail : world.spoilerDetail}

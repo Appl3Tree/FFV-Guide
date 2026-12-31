@@ -671,8 +671,8 @@ export function MagicAndShopsView({
                 >
                   <span>{resolveSpoilerText(shop.town, shop.spoilerTown, spoilerSafe, false)}</span>
                   {shop.isMissable && (
-                    <span className="rounded bg-amber-300 px-1 py-0.5 font-mono text-[9px] font-bold text-slate-950">
-                      PONR
+                    <span className="rounded bg-amber-300 px-1.5 py-0.5 font-mono text-[11px] font-bold text-slate-950">
+                      Cutoff
                     </span>
                   )}
                 </button>

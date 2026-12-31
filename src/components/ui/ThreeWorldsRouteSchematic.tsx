@@ -155,8 +155,8 @@ export function ThreeWorldsRouteSchematic({
         {/* Header */}
         <text x="28" y="38" fontSize="14.2" className="svg-title">
           {spoilerSafe
-            ? 'THREE WORLDS & FINAL DOMAIN — 24-STOP PONR SCHEMATIC'
-            : 'WORLD 1 · GALUF WORLD · MERGED WORLD · RIFT — 24-STOP PONR SCHEMATIC'}
+            ? 'THREE WORLDS & FINAL DOMAIN — 24-STOP CUTOFF SCHEMATIC'
+            : 'WORLD 1 · GALUF WORLD · MERGED WORLD · RIFT — 24-STOP CUTOFF SCHEMATIC'}
         </text>
         <text x="952" y="38" fontSize="10.2" textAnchor="end" className="svg-mono">
           CHRONOLOGICAL ROUTE · NOT A GEOGRAPHIC MAP
@@ -251,7 +251,7 @@ export function ThreeWorldsRouteSchematic({
               }}
             >
               <title>
-                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/${TOTAL_CHESTS} chests, ${step.cumulativeHiddenItems}/${TOTAL_HIDDEN_ITEMS} hidden${ponr ? ' · PERMANENT PONR' : ''}`}
+                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/${TOTAL_CHESTS} chests, ${step.cumulativeHiddenItems}/${TOTAL_HIDDEN_ITEMS} hidden${ponr ? ' · POINT OF NO RETURN' : ''}`}
               </title>
 
               <rect
@@ -273,21 +273,21 @@ export function ThreeWorldsRouteSchematic({
               {ponr && (
                 <g aria-hidden="true">
                   <rect
-                    x={x + NODE_W - 46}
+                    x={x + NODE_W - 52}
                     y={y + 7}
-                    width="38"
+                    width="44"
                     height="15"
                     rx="4"
                     className="svg-ponr-badge"
                   />
                   <text
-                    x={x + NODE_W - 27}
+                    x={x + NODE_W - 30}
                     y={y + 17.5}
                     fontSize="8.5"
                     textAnchor="middle"
                     className="svg-ponr-text"
                   >
-                    PONR
+                    CUTOFF
                   </text>
                 </g>
               )}

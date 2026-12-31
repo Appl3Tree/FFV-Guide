@@ -731,7 +731,7 @@ export function ChestsAndCollectiblesView({
               <p className="text-xs text-emerald-100 sm:text-sm">
                 Complete Pixel Remaster treasure ledger ({TOTAL_MISSABLE_CHESTS} missable chests ·{' '}
                 {TOTAL_MISSABLE_HIDDEN} missable hidden), Kuza Castle 12 Sealed Weapons, Chicken vs.
-                Brave Blade, 8 Pianos &amp; lazy-loaded Equipment Catalog.
+                Brave Blade, 8 Pianos &amp; Equipment Catalog.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-emerald-100">
