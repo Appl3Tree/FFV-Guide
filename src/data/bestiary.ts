@@ -629,7 +629,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     "exp": 65,
     "gil": 84,
     "abp": 1,
-    "locations": "Castle Walse, Tower of Walse (2F-9F), Water Tower (2F-4F)",
+    "locations": "Tower of Walse (2F, 3F, 5F, 6F, 8F, 9F), Castle Walse Water Tower (1F-4F)",
     "weaknesses": "Fire",
     "elementalResistances": "Absorbs: Ice",
     "statusVulnerabilities": "KO, Petrify, Mini, Silence, Darkness, Poison, Sleep, Paralyze, Confuse, Berserk, Slow, Stop, Old",
@@ -647,7 +647,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "drop"
       }
     ],
-    "notes": "Castle Walse / Tower of Walse — locks upon World 1 -> World 2 Meteor Warp.",
+    "notes": "Reported Pixel Remaster floor rates: Tower of Walse 2F 65%, 3F/5F/6F/9F 35%, 8F 23%; Castle Walse Water Tower 1F–4F 65% each. Get this entry in the castle’s Water Tower to avoid the main tower’s earlier cutoff after Garula.",
     "world": 1,
     "isMissable": true,
     "missableCutoff": "Castle Walse / Tower of Walse — locks upon World 1 -> World 2 Meteor Warp."
@@ -6444,7 +6444,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "drop"
       }
     ],
-    "notes": "Defeat the living form for Bronze Armor or the undead form for Bronze Shield. The undead form is weak to Fire and absorbs Poison.",
+    "notes": "Both forms share 900 HP. Siren starts as a human caster for three turns and turns undead on turn 4. Defeat her while living for Bronze Armor or while undead for Bronze Shield. Fire hits her undead weakness; Poison heals her.",
     "world": 1,
     "isBoss": true
   },
@@ -8498,7 +8498,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "steal"
       }
     ],
-    "notes": "Four targets: upper-left Lv. 83/55,000 HP (Grand Cross), bottom-middle Lv. 67/55,000 (Almagest; Break Spellblade), right Lv. 81/50,000 (Vacuum Wave; Dark Spark then Level 5 Death if it lands), and far left Lv. 86/60,000 (caster; third Magic Lamp use, Doom, Iainuki or Antilixir). Use area damage to avoid leaving one part alone.",
+    "notes": "Four targets: upper-left dragon Lv. 83/55,000 HP (reported to use Grand Cross immediately below 10,000 HP, then Attack or Meteor), bottom-middle Lv. 67/55,000 (Almagest; Break Spellblade), right Lv. 81/50,000 (Vacuum Wave; Dark Spark then Level 5 Death if it lands), and far left Lv. 86/60,000 (caster; third Magic Lamp use, Doom, Iainuki or Antilixir). Use area damage to avoid leaving one part alone.",
     "world": 4,
     "blueMagic": "Aeroga (Lv. 86 far-left target)",
     "spoilerName": "Neo Exdeath",

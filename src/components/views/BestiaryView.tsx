@@ -387,6 +387,12 @@ export function BestiaryView({
             </p>
           </div>
 
+          <p className="text-xs leading-relaxed text-ink-secondary">
+            <strong>Pixel Remaster loot:</strong> Steal has a 40% base chance, or 80% with
+            Thief&apos;s Gloves. If that roll succeeds, the game picks the common slot ~96.1%
+            (246/256) of the time or the rare slot ~3.9% (10/256) of the time. An enemy with a drop
+            gives its item at 100% or 6.25% (1/16). A guaranteed item takes priority over a rare drop.
+          </p>
           {/* 4 Gilgamesh Genji Steals Banner */}
           <section
             id="genji-steals"

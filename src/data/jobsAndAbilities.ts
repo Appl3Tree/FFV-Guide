@@ -223,7 +223,7 @@ export const JOB_CLASSES: readonly JobClassEntry[] = [
         ability: 'Steal',
         kind: 'command',
         innate: true,
-        effect: "Attempts to steal an enemy item (40% base success; 80% with Thief's Gloves). Mandatory for all 4 Genji pieces.",
+        effect: "Attempts to steal an enemy item (40% base success; 80% with Thief's Gloves). On success, rolls ~96.1% (246/256) common vs. ~3.9% (10/256) rare. Mandatory for all 4 Genji pieces.",
       },
       {
         level: 5,
