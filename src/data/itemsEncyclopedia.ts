@@ -1861,8 +1861,8 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "DEF 1 · EVA 15%",
     "cost": "290 gil",
     "effect": "Early shield.",
-    "sources": "Carwen shop",
-    "droppedByNos": [],
+    "sources": "Carwen shop; defeat Siren (#231) in her undead form",
+    "droppedByNos": ["231"],
     "recovery": "revisitable"
   },
   {

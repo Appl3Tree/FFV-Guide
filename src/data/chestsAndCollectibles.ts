@@ -242,7 +242,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Ribbon (B3 MIB)', 'Esuna (1F MIB)', 'Elven Mantle (B1W MIB)', 'Main Gauche (B1E MIB)', 'Shuriken (B3 MIB)', 'Lightning Scroll (1F MIB)', 'Elixir x6 (MIB)', '2,000 gil x3'],
     walkthroughStepId: 'step-06-karnak-ship-escape',
-    notes: 'PONR #1! 15 permanently missable chests (12 are Monster-in-a-Box). PR QoL: timer pauses in menus/Wait mode & Thief Sprint stacks with Run!',
+    notes: 'Cutoff #1! 15 permanently missable chests (12 are Monster-in-a-Box). PR QoL: timer pauses in menus/Wait mode & Thief Sprint stacks with Run!',
     recovery: 'permanent-missable',
   },
   {
@@ -281,7 +281,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Toad spell (flower-ring frog)', "Romeo's Ballad (W1-ONLY Bard Song!)"],
     walkthroughStepId: 'step-07-library-crescent-world1',
-    notes: "Collect both in W1! Romeo's Ballad is permanently missable after W1->W2 (tracked in Songs & PONR #2).",
+    notes: "Collect both in W1! Romeo's Ballad is permanently missable after W1->W2 (tracked in Songs & Cutoff #2).",
     recovery: 'revisitable',
   },
   {
@@ -307,7 +307,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Alluring Air (W1-ONLY Bard Song — examine music box then talk to Bard!)'],
     walkthroughStepId: 'step-07-library-crescent-world1',
-    notes: 'Half-price item shop & free inn in World 1! Alluring Air locks at W1->W2 (tracked in Songs & PONR #2).',
+    notes: 'Half-price item shop & free inn in World 1! Alluring Air locks at W1->W2 (tracked in Songs & Cutoff #2).',
     recovery: 'world-cutoff',
   },
   {
@@ -331,9 +331,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 0,
     missableChestCount: 12,
     missableHiddenCount: 0,
-    notableLoot: ['Golden Armor', 'Elixir', 'Phoenix Down', 'Golden Shield', 'Hi-Potion', '5,000 gil', 'Power Armlet', 'Moonring Blade', 'Shuriken', 'Ancient Sword', 'Cottage', 'Ether'],
+    notableLoot: ['Golden Armor (2F)', 'Elixir, Phoenix Down and Golden Shield (3F)', 'Hi-Potion (4F)', '5,000 gil, Shuriken, Ancient Sword, Moonring Blade and Power Armlet (4F pitfall room)', 'Cottage and Ether (5F south hidden bridge)'],
     walkthroughStepId: 'step-08-desert-catapult-ronka',
-    notes: 'ONE-TIME DUNGEON! All 12 chests lock permanently upon defeating Archeoaevis (#250).',
+    notes: 'One-time dungeon. Loot the five chests along the 4F pitfall room from left to right; both final chests are beyond the south hidden bridge on 5F. All 12 lock upon defeating Archeoaevis (#250).',
     recovery: 'permanent-missable',
   },
 
@@ -450,9 +450,9 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     hiddenItemCount: 0,
     missableChestCount: 9,
     missableHiddenCount: 0,
-    notableLoot: ['Pre-Fire (9 MISSABLE): 2,500 gil, Ether, 4,900 gil, 9,500 gil, Phoenix Down, Cottage, Goliath Tonic, Elixir (#8 past Area 3 save circle), Morning Star (#9 far north)', 'Burning Choice Chest: Aegis Shield (spawns AFTER fire starts — walk north between flames around tree BEFORE Moogle hole!) OR Flame Shield (if waited post-fire)', 'Post-Fire: Flametongue, Ash'],
+    notableLoot: ['Pre-fire (9 missable): 2,500 gil, Ether, 4,900 gil, 9,500 gil, Phoenix Down, Cottage, Goliath Tonic, Elixir, Morning Star', 'Shield chest: Aegis Shield during the fire or Flame Shield after it', 'Post-fire: Flametongue, Ash'],
     walkthroughStepId: 'step-15-great-forest-of-moore',
-    notes: 'Area 3 has ONE save circle; loot #8 Elixir & #9 Morning Star north/west past it and log #122 Wyrm BEFORE walking west past Morning Star to trigger the fire! Once burning, walk north between the flames to grab Aegis Shield before entering the Moogle hole. Burned forest clearing (3 post-fire chests) stays open in World 3.',
+    notes: 'Loot Elixir and Morning Star beyond the save circle and defeat #122 Wyrm before walking west past Morning Star. For Aegis Shield, turn right just above the eastmost flame before entering the moogle hole. If you skip it, take Flame Shield after the fire; the burned clearing remains open in World 3.',
     recovery: 'permanent-missable',
   },
   {
@@ -466,7 +466,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Diamond Shield', 'Ether x2', 'Ice Shield', 'Elixir x2', 'Hayate Bow', 'Icebrand', 'Kotetsu', '9,900 gil', '8,000 gil', 'Twin Lance', 'Fuma Shuriken', 'Partisan', '11F EMPTY CHEST (MANDATORY for Trophy + Genji Chain!)'],
     walkthroughStepId: 'step-16-world2-dark-castle',
-    notes: 'PONR #3! ALL 15 chests vanish after beating the 13F boss. NEVER skip the 11F Empty Chest — it counts toward 215/215 AND unlocks #272, #295, and #298!',
+    notes: 'Cutoff #3! ALL 15 chests vanish after beating the 13F boss. NEVER skip the 11F Empty Chest — it counts toward 215/215 AND unlocks #272, #295, and #298!',
     recovery: 'permanent-missable',
   },
 
@@ -547,7 +547,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableHiddenCount: 0,
     notableLoot: ['Ether (Magic Tower)', 'Wonder Wand (Magic Tower — UNIQUE!)', 'Hi-Potion (Power Tower)', 'Defender (Power Tower)'],
     walkthroughStepId: 'step-20-island-shrine-fork-tower',
-    notes: 'PONR #4 (ONE-TIME DUNGEON)! Tower vanishes permanently after defeating Omniscient & Minotaur. Also steals 2nd Kornago Gourd & logs 6 exclusive Bestiary entries!',
+    notes: 'Cutoff #4 (One-Time Dungeon)! Tower vanishes permanently after defeating Omniscient & Minotaur. Also steals 2nd Kornago Gourd & logs 6 exclusive Bestiary entries!',
     recovery: 'permanent-missable',
   },
   {

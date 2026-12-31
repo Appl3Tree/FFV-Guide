@@ -6438,9 +6438,13 @@ export const BESTIARY: readonly BestiaryEntry[] = [
       {
         "item": "Bronze Armor",
         "kind": "drop"
+      },
+      {
+        "item": "Bronze Shield",
+        "kind": "drop"
       }
     ],
-    "notes": "Standard Pixel Remaster Bestiary entry (shared across saves).",
+    "notes": "Defeat the living form for Bronze Armor or the undead form for Bronze Shield. The undead form is weak to Fire and absorbs Poison.",
     "world": 1,
     "isBoss": true
   },
@@ -6956,9 +6960,9 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     "exp": 0,
     "gil": 0,
     "abp": 10,
-    "locations": "Ronka Ruins (5F Crystal Room)",
-    "weaknesses": "Wind",
-    "elementalResistances": "Nullifies: Earth",
+    "locations": "Ronka Ruins (5F)",
+    "weaknesses": "Phase 1: Wind. Phases 2–5: none.",
+    "elementalResistances": "Phase 1: no absorption. Phase 2: absorbs Ice. Phase 3: absorbs Fire. Phase 4: absorbs Lightning. Phase 5: nullifies all elements.",
     "statusVulnerabilities": "Darkness, Slow",
     "drops": [
       {
@@ -6966,7 +6970,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "drop"
       }
     ],
-    "notes": "Auto: Float. Standard Pixel Remaster Bestiary entry (shared across saves).",
+    "notes": "Auto: Float throughout. The listed Lv. 21 and 1,600 HP are for the first form. Phases 2–4 also have 1,600 HP each; the visibly revived Lv. 20 form has 2,500 HP and is instantly defeated by Level 5 Death.",
     "world": 1,
     "isBoss": true
   },
@@ -8087,9 +8091,9 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "drop"
       }
     ],
-    "notes": "Blue Magic source: 28 of 30 Blue Magic spells (prime late-game recovery boss!).",
+    "notes": "Steal Titan's Gloves before finishing. It can copy Aeroga, 1000 Needles, Level 3 Flare, Aqua Breath, Magic Hammer and Self-Destruct. Teaching it Self-Destruct makes it use that attack on its next turn.",
     "world": 4,
-    "blueMagic": "28 of 30 Blue Magic spells (prime late-game recovery boss!)",
+    "blueMagic": "22 native spells: 20 party-targeted, plus self-cast Mighty Guard (reflectable) and White Wind (not reflectable). Some spells only occur after a copied spell.",
     "isBoss": true
   },
   {
@@ -8494,8 +8498,9 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "steal"
       }
     ],
-    "notes": "4 independent parts (Back 55k Lv83, Top 50k Lv81, Front 55k Lv67, Bottom 60k Lv86). Beware Almagest & Grand Cross; Dualcast Bahamut + Mimic or Dual-Wield Rapid Fire sweeps all 4.",
+    "notes": "Four targets: upper-left Lv. 83/55,000 HP (Grand Cross), bottom-middle Lv. 67/55,000 (Almagest; Break Spellblade), right Lv. 81/50,000 (Vacuum Wave; Dark Spark then Level 5 Death if it lands), and far left Lv. 86/60,000 (caster; third Magic Lamp use, Doom, Iainuki or Antilixir). Use area damage to avoid leaving one part alone.",
     "world": 4,
+    "blueMagic": "Aeroga (Lv. 86 far-left target)",
     "spoilerName": "Neo Exdeath",
     "isBoss": true
   }

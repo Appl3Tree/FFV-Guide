@@ -326,7 +326,7 @@ export function ThreeWorldsRouteSchematic({
             className="svg-tier-band"
           />
           <text x="794" y="516" fontSize="9.4" className="svg-mono">
-            MAJOR PONR LOCKS
+            MAJOR CUTOFF LOCKS
           </text>
           <text x="794" y="534" fontSize="9.8" className="svg-label">
             Karnak 10m · W1→W2
@@ -350,12 +350,12 @@ export function ThreeWorldsRouteSchematic({
           opacity="0.55"
         />
 
-        <rect x="28" y="610" width="38" height="16" rx="4" className="svg-ponr-badge" />
-        <text x="47" y="621" fontSize="8.5" textAnchor="middle" className="svg-ponr-text">
-          PONR
+        <rect x="28" y="610" width="44" height="16" rx="4" className="svg-ponr-badge" />
+        <text x="50" y="621" fontSize="8.5" textAnchor="middle" className="svg-ponr-text">
+          CUTOFF
         </text>
-        <text x="73" y="622" fontSize="10.2" className="svg-subtitle">
-          Cutoff / One-Time
+        <text x="79" y="622" fontSize="10.2" className="svg-subtitle">
+          Point of No Return
         </text>
 
         <circle cx="196" cy="618" r="5" className="svg-world-1" />

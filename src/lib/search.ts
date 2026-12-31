@@ -206,7 +206,7 @@ function buildDocuments(): readonly SearchDocument[] {
       ...(extraSpoiler ? { spoilerKeywords: extraSpoiler } : {}),
       view: 'walkthrough',
       anchorId: step.id,
-      badge: step.isOneTimeDungeon ? 'PONR' : `Act ${step.act}`,
+      badge: step.isOneTimeDungeon ? 'One-Time Cutoff' : `Act ${step.act}`,
     });
   }
 
