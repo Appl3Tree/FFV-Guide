@@ -236,7 +236,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Sword",
     "stats": "ATK 150 · ACC 100%",
     "cost": "30,000 gil",
-    "effect": "Base 150 ATK, STR +5, Spellblade. Loses 1 ATK per flee; PR v1.0.7 recovers +1 ATK every 5-6 battle victories (cap 150).",
+    "effect": "Starts at 150 ATK, grants +5 Strength, and works with Spellblade. It loses 1 ATK each time you flee. From Pixel Remaster version 1.0.7, it regains 1 ATK per 5–6 wins, up to 150.",
     "sources": "Moore Village (World 3 — west shack hidden clearing, LEFT chest; mutually exclusive with Chicken Knife)",
     "droppedByNos": [],
     "recovery": "revisitable"
@@ -393,7 +393,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Knife",
     "stats": "ATK 0 · ACC 100%",
     "cost": "Not sold",
-    "effect": "Gains +1 ATK per 2 escapes (cap 127 at 254 escapes), AGI +5, Spellblade, STR+AGI multiplier! 25% Flee proc bypassed by Rapid Fire/Mug/Aim/Counter in PR.",
+    "effect": "Gains 1 ATK per 2 escapes (up to 127 ATK at 254 escapes). Grants +5 Agility, works with Spellblade, and uses both Strength and Agility for damage. In Pixel Remaster, Rapid Fire, Mug, Aim, and Counter bypass its 25% chance to flee.",
     "sources": "Moore Village (World 3 — west shack hidden clearing, RIGHT chest; mutually exclusive with Brave Blade)",
     "droppedByNos": [],
     "recovery": "revisitable"
@@ -982,7 +982,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "ATK 40 · ACC 80% · Fire/Ice/Lightning",
     "cost": "20,000 gil",
     "effect": "Boosts Fire, Ice, Lightning, Poison, Earth, and Wind magic (+50%). Legacy SNES name: Wizard’s Rod.",
-    "sources": "Kuza Castle — 12 Sealed Weapons (PR English name for legacy Wizard's Rod)",
+    "sources": "Unseal it at Kuza Castle. It was called Wizard's Rod in earlier versions.",
     "droppedByNos": [],
     "recovery": "revisitable"
   },
@@ -1297,7 +1297,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "ATK 35 · ACC 99%",
     "cost": "9,000 gil",
     "effect": "Boosts Earth magic (+50%) and 25% Quake proc. Legacy SNES name: Earth Bell.",
-    "sources": "Kuza Castle — 12 Sealed Weapons (PR English name for legacy Earth Bell)",
+    "sources": "Unseal it at Kuza Castle. It was called Earth Bell in earlier versions.",
     "droppedByNos": [],
     "recovery": "revisitable",
     "battleCastSpell": "Earthquake (25% proc on Attack; +50% Earth)"
@@ -1558,8 +1558,8 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Body Armor",
     "stats": "DEF 5 · MDEF 2 · STR +1",
     "cost": "450 gil",
-    "effect": "Light martial-arts armor (+1 STR). Walse Town W1 shop exclusive.",
-    "sources": "Walse Town shop (W1 only!)",
+    "effect": "Light martial-arts armor (+1 STR). Walse Town World 1 shop exclusive.",
+    "sources": "Walse Town shop (World 1 only!)",
     "droppedByNos": [],
     "recovery": "permanent-missable"
   },
@@ -1570,7 +1570,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Body Armor",
     "stats": "DEF 6 · MDEF 2",
     "cost": "500 gil",
-    "effect": "Mid-W1 heavy armor.",
+    "effect": "Mid-World 1 heavy armor.",
     "sources": "Walse Town shop · Iron Giant (#220) steal",
     "droppedByNos": [
       "220"
@@ -1599,7 +1599,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Body Armor",
     "stats": "DEF 7 · MDEF 2",
     "cost": "600 gil",
-    "effect": "Mid-W1 light armor.",
+    "effect": "Mid-World 1 light armor.",
     "sources": "Karnak shop · Sergeant (#041) drop",
     "droppedByNos": [
       "041"
@@ -1630,7 +1630,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "DEF 9 · MDEF 2 · AGI +1",
     "cost": "3,000 gil",
     "effect": "Light agility armor (+1 AGI).",
-    "sources": "Library of the Ancients chest · Jachol/Lix/W2 shops",
+    "sources": "Library of the Ancients chest · Jachol/Lix/World 2 shops",
     "droppedByNos": [
       "048"
     ],
@@ -1643,7 +1643,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Body Armor",
     "stats": "DEF 9 · MDEF 2",
     "cost": "700 gil",
-    "effect": "Standard W1 heavy plate.",
+    "effect": "Standard World 1 heavy plate.",
     "sources": "Karnak shop · Mythril Dragon (#036) steal",
     "droppedByNos": [
       "036"
@@ -1698,7 +1698,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Body Armor",
     "stats": "DEF 12 · MDEF 2",
     "cost": "4,000 gil",
-    "effect": "Late-W1 / W2 heavy armor.",
+    "effect": "Late-World 1 / World 2 heavy armor.",
     "sources": "Ronka Ruins 2F chest · World 2 shops",
     "droppedByNos": [],
     "recovery": "revisitable"
@@ -1835,7 +1835,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "DEF 30 · MDEF 5 · VIT -5 · Undead / Absorbs Poison",
     "cost": "Not sold",
     "effect": "Highest DEF body armor (30) & blocks KO/Confuse/Berserk/Old, but wearer is Undead (Cure harms, Death heals, weak to Fire/Holy).",
-    "sources": "Drakenvale hidden bone pile (W2/W3) · Necromancer (#223) rare steal",
+    "sources": "Drakenvale hidden bone pile (Worlds 2 and 3) · Necromancer (#223) rare steal",
     "droppedByNos": [
       "223"
     ],
@@ -1872,8 +1872,8 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Shield",
     "stats": "DEF 2 · EVA 20%",
     "cost": "390 gil",
-    "effect": "Walse Town W1 shop exclusive.",
-    "sources": "Walse Town shop (W1 only!)",
+    "effect": "Walse Town World 1 shop exclusive.",
+    "sources": "Walse Town shop (World 1 only!)",
     "droppedByNos": [],
     "recovery": "permanent-missable"
   },
@@ -1884,7 +1884,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Shield",
     "stats": "DEF 3 · EVA 25%",
     "cost": "590 gil",
-    "effect": "Mid-W1 shield.",
+    "effect": "Mid-World 1 shield.",
     "sources": "Karnak shop · Shield Dragon (#086) steal",
     "droppedByNos": [
       "048",
@@ -1900,7 +1900,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Shield",
     "stats": "DEF 4 · EVA 30%",
     "cost": "3,000 gil",
-    "effect": "Late-W1 / W2 shield.",
+    "effect": "Late-World 1 / World 2 shield.",
     "sources": "Ronka Ruins 3F chest · World 2 shops · Gilgamesh (#262) drop",
     "droppedByNos": [
       "086",
@@ -1989,7 +1989,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Shield",
     "stats": "DEF 9 · MDEF 1 · EVA 50% · Blocks Mini & Paralyze",
     "cost": "Not sold",
-    "effect": "GENJI PIECE #3: Highest EVA (50%) shield in PR. PERMANENTLY MISSABLE!",
+    "effect": "The third piece of the Genji set. It has the highest evasion of any shield in Pixel Remaster (50%). You have only one chance to steal it.",
     "sources": "Steal on Turn 1 from solo Gilgamesh (#295) on Void Final Floor Area 1 (requires 11F Empty Chest chain!)",
     "droppedByNos": [
       "295"
@@ -2060,7 +2060,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "DEF 3 · MDEF 2 · STR +1 · AGI +1",
     "cost": "2,500 gil",
     "effect": "Popular melee light headgear (+1 STR, +1 AGI).",
-    "sources": "Fire-Powered Ship chest · Jachol/Lix/W2 shops",
+    "sources": "Fire-Powered Ship chest · Jachol/Lix/World 2 shops",
     "droppedByNos": [
       "045",
       "225",
@@ -2145,7 +2145,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Helm",
     "stats": "DEF 6 · MDEF 2",
     "cost": "550 gil",
-    "effect": "Mid-W1 heavy helm.",
+    "effect": "Mid-World 1 heavy helm.",
     "sources": "Karnak shop",
     "droppedByNos": [
       "216"
@@ -2174,7 +2174,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Helm",
     "stats": "DEF 8 · MDEF 2",
     "cost": "3,500 gil",
-    "effect": "W2 heavy helm.",
+    "effect": "World 2 heavy helm.",
     "sources": "World 2 shops",
     "droppedByNos": [],
     "recovery": "revisitable"
@@ -2186,7 +2186,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Helm",
     "stats": "DEF 9 · MDEF 2",
     "cost": "5,000 gil",
-    "effect": "Late-W2 light headgear.",
+    "effect": "Late-World 2 light headgear.",
     "sources": "Moore shop · Sunken Tower Mimic (#285) drop",
     "droppedByNos": [
       "285"
@@ -2241,7 +2241,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "DEF 12 · MDEF 2 · All Stats +5 · Blocks 8+ Ailments",
     "cost": "Not sold",
     "effect": "Freelancer/Dancer headgear blocking KO, Petrify, Toad, Poison, Darkness, Silence, Berserk, and Old + All Stats +5!",
-    "sources": "Karnak Castle B3 MIB (missable!), Regole W3 Armor Shop hidden passage (free 4th Ribbon!), Pyramid of Moore 8F, Void Forest chest · Lemure (#187) rare steal",
+    "sources": "Karnak Castle B3 MIB (missable!), Regole World 3 Armor Shop hidden passage (free 4th Ribbon!), Pyramid of Moore 8F, Void Forest chest · Lemure (#187) rare steal",
     "droppedByNos": [
       "187"
     ],
@@ -2319,7 +2319,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "DEF 0 · Catch threshold 1/8 -> 1/2 HP",
     "cost": "10,000 gil (quest)",
     "effect": "Raises Beastmaster Catch threshold from 1/8 HP to 1/2 HP.",
-    "sources": "Quelb Kornago quest (W2/W3) · Omniscient (#280) rare steal (Fork Tower — 2nd copy!)",
+    "sources": "Quelb Kornago quest (Worlds 2 and 3) · Omniscient (#280) rare steal (Fork Tower — 2nd copy!)",
     "droppedByNos": [
       "280"
     ],
@@ -2377,7 +2377,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "DEF 1 · MDEF 1 · Blocks Darkness",
     "cost": "Not sold",
     "effect": "Prevents Darkness (Blind).",
-    "sources": "Walse Town hidden item (W1) · Iron Claw (#238) drop",
+    "sources": "Walse Town hidden item (World 1) · Iron Claw (#238) drop",
     "droppedByNos": [
       "024",
       "046",
@@ -2509,7 +2509,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Gloves",
     "stats": "DEF 6 · MDEF 1",
     "cost": "3,000 gil",
-    "effect": "Standard W2 heavy gauntlets.",
+    "effect": "Standard World 2 heavy gauntlets.",
     "sources": "Castle of Bal, Quelb & Surgate Castle shops",
     "droppedByNos": [
       "150",
@@ -2840,7 +2840,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "subCategory": "Healing",
     "stats": "Full HP & MP",
     "cost": "50,000 gil (Phantom Village)",
-    "effect": "Fully restores HP/MP; feeds Phoenix Tower Magic Pots (1 Elixir = 100 ABP in PR!) and mixes Goliath Tonic.",
+    "effect": "Fully restores HP and MP. Give one Elixir to a Magic Pot in Phoenix Tower for 100 ABP in Pixel Remaster, or use it to mix Goliath Tonic.",
     "sources": "Phantom Village item shop · Karnak/Pyramid/Void chests · enemy drops/steals",
     "droppedByNos": [
       "010",
@@ -3334,7 +3334,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "Teaches Ramuh Summon",
     "cost": "Not sold",
     "effect": "USE from inventory to permanently learn Level 2 Summon Ramuh.",
-    "sources": "100% drop from Ramuh (#241) east of Istory (W1) or Void Castle fallback",
+    "sources": "Always drops (100%) from Ramuh (#241). Find him east of Istory in World 1, or later in Void Castle.",
     "droppedByNos": [
       "241"
     ],
@@ -3348,7 +3348,7 @@ export const ITEMS_ENCYCLOPEDIA: readonly ItemEncyclopediaEntry[] = [
     "stats": "Teaches Catoblepas Summon",
     "cost": "Not sold",
     "effect": "USE from inventory to learn Level 3 Summon Catoblepas. PERMANENTLY MISSABLE in World 2!",
-    "sources": "100% drop from Catoblepas (#269) in W2 NW Forest (via Submarine)",
+    "sources": "100% drop from Catoblepas (#269) in World 2 NW Forest (via Submarine)",
     "droppedByNos": [
       "269"
     ],

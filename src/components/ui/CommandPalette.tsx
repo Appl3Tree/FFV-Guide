@@ -115,7 +115,7 @@ export function CommandPalette({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleInputKeyDown}
-            placeholder="Search 24 stops, 22 jobs, 302 monsters, 107 spells & songs, 215 chests, Genji, Mix, or Karnak..."
+            placeholder="Search for a place, enemy, item, spell, or ability…"
             className="w-full rounded bg-transparent px-1.5 py-0.5 text-sm text-white placeholder:text-emerald-200/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             aria-label="Search Final Fantasy V guide"
           />
@@ -133,7 +133,7 @@ export function CommandPalette({
           <span>
             {deferredQuery.trim()
               ? `${results.length} matching entries`
-              : 'Quick jumps across Walkthrough, 22 Jobs & Mix, Bestiary, Magic & Blue, Chests & 12 Weapons, and Trophies'}
+              : 'Popular guide entries'}
           </span>
           <span className="hidden font-mono sm:inline">↑↓ Navigate · Enter Jump · Esc Close</span>
         </div>

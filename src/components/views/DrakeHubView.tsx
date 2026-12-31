@@ -256,7 +256,7 @@ export function DrakeHubView({
       done: metrics.missableChestsDone + metrics.missableHiddenDone,
       total: metrics.missableChestsTotal + metrics.missableHiddenTotal,
       detail: spoilerSafe
-        ? 'Karnak 10-Min (15) · Ronka (12) · W2 Citadel + 11F Empty Chest (15) · Moore Fire (9) · Tycoon (5 ch / 9 hid) · Walse (1 ch / 6 hid) · Fork Tower (4).'
+        ? 'Karnak 10-Min (15) · Ronka (12) · World 2 Citadel + 11F Empty Chest (15) · Moore Fire (9) · Tycoon (5 ch / 9 hid) · Walse (1 ch / 6 hid) · Fork Tower (4).'
         : 'Karnak 10-Min (15) · Ronka (12) · Castle Exdeath + 11F Empty Chest (15) · Moore Fire (9) · Tycoon (5 ch / 9 hid) · Walse (1 ch / 6 hid) · Fork Tower (4).',
       view: 'chests',
       anchorId: 'missable-chests',
@@ -281,7 +281,7 @@ export function DrakeHubView({
       done: metrics.genjiDone,
       total: metrics.genjiTotal,
       detail: spoilerSafe
-        ? "Gloves (#262 Xezat's Fleet) → Helm (#272 W2 11F morphed) → Shield (#295 Final solo) → Armor (#298 Final boss assist). Open the 11F empty chest!"
+        ? "Gloves (#262 Xezat's Fleet) → Helm (#272 World 2 11F morphed) → Shield (#295 Final solo) → Armor (#298 Final boss assist). Open the 11F empty chest!"
         : "Gloves (#262 Xezat's Fleet) → Helm (#272 Castle Exdeath 11F morphed) → Shield (#295 Rift solo) → Armor (#298 Necrophobe). Open 11F empty chest!",
       view: 'bestiary',
       anchorId: 'genji-steals',
@@ -318,7 +318,7 @@ export function DrakeHubView({
       done: metrics.blueDone,
       total: metrics.blueTotal,
       detail:
-        'Every Blue Magic spell has a World 3 or final-area fallback (Mighty Guard from Stingray near Phoenix Tower). Grab early windows for smoother combat.',
+        'Missed a Blue Magic spell? You can still learn every spell in World 3 or the final area. For Mighty Guard, find Stingray near Phoenix Tower.',
       view: 'magic',
       anchorId: 'blue-magic',
       progressClass: 'ff5-progress-sky',
@@ -329,12 +329,12 @@ export function DrakeHubView({
   const sectionCards = [
     {
       view: 'walkthrough' as const,
-      title: 'Chronological Walkthrough',
+      title: 'Walkthrough',
       icon: Compass,
       count: `${metrics.stepsDone} / ${orderedSteps.length} stops`,
       value: metrics.stepsDone,
       max: orderedSteps.length,
-      note: '24 verified stops across World 1, World 2, World 3 & the Finale with Point of No Return gates, inline shops, and boss cards.',
+      note: 'Follow 24 stops in story order, with checklists for points of no return, shopping advice, and boss tips.',
     },
     {
       view: 'chests' as const,
@@ -343,16 +343,16 @@ export function DrakeHubView({
       count: `${metrics.chestsDone}/${metrics.totalChests} chests · ${metrics.hiddenDone}/${metrics.totalHidden} hidden`,
       value: metrics.chestsDone + metrics.hiddenDone,
       max: metrics.totalChests + metrics.totalHidden,
-      note: `All ${TOTAL_CHESTS} PR chests (${TOTAL_MISSABLE_CHESTS} missable), ${TOTAL_HIDDEN_ITEMS} hidden (${TOTAL_MISSABLE_HIDDEN} missable), 12 Sealed Weapons, Chicken vs. Brave Blade, 8 Pianos & Items Catalog.`,
+      note: `Find all ${TOTAL_CHESTS} Pixel Remaster chests (${TOTAL_MISSABLE_CHESTS} missable) and ${TOTAL_HIDDEN_ITEMS} hidden items (${TOTAL_MISSABLE_HIDDEN} missable). See all 8 pianos, the 12 Sealed Weapons, the Chicken Knife and Brave Blade choice, and the full equipment list.`,
     },
     {
       view: 'jobs' as const,
-      title: '22 Jobs, ABP Tables & Mix/Gaia',
+      title: 'Jobs & Abilities',
       icon: Swords,
       count: `${metrics.jobsDone} / ${JOB_CLASSES.length} jobs`,
       value: metrics.jobsDone,
       max: JOB_CLASSES.length,
-      note: `Interactive Crystal Matrix (${US_NUMBER.format(TOTAL_MASTER_ABP)} ABP total), level-by-level ABP tables, Chemist Mix, Geomancer Gaia, Animals, Dances & 4 GBA bonus jobs.`,
+      note: `See how many Ability Points (ABP) you need for each job and ability (${US_NUMBER.format(TOTAL_MASTER_ABP)} total), plus Mix recipes, Gaia attacks, Animals, Dances, and 4 GBA Advance jobs.`,
     },
     {
       view: 'magic' as const,
@@ -361,25 +361,25 @@ export function DrakeHubView({
       count: `${metrics.spellsDone} / ${MAGIC_SPELLS.length} spells`,
       value: metrics.spellsDone,
       max: MAGIC_SPELLS.length,
-      note: 'All 107 PR entries (18 White, 18 Black, 18 Time, 15 Summons, 30 Blue Magic, 8 Bard Songs) plus every W1/W2/W3 town & Phantom Village hidden shop.',
+      note: 'All 107 Pixel Remaster spells and songs: 18 White, 18 Black, 18 Time, 15 Summons, 30 Blue Magic, and 8 Bard Songs. Browse town shops, including the hidden ones in Phantom Village.',
     },
     {
       view: 'bestiary' as const,
-      title: 'Bestiary Tracker (302 PR)',
+      title: 'Bestiary (302 Entries)',
       icon: BookOpen,
       count: `${metrics.bestiaryDone} / ${BESTIARY_COUNT} entries`,
       value: metrics.bestiaryDone,
       max: BESTIARY_COUNT,
-      note: 'Full #001–#302 PR roster (228 normal + 74 bosses), 4 Genji steals banner, Blue Magic tags, rare spawns & shared-bestiary persistence notes.',
+      note: 'Look up all 228 regular enemies and 74 bosses in Pixel Remaster. Find rare enemies, Blue Magic teachers, and all 4 Genji steals. The Bestiary is shared across save files.',
     },
     {
       view: 'achievements' as const,
-      title: '39 Trophies & GBA Deltas',
+      title: 'Trophies & Editions',
       icon: Trophy,
       count: `${metrics.achievementsDone} / ${ACHIEVEMENTS.length} trophies`,
       value: metrics.achievementsDone,
       max: ACHIEVEMENTS.length,
-      note: 'All 39 PS4/Steam trophies (1P/4G/12S/22B = 1,350 pts) vs. 38 Xbox (1,000G), Management Laborer warning & PR vs. GBA Advance Sealed Temple deltas.',
+      note: 'Unlock all 39 PS4 and Steam trophies or all 38 Xbox achievements (1,000G). See tips for Management Laborer and what the GBA Advance version adds.',
     },
   ] as const;
 
@@ -393,18 +393,18 @@ export function DrakeHubView({
               <WindDrakeCrest className="h-12 w-12 shrink-0" decorative={false} />
               <div className="space-y-1">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-200">
-                  Wind Drake &amp; Four-Crystal Observatory · Zero-Missable Ledger
+                  Wind Drake &amp; Four-Crystal Observatory
                 </p>
                 <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
                   Final Fantasy V · Wind Drake 100% Guide
                 </h1>
                 <p className="max-w-2xl text-xs leading-relaxed text-emerald-100 sm:text-sm">
-                  Pixel Remaster baseline tracking all {TOTAL_CHESTS} canonical chests (
-                  {TOTAL_MISSABLE_CHESTS} missable), {TOTAL_HIDDEN_ITEMS} hidden items (
-                  {TOTAL_MISSABLE_HIDDEN} missable), {BESTIARY_COUNT} bestiary entries,{' '}
-                  {JOB_CLASSES.length} jobs ({US_NUMBER.format(TOTAL_MASTER_ABP)} ABP),{' '}
-                  {MAGIC_SPELLS.length} spells &amp; songs, 8 Pianos, 12 Sealed Weapons, 4 Genji
-                  steals, and {ACHIEVEMENTS.length} trophies—with GBA Advance Sealed Temple deltas.
+                  A step-by-step guide to Pixel Remaster. Find all {TOTAL_CHESTS} chests (
+                  {TOTAL_MISSABLE_CHESTS} missable) and {TOTAL_HIDDEN_ITEMS} hidden items (
+                  {TOTAL_MISSABLE_HIDDEN} missable). Track all {BESTIARY_COUNT} Bestiary entries,{' '}
+                  {JOB_CLASSES.length} jobs, {MAGIC_SPELLS.length} spells and songs, 8 pianos,
+                  12 Sealed Weapons, 4 Genji steals, and {ACHIEVEMENTS.length} trophies. Includes
+                  notes for GBA Advance players.
                 </p>
               </div>
             </div>
@@ -500,11 +500,12 @@ export function DrakeHubView({
                 aria-hidden="true"
               />
               <h2 className="font-display text-base font-bold text-ink">
-                Permanent Missables, 4 Genji Steals &amp; Completion Watch
+                Missables &amp; Collectibles
               </h2>
             </div>
             <span className="font-mono text-xs text-ink-secondary dark:text-emerald-200">
-              Single-char mastery: <strong className="text-crystal">{US_NUMBER.format(TOTAL_MASTER_ABP)} ABP</strong> · Jobs:{' '}
+              Ability Points (ABP) to master all jobs on one character:{' '}
+              <strong className="text-crystal">{US_NUMBER.format(TOTAL_MASTER_ABP)}</strong> · Jobs:{' '}
               <strong className="text-ink">
                 {metrics.jobsDone}/{JOB_CLASSES.length}
               </strong>
@@ -523,7 +524,7 @@ export function DrakeHubView({
                     cleared
                       ? 'ff5-gate-safe'
                       : card.urgent
-                        ? 'ff5-gate-ponr hover:border-teal-700 dark:hover:border-amber-300'
+                        ? 'ff5-gate-cutoff hover:border-teal-700 dark:hover:border-amber-300'
                         : 'ff5-gate-pending hover:border-teal-700 dark:hover:border-amber-300'
                   }`}
                 >
@@ -566,11 +567,10 @@ export function DrakeHubView({
             />
             <div className="min-w-0 flex-1 space-y-1">
               <p className="font-bold text-ink">
-                Pixel Remaster Baseline: Karnak Timer Pauses in Menus, 0 Missable Blue Magic &amp;
-                One-Character 22-Job Mastery ({US_NUMBER.format(TOTAL_MASTER_ABP)} ABP)
+                Pixel Remaster Tips
               </p>
               <p className="leading-relaxed text-ink-secondary">
-                In PR, Karnak&apos;s 10-minute timer pauses in menus and Thief&apos;s{' '}
+                In Pixel Remaster, Karnak&apos;s 10-minute timer pauses in menus and Thief&apos;s{' '}
                 <strong className="text-ink">Sprint</strong> stacks with default Run;{' '}
                 <strong className="text-ink">Dragoon Jump costs 10 ABP</strong> (560 total);{' '}
                 <strong className="text-ink">Tule&apos;s Piano IS revisitable in World 3</strong>;
@@ -583,7 +583,7 @@ export function DrakeHubView({
                         ? '3 bonus superbosses (323-entry Bestiary)'
                         : 'Omega Mk.II, Neo Shinryu & Enuo (323-entry Bestiary)'
                     } — all omitted from Pixel Remaster.`
-                  : ' Toggle GBA Advance above anytime for Sealed Temple & 4-bonus-job delta callouts.'}
+                  : ' Select GBA Advance above for notes on the Sealed Temple and four extra jobs.'}
               </p>
             </div>
           </div>
@@ -595,11 +595,10 @@ export function DrakeHubView({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-base font-bold text-ink">
-              Choose Your Completion Playstyle
+              Choose Your Playthrough Goal
             </h2>
             <p className="text-xs text-ink-muted">
-              Scopes Point of No Return cutoff gates and dashboard progress without hiding permanent
-              missable warnings.
+              Pick a goal to set what counts toward your progress. You’ll see all permanent cutoff warnings no matter what you choose.
             </p>
           </div>
         </div>
@@ -615,7 +614,7 @@ export function DrakeHubView({
       {/* Interactive 24-Stop 3-World & Rift Progression Schematic */}
       <section
         className="ff5-window p-4 sm:p-5"
-        aria-label="Three Worlds and Final Domain 24-Stop Point-of-No-Return schematic"
+        aria-label="Walkthrough map"
       >
         <ThreeWorldsRouteSchematic
           steps={orderedSteps}
@@ -630,7 +629,7 @@ export function DrakeHubView({
       <section className="ff5-window p-4 sm:p-5" aria-label="4-World completion breakdown">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold text-ink">
-            4-World Chest &amp; Route Breakdown
+            Chests &amp; Walkthrough Progress by World
           </h2>
           <span className="font-mono text-xs text-ink-secondary dark:text-emerald-200">
             {metrics.stepsDone} / {orderedSteps.length} stops · {metrics.totalChests} chests ·{' '}

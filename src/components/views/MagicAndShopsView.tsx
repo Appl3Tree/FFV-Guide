@@ -111,7 +111,7 @@ const SpellCard = memo(function SpellCard({
       <div className="mt-auto space-y-1 border-t ff5-divider px-1 pt-2 text-xs">
         <p className="text-ink-secondary">
           <strong className="text-ink">
-            {spell.school === 'blue' ? 'Earliest Source:' : 'Source / Unlock:'}
+            {spell.school === 'blue' ? 'Earliest Chance to Learn:' : 'Where to Get It:'}
           </strong>{' '}
           {spell.source}
           {spell.cost && spell.cost !== '—' && spell.cost !== '0 Gil' ? (
@@ -120,7 +120,7 @@ const SpellCard = memo(function SpellCard({
         </p>
         {spell.fallbackSource && (
           <p className="text-ink-muted">
-            <strong className="text-ink">W3 / Later Fallback:</strong> {spell.fallbackSource}
+            <strong className="text-ink">Where to Learn It Later:</strong> {spell.fallbackSource}
           </p>
         )}
       </div>
@@ -406,7 +406,7 @@ export function MagicAndShopsView({
               <p className="text-xs text-emerald-100 sm:text-sm">
                 All {counts.whiteTotal} White, {counts.blackTotal} Black, {counts.timeTotal} Time,{' '}
                 {counts.summonTotal} Summons, {counts.blueTotal} Blue Magic, {counts.songTotal} Bard
-                Songs &amp; every PR town shop (including Phantom Village hidden vendors).
+                Songs, and every Pixel Remaster town shop, including the hidden shops in Phantom Village.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-emerald-100">
@@ -464,7 +464,7 @@ export function MagicAndShopsView({
                 {activeTab === 'blue'
                   ? 'Zero Permanently Missable Blue Magic in Pixel Remaster (30/30)'
                   : activeTab === 'songs'
-                    ? '3 Missable Bard Songs (Istory W1, Lix W1, Library W3)'
+                    ? '3 Missable Bard Songs (Istory, Lix & the Library of the Ancients)'
                     : 'Missable Summons & Phantom Village Hidden Magic/Armor Vendors'}
               </strong>
               <span className="font-mono font-bold text-drake">
@@ -476,12 +476,11 @@ export function MagicAndShopsView({
             <p className="leading-relaxed text-ink-secondary">
               {activeTab === 'blue' ? (
                 <>
-                  Every single Blue Magic spell has a World 3 or final-area fallback—finish the
-                  battle without fleeing while a character has <strong className="text-ink">Learning</strong>{' '}
-                  equipped (cap 8 learns/battle).{' '}
-                  <strong className="text-ink">Mighty Guard</strong> is cleanly learned via{' '}
-                  <span className="font-mono">!Control</span> on{' '}
-                  <strong className="text-ink">Stingray (#203)</strong> near Phoenix Tower.
+                  You can still learn every Blue Magic spell in World 3 or the final area. Let the
+                  enemy hit a Blue Mage or a character with <strong className="text-ink">Learning</strong>{' '}
+                  with the spell, then win. You can learn up to 8 spells in one battle. Use Control
+                  on <strong className="text-ink">Stingray (#203)</strong> near Phoenix Tower to cast{' '}
+                  <strong className="text-ink">Mighty Guard</strong> on your party.
                 </>
               ) : activeTab === 'songs' ? (
                 <>
@@ -495,7 +494,7 @@ export function MagicAndShopsView({
                 </>
               ) : (
                 <>
-                  <strong className="text-ink">Shiva</strong> (Castle Walse W1),{' '}
+                  <strong className="text-ink">Shiva</strong> (Castle Walse, World 1),{' '}
                   <strong className="text-ink">Catoblepas</strong> (World 2 underwater cave forest),
                   and <strong className="text-ink">Carbuncle</strong> (World 2 final citadel 10F)
                   are <strong className="text-ink">permanently missable summons</strong>! Remember

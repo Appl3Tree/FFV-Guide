@@ -709,14 +709,14 @@
     color: #f0fdf9;
   }
 
-  .ff5-gate-ponr {
+  .ff5-gate-cutoff {
     border: 1px solid rgba(190, 18, 60, 0.32);
     border-left: 3px solid #be123c;
     background-color: #fff5f6;
     color: #0e2421;
   }
 
-  .dark .ff5-gate-ponr {
+  .dark .ff5-gate-cutoff {
     border-color: rgba(251, 113, 133, 0.28);
     border-left-color: #fb7185;
     background-color: rgba(136, 19, 55, 0.2);
@@ -983,12 +983,12 @@
     stroke: #fbbf24;
   }
 
-  .svg-node-ponr {
+  .svg-node-cutoff {
     fill: #fff1f2;
     stroke: #be123c;
   }
 
-  .dark .svg-node-ponr {
+  .dark .svg-node-cutoff {
     fill: rgba(136, 19, 55, 0.42);
     stroke: #fb7185;
   }

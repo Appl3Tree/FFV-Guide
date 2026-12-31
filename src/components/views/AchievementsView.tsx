@@ -43,9 +43,9 @@ const CATEGORY_LABELS: Record<AchievementEntry['category'], string> = {
 const VIEW_LABELS: Record<ActiveView, string> = {
   drakehub: 'Wind Drake Hub',
   walkthrough: 'Walkthrough',
-  chests: 'Chests & 12 Weapons',
-  jobs: '22 Jobs & ABP',
-  magic: 'Magic, Blue & Shops',
+  chests: 'Chests & Items',
+  jobs: '22 Jobs',
+  magic: 'Magic & Shops',
   bestiary: 'Bestiary',
   achievements: 'Trophies',
 };
@@ -140,11 +140,12 @@ export function AchievementsView({
         <div className="ff5-window-header flex flex-wrap items-center justify-between gap-3 px-3.5 py-4 sm:px-5">
           <div className="space-y-1">
             <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-              Achievements, Trophies &amp; Edition Deltas
+              Achievements, Trophies &amp; Editions
             </h1>
             <p className="text-xs text-emerald-100 sm:text-sm">
-              All 39 PS4 / Steam trophies (1P / 4G / 12S / 22B = 1,350 pts) vs. 38 Xbox achievements
-              (1,000G) plus Pixel Remaster vs. GBA Advance Sealed Temple differences.
+              Track 39 PS4 trophies or Steam achievements (1 Platinum, 4 Gold, 12 Silver, and 22
+              Bronze trophies on PS4, for 1,350 points) or 38 Xbox achievements (1,000G). See what
+              GBA Advance adds to the game, including the Sealed Temple.
             </p>
           </div>
 
@@ -218,17 +219,16 @@ export function AchievementsView({
               aria-hidden="true"
             />
             <p className="leading-relaxed text-ink-secondary">
-              <strong className="text-ink">Management Laborer (Single-Character Rule):</strong>{' '}
-              Requires mastering all <strong className="text-ink">22 jobs</strong> (
+              <strong className="text-ink">Management Laborer:</strong>{' '}
+              Master all <strong className="text-ink">22 jobs</strong> (
               <span className="font-mono font-bold text-ink">
-                {US_NUMBER.format(TOTAL_MASTER_ABP)} ABP
+                {US_NUMBER.format(TOTAL_MASTER_ABP)} Ability Points, or ABP
               </span>
-              ) on <strong className="text-ink">one party member</strong>—splitting jobs across
-              characters does NOT unlock it. Also note:{' '}
-              <strong className="text-ink">Piano Maestro</strong> has zero permanently missable
-              pianos (Tule IS revisitable in World 3!), and{' '}
-              <strong className="text-ink">Adventurous Wayfarer</strong> requires revisiting Ship
-              Graveyard once before World 1 ends if a launch patch skipped its flag.
+              ) on <strong className="text-ink">one character</strong>. Don’t split mastery across
+              the party. For <strong className="text-ink">Piano Maestro</strong>, you can still play
+              all 8 pianos in World 3, including Tule’s. For{' '}
+              <strong className="text-ink">Adventurous Wayfarer</strong>, step back into the Ship
+              Graveyard from the world map before leaving World 1 so it counts.
             </p>
           </div>
 
@@ -366,7 +366,7 @@ export function AchievementsView({
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-amber-200" aria-hidden="true" />
             <h2 className="font-display text-base font-bold text-white">
-              Edition Deltas: Pixel Remaster vs. GBA Advance (Sealed Temple &amp; 4 Bonus Jobs)
+              What Changes Between Pixel Remaster and GBA Advance?
             </h2>
           </div>
 

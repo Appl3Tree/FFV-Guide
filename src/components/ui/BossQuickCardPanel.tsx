@@ -44,7 +44,7 @@ export function BossQuickCardPanel({
             type="button"
             onClick={() => onJumpToBestiary(boss.bestiaryNo)}
             className="ff5-btn px-2.5 py-1 text-xs"
-            title={`Inspect Bestiary entry #${boss.bestiaryNo}`}
+            title={`Open Bestiary entry #${boss.bestiaryNo}`}
           >
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Entry #{boss.bestiaryNo}</span>
@@ -64,7 +64,7 @@ export function BossQuickCardPanel({
         <div className="space-y-0.5 py-0.5">
           <dt className="flex items-center gap-1 font-semibold uppercase tracking-wide text-ink-muted">
             <Shield className="h-3.5 w-3.5 text-teal-800 dark:text-emerald-300" aria-hidden="true" />
-            <span>Elem. Resists</span>
+            <span>Elemental Resistances</span>
           </dt>
           <dd className="font-medium text-ink">{boss.elementalResistances}</dd>
         </div>
@@ -72,7 +72,7 @@ export function BossQuickCardPanel({
         <div className="space-y-0.5 py-0.5">
           <dt className="flex items-center gap-1 font-semibold uppercase tracking-wide text-ink-muted">
             <Zap className="h-3.5 w-3.5 text-amber-800 dark:text-amber-300" aria-hidden="true" />
-            <span>Status Vulns</span>
+            <span>Statuses That Work</span>
           </dt>
           <dd className="font-medium text-ink">{boss.statusVulnerabilities}</dd>
         </div>
@@ -82,12 +82,12 @@ export function BossQuickCardPanel({
         <div className="rounded-r-md border-l-2 border-rose-700/75 bg-rose-800/5 py-1.5 pl-2.5 pr-2 dark:border-rose-400/75 dark:bg-rose-500/10">
           <p className="flex items-center gap-1.5 font-semibold text-rose-950 dark:text-rose-100">
             <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Steal / Drop / Phase Watch: {boss.stealDropWarning}</span>
+            <span>{boss.stealDropWarning}</span>
           </p>
         </div>
 
         <p className="leading-relaxed text-ink-secondary">
-          <strong className="text-ink">Recommended Jobs:</strong> {boss.recommendedJobs}
+          <strong className="text-ink">Party Setup:</strong> {boss.recommendedJobs}
         </p>
         <p className="leading-relaxed text-ink-secondary">
           <strong className="text-ink">Tactics:</strong> {boss.tactics}

@@ -11,21 +11,21 @@ const RECOVERY_CONFIG: Record<
   { label: string; shortLabel: string; hint: string; className: string }
 > = {
   'permanent-missable': {
-    label: 'Permanent Missable',
+    label: 'Permanently Missable',
     shortLabel: 'Missable',
-    hint: 'Locked out forever after its one-time dungeon, timer, boss phase, or transformation window closes.',
+    hint: 'Get this before the cutoff. You cannot come back for it afterward.',
     className: 'recovery-missable',
   },
   'world-cutoff': {
     label: 'World Cutoff',
     shortLabel: 'World Cutoff',
-    hint: 'Complete before crossing the active World transition or major story cutoff.',
+    hint: 'Finish this before moving on in the story.',
     className: 'recovery-cutoff',
   },
   revisitable: {
     label: 'Revisitable',
     shortLabel: 'Revisitable',
-    hint: 'Accessible later in the run right up to the final boss encounter.',
+    hint: 'You can come back for this later in the playthrough.',
     className: 'recovery-revisitable',
   },
   'gba-advance-only': {

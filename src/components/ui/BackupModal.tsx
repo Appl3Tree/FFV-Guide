@@ -87,7 +87,7 @@ export function BackupModal({
       if ((hadActiveRead || hadPendingAction) && openRef.current) {
         setFeedback({
           kind: 'err',
-          text: 'Pending backup action cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed, so this backup action stopped. Try again.',
         });
       }
     }
@@ -118,7 +118,7 @@ export function BackupModal({
     } catch (err) {
       setFeedback({
         kind: 'err',
-        text: err instanceof Error ? err.message : 'Unable to export backup JSON.',
+        text: err instanceof Error ? err.message : 'Could not save your backup file.',
       });
     }
   }
@@ -126,11 +126,11 @@ export function BackupModal({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(exportBackupJson(state));
-      setFeedback({ kind: 'ok', text: 'Backup JSON copied to clipboard.' });
+      setFeedback({ kind: 'ok', text: 'Backup text copied.' });
     } catch {
       setFeedback({
         kind: 'err',
-        text: 'Clipboard unavailable in this browser context. Use Download Backup instead.',
+        text: 'Could not copy your backup. Use Save Backup File instead.',
       });
     }
   }
@@ -138,14 +138,17 @@ export function BackupModal({
   function applyBackup(raw: string) {
     const parsed = parseBackupJson(raw);
     if (!parsed.ok) {
-      setFeedback({ kind: 'err', text: parsed.error });
+      const text = parsed.error === 'This backup file contains disallowed properties and cannot be imported.'
+        ? 'Invalid backup file. Choose an unmodified backup from this guide.'
+        : parsed.error;
+      setFeedback({ kind: 'err', text });
       return;
     }
     onReplaceState(parsed.state);
     setImportText('');
     setFeedback({
       kind: 'ok',
-      text: `Restored backup with ${Object.values(parsed.state.checked).filter(Boolean).length} checked entries.`,
+      text: `Backup loaded. ${Object.values(parsed.state.checked).filter(Boolean).length} items are checked.`,
     });
   }
 
@@ -186,7 +189,7 @@ export function BackupModal({
       if (sessionUidRef.current !== startedUid) {
         setFeedback({
           kind: 'err',
-          text: 'Backup restore cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed while the backup was loading. Try again.',
         });
         return;
       }
@@ -217,7 +220,7 @@ export function BackupModal({
       className="ff5-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Backup, Restore, and Wind Drake Ledger Notes"
+      aria-label="Backup and notes"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -229,13 +232,13 @@ export function BackupModal({
       >
         <div className="ff5-window-header flex items-center justify-between px-4 py-3">
           <h2 className="font-display text-base font-bold text-white">
-            Save Backup &amp; Wind Drake Notes
+            Backup &amp; Notes
           </h2>
           <button
             type="button"
             onClick={onClose}
             className="ff5-rail-btn px-2 py-1"
-            aria-label="Close backup modal"
+            aria-label="Close backup and notes"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -245,28 +248,28 @@ export function BackupModal({
           {/* Export */}
           <section className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-sm font-bold text-ink">Export Progress</h3>
+              <h3 className="font-display text-sm font-bold text-ink">Save Your Progress</h3>
               <span className="font-mono text-xs text-ink-muted">{checkedCount} items checked</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={handleDownload} className="ff5-btn ff5-btn-primary">
                 <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download JSON Backup</span>
+                <span>Save Backup File</span>
               </button>
               <button type="button" onClick={handleCopy} className="ff5-btn">
                 <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>Copy JSON</span>
+                <span>Copy Backup Text</span>
               </button>
             </div>
           </section>
 
           {/* Import */}
           <section className="space-y-2 border-t ff5-divider pt-4">
-            <h3 className="font-display text-sm font-bold text-ink">Restore Backup</h3>
+            <h3 className="font-display text-sm font-bold text-ink">Load Your Progress</h3>
             <div className="flex flex-wrap items-center gap-2">
               <label className="ff5-btn cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal-900 dark:focus-within:outline-amber-300">
                 <FileUp className="h-4 w-4" aria-hidden="true" />
-                <span>Choose JSON File</span>
+                <span>Load Backup File</span>
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -279,9 +282,9 @@ export function BackupModal({
               rows={3}
               value={importText}
               onChange={handleImportTextChange}
-              placeholder="Or paste exported backup JSON here..."
+              placeholder="Or paste your backup text here…"
               className="ff5-input font-mono text-xs"
-              aria-label="Paste backup JSON"
+              aria-label="Paste backup text"
             />
             <button
               type="button"
@@ -289,7 +292,7 @@ export function BackupModal({
               onClick={() => applyBackup(importText)}
               className="ff5-btn ff5-btn-viridian"
             >
-              Restore Pasted JSON
+              Load Backup Text
             </button>
           </section>
 
@@ -301,7 +304,7 @@ export function BackupModal({
                 className="flex items-center gap-1.5 font-display text-sm font-bold text-ink"
               >
                 <StickyNote className="h-4 w-4 text-drake" aria-hidden="true" />
-                <span>Job Mastery, Genji &amp; Blue Magic Notes</span>
+                <span>Playthrough Notes</span>
               </label>
               <span className="font-mono text-xs text-ink-muted">
                 {state.notes.length} / {MAX_NOTES_LENGTH}
@@ -313,7 +316,7 @@ export function BackupModal({
               maxLength={MAX_NOTES_LENGTH}
               value={state.notes}
               onChange={(e) => onUpdateNotes(e.target.value)}
-              placeholder="Track your designated Management Laborer character, 4 Genji steals, 8 Pianos, 30 Blue Magic learns, or Chicken Knife escape counts..."
+              placeholder="Write down what you found, what to do next, or anything you want to remember…"
               className="ff5-input text-xs"
             />
           </section>
@@ -335,7 +338,7 @@ export function BackupModal({
             ) : (
               <div className="flex flex-wrap items-center gap-2 rounded-md border border-rose-600/50 bg-rose-600/10 p-3">
                 <p className="w-full text-xs font-medium text-ink">
-                  This clears every checked walkthrough stop, chest &amp; hidden-item sweep, Piano, Sealed Weapon, job mastery, spell, monster, and trophy. Preferences and notes stay intact.
+                  This unchecks every item in the guide. Your settings and notes will stay as they are.
                 </p>
                 <button
                   type="button"

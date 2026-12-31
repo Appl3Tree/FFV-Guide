@@ -81,10 +81,10 @@ function shortNodeLabel(step: WalkthroughStep, spoilerSafe: boolean): string {
 
 function nodeFooterLeft(step: WalkthroughStep, spoilerSafe: boolean): string {
   if (step.missableChestCount > 0) {
-    return `${step.missableChestCount}m chests`;
+    return `${step.missableChestCount} missable chests`;
   }
   if (step.missableHiddenCount > 0) {
-    return `${step.missableHiddenCount}m hidden`;
+    return `${step.missableHiddenCount} missable items`;
   }
   return worldShortLabel(step.worldTag, spoilerSafe);
 }
@@ -115,7 +115,7 @@ export function ThreeWorldsRouteSchematic({
         viewBox="0 0 980 656"
         className="h-auto w-full min-w-[700px] select-none"
         role="group"
-        aria-label="Interactive Final Fantasy V Three-World and Final Domain 24-Stop Point-of-No-Return Schematic showing all chronological stops and permanent cutoff locks"
+        aria-label="Walkthrough map with 24 stops and points of no return"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -155,14 +155,14 @@ export function ThreeWorldsRouteSchematic({
         {/* Header */}
         <text x="28" y="38" fontSize="14.2" className="svg-title">
           {spoilerSafe
-            ? 'THREE WORLDS & FINAL DOMAIN — 24-STOP CUTOFF SCHEMATIC'
-            : 'WORLD 1 · GALUF WORLD · MERGED WORLD · RIFT — 24-STOP CUTOFF SCHEMATIC'}
+            ? 'WALKTHROUGH MAP — 24 STOPS'
+            : 'WORLD 1 · GALUF’S WORLD · MERGED WORLD · RIFT'}
         </text>
         <text x="952" y="38" fontSize="10.2" textAnchor="end" className="svg-mono">
-          CHRONOLOGICAL ROUTE · NOT A GEOGRAPHIC MAP
+          STORY ORDER
         </text>
         <text x="28" y="58" fontSize="11" className="svg-subtitle">
-          24 Verified Stops · {TOTAL_CHESTS} Chests ({TOTAL_MISSABLE_CHESTS} Missable) ·{' '}
+          24 Stops · {TOTAL_CHESTS} Chests ({TOTAL_MISSABLE_CHESTS} Missable) ·{' '}
           {TOTAL_HIDDEN_ITEMS} Hidden Items ({TOTAL_MISSABLE_HIDDEN} Missable) · Click any stop to
           jump
         </text>
@@ -227,7 +227,7 @@ export function ThreeWorldsRouteSchematic({
             : isDone
               ? 'svg-node-box svg-node-done'
               : ponr
-                ? 'svg-node-box svg-node-ponr'
+                ? 'svg-node-box svg-node-cutoff'
                 : 'svg-node-box';
 
           const orderTag = `#${String(step.order).padStart(2, '0')}`;
@@ -326,16 +326,16 @@ export function ThreeWorldsRouteSchematic({
             className="svg-tier-band"
           />
           <text x="794" y="516" fontSize="9.4" className="svg-mono">
-            MAJOR CUTOFF LOCKS
+            MAJOR CUTOFFS
           </text>
           <text x="794" y="534" fontSize="9.8" className="svg-label">
-            Karnak 10m · W1→W2
+            Karnak escape · Meteorite warp
           </text>
           <text x="794" y="549" fontSize="9.8" className="svg-label">
-            {spoilerSafe ? 'W2 Citadel · Fork Twr' : 'Exdeath 11F · Fork Twr'}
+            {spoilerSafe ? 'Dark Castle · Fork Tower' : 'Exdeath 11F · Fork Tower'}
           </text>
           <text x="794" y="564" fontSize="8.8" className="svg-subtitle">
-            {TOTAL_MISSABLE_CHESTS}m ch · {TOTAL_MISSABLE_HIDDEN}m hid · 4 Genji
+            {TOTAL_MISSABLE_CHESTS} chests · {TOTAL_MISSABLE_HIDDEN} hidden · 4 Genji
           </text>
         </g>
 

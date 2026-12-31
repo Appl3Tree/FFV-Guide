@@ -17,8 +17,8 @@ import type { SyncStatus } from '../../types/guide';
 
 const AUTH_MODES: readonly { id: 'signin' | 'signup' | 'reset'; label: string }[] = [
   { id: 'signin', label: 'Sign In' },
-  { id: 'signup', label: 'Create' },
-  { id: 'reset', label: 'Reset' },
+  { id: 'signup', label: 'Create Account' },
+  { id: 'reset', label: 'Reset Password' },
 ];
 
 interface AuthSyncModalProps {
@@ -36,12 +36,12 @@ interface AuthSyncModalProps {
 }
 
 const STATUS_LABELS: Record<SyncStatus, string> = {
-  'local-only': 'Local Browser Storage Only',
-  'signed-out': 'Signed Out (Local Storage Active)',
-  syncing: 'Syncing with Cloud...',
-  synced: 'Synced Across Devices',
-  conflict: 'Sync Conflict Needs Resolution',
-  error: 'Sync Error',
+  'local-only': 'Saved on this device',
+  'signed-out': 'Signed out. Saved on this device.',
+  syncing: 'Syncing progress…',
+  synced: 'Synced across devices',
+  conflict: 'Choose which progress to keep',
+  error: 'Could not sync progress',
 };
 
 export function AuthSyncModal({
@@ -159,7 +159,7 @@ export function AuthSyncModal({
     setBusy(true);
     try {
       await onSignOut();
-      setNotice('Signed out. Progress remains saved locally in this browser.');
+      setNotice('Signed out. Your progress is still saved on this device.');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'Unable to sign out.');
     } finally {
@@ -172,7 +172,7 @@ export function AuthSyncModal({
       className="ff5-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Cloud Sync and Account"
+      aria-label="Cloud account"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -189,13 +189,13 @@ export function AuthSyncModal({
             ) : (
               <CloudOff className="h-5 w-5 text-amber-200" aria-hidden="true" />
             )}
-            <h2 className="font-display text-base font-bold text-white">Cloud Progress Sync</h2>
+            <h2 className="font-display text-base font-bold text-white">Cloud Account</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="ff5-rail-btn px-2 py-1"
-            aria-label="Close cloud sync modal"
+            aria-label="Close account settings"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -209,9 +209,8 @@ export function AuthSyncModal({
 
           {!firebaseEnabled ? (
             <div className="ff5-panel-muted space-y-2 p-4 text-sm text-ink-secondary">
-              <p className="font-semibold text-ink">Local Browser Save Active</p>
               <p className="text-xs leading-relaxed">
-                Every checklist item, preference, and personal note is saved automatically on this device. You can also move progress between devices anytime using the Backup &amp; Export window.
+                Your checklist, settings, and notes are saved here automatically. Use Backup to move your progress to another device.
               </p>
             </div>
           ) : user ? (
@@ -222,10 +221,10 @@ export function AuthSyncModal({
                   <span className="font-semibold">Connected Account</span>
                 </div>
                 <p className="font-mono text-xs text-ink">
-                  {user.email ?? user.displayName ?? user.uid}
+                  {user.email ?? user.displayName ?? 'Signed in'}
                 </p>
                 <p className="text-xs text-ink-muted">
-                  Checklist progress, theme, Spoiler-Safe mode, and notes sync automatically across devices. Focus mode and playstyle choice stay tailored per device.
+                  Your checklist, theme, spoiler settings, and notes sync across devices. Your playthrough goal and Focus Mode stay on this device.
                 </p>
               </div>
 
@@ -260,7 +259,7 @@ export function AuthSyncModal({
               <div
                 className="grid grid-cols-3 gap-1.5"
                 role="tablist"
-                aria-label="Authentication mode"
+                aria-label="Account options"
               >
                 {AUTH_MODES.map((tab, idx) => {
                   const selected = mode === tab.id;

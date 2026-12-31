@@ -1037,7 +1037,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "drop"
       }
     ],
-    "notes": "ROM Level 0 (vulnerable to all Level-N Blue Magic). Kill Cur Nakks first in the exit fight to trigger #238 Iron Claw.",
+    "notes": "At Lv. 0, all level-based Blue Magic works on this enemy. In the exit fight, defeat the three Cur Nakks first to bring out Iron Claw (#238).",
     "world": 1,
     "isMissable": true,
     "missableCutoff": "Karnak Castle 10-minute escape — locks permanently once castle explodes."
@@ -4128,7 +4128,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "drop"
       }
     ],
-    "notes": "ROM Level 0 (vulnerable to all Level-N Blue Magic).",
+    "notes": "At Lv. 0, all level-based Blue Magic works on this enemy.",
     "world": 3
   },
   {
@@ -5600,7 +5600,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     "world": 3,
     "blueMagic": "Mighty Guard (Control)",
     "isRare": true,
-    "rareRate": "1/16 encounter rate on W3 sea near Carwen / Phoenix Tower (Control for Mighty Guard!)"
+    "rareRate": "1/16 encounter rate on World 3 sea near Carwen / Phoenix Tower (Control for Mighty Guard!)"
   },
   {
     "no": "204",
@@ -6520,11 +6520,11 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "drop"
       }
     ],
-    "notes": "Castle Walse Water Tower — optional W1 boss; locks at World 1 -> World 2.",
+    "notes": "Castle Walse Water Tower — optional World 1 boss; locks at World 1 -> World 2.",
     "world": 1,
     "isBoss": true,
     "isMissable": true,
-    "missableCutoff": "Castle Walse Water Tower — optional W1 boss; locks at World 1 -> World 2."
+    "missableCutoff": "Castle Walse Water Tower — optional World 1 boss; locks at World 1 -> World 2."
   },
   {
     "no": "235",
@@ -6711,7 +6711,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     "exp": 0,
     "gil": 0,
     "abp": 3,
-    "locations": "Forest East of Istory (World 1), Void Castle (fallback)",
+    "locations": "Forest East of Istory (World 1), Void Castle (later)",
     "weaknesses": "None",
     "elementalResistances": "Absorbs: Lightning",
     "statusVulnerabilities": "KO, Mini, Darkness, Berserk, Slow, Stop",
@@ -7218,7 +7218,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     "exp": 0,
     "gil": 0,
     "abp": 3,
-    "locations": "Drakenvale (Rescue Event), Final Dimensional Void (fallback)",
+    "locations": "Drakenvale (rescue battle), Final Dimensional Void (later)",
     "weaknesses": "None",
     "elementalResistances": "None",
     "statusVulnerabilities": "Silence, Darkness, Poison, Sleep, Paralyze, Confuse, Berserk, Slow, Stop, Old",
@@ -7525,7 +7525,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "steal"
       }
     ],
-    "notes": "Auto: Shell, Protect. PR v1.1.0 fixed HP-drain instant-kill bug. Use Knight Cover + Guard + Float + Blizzaga / Spellblade Blizzaga.",
+    "notes": "Starts with Shell and Protect. In Pixel Remaster version 1.1.0 and later, HP-draining attacks no longer defeat it instantly. Use a Knight with Cover and Guard, cast Float, and attack with Blizzaga or Spellblade Blizzaga.",
     "world": 2,
     "isBoss": true,
     "isMissable": true,
@@ -8321,7 +8321,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "drop"
       }
     ],
-    "notes": "Destroy all 4 Barriers (#297) first. Drop #296 below 10,000 HP WITHOUT bursting to 0 so #298 Gilgamesh arrives! Note: Loading PR starred Clear Data respawns this boss.",
+    "notes": "Destroy all 4 Barriers (#297) first. Bring #296 below 10,000 HP without defeating it so Gilgamesh (#298) arrives. This boss returns when you load starred clear data in Pixel Remaster.",
     "world": 4,
     "spoilerName": "Necrophobe",
     "blueMagic": "Flash",
@@ -8533,8 +8533,8 @@ export const GILGAMESH_GENJI_STEALS: readonly {
     bestiaryNo: '272',
     pickupId: 'pickup-11f-empty-chest-genji-helm',
     location: 'World 2 Dark Castle 11F (Gilgamesh Fight #4)',
-    hpPhase: 'Phase 1: 55,000 HP -> Phase 2 Transformed: 60,000 HP',
-    trap: 'MUST open the 11F Empty Chest to trigger! Steal ONLY during Transformed Phase 2 before auto-banishment (skipping locks #272, #295 & #298!).',
+    hpPhase: '55,000 HP at first, then 60,000 HP after transforming',
+    trap: 'Open the empty chest on 11F to start the fight. Wait for him to transform, then steal before he is banished. Skipping this fight also skips #295 and #298.',
   },
   {
     piece: 'Genji Shield',
@@ -8550,6 +8550,6 @@ export const GILGAMESH_GENJI_STEALS: readonly {
     pickupId: 'pickup-genji-armor',
     location: 'Final Dimensional Void — Final Floor Area 4 (Necrophobe Fight — Gilgamesh #6)',
     hpPhase: '55,000 HP (arrives when #296 Necrophobe drops below 10,000 HP)',
-    trap: 'Do NOT burst Necrophobe from >10,000 to 0 HP! Steal during Gilgamesh’s dialogue BEFORE he uses Self-Destruct.',
+    trap: 'Don’t defeat Necrophobe before Gilgamesh appears. Steal during Gilgamesh’s dialogue before he uses Self-Destruct.',
   },
 ];

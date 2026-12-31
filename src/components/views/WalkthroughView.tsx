@@ -79,12 +79,12 @@ const WORLD_LABELS: Record<
 };
 
 const PICKUP_CATEGORY_LABELS: Record<RoutePickupCheck['category'], string> = {
-  'chest-sweep': 'Chest Sweep',
+  'chest-sweep': 'Chests / Exploration',
   'hidden-item': 'Hidden Item',
   'genji-steal': 'Genji Steal',
-  'missable-bestiary': 'Missable Bestiary',
+  'missable-bestiary': 'Missable Enemies',
   summon: 'Summon',
-  'song-piano': 'Song / Piano',
+  'song-piano': 'Music',
   'tablet-weapon': 'Tablet / Weapon',
   'blue-magic': 'Blue Magic',
 };
@@ -219,7 +219,7 @@ export function WalkthroughView({
       setGateBlockedStepId(null);
     } else {
       const count = gateEval.remainingIds.length;
-      const nextMessage = `Resolve ${count} remaining gate ${count === 1 ? 'item' : 'items'} before clearing ${blockedStep.gate.title}.`;
+      const nextMessage = `Check off the ${count} remaining ${count === 1 ? 'item' : 'items'} before marking this stop complete.`;
       if (nextMessage !== gateBlockMessage) {
         setGateBlockMessage(nextMessage);
       }
@@ -298,7 +298,7 @@ export function WalkthroughView({
       const count = gateEval.remainingIds.length;
       setGateBlockedStepId(step.id);
       setGateBlockMessage(
-        `Resolve ${count} remaining gate ${count === 1 ? 'item' : 'items'} before clearing ${step.gate.title}.`,
+        `Check off the ${count} remaining ${count === 1 ? 'item' : 'items'} before marking this stop complete.`,
       );
       document.getElementById(`gate-${step.gate.id}`)?.scrollIntoView({
         behavior: getScrollBehavior(),
@@ -341,12 +341,12 @@ export function WalkthroughView({
         <div className="ff5-window-header flex flex-wrap items-center justify-between gap-3 px-3.5 py-4 sm:px-5">
           <div className="space-y-1">
             <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-              Chronological 100% Walkthrough
+              100% Walkthrough
             </h1>
             <p className="text-xs text-emerald-100 sm:text-sm">
-              24 verified stops · {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) ·{' '}
-              {TOTAL_HIDDEN_ITEMS} hidden items ({TOTAL_MISSABLE_HIDDEN} missable) · Point of No
-              Return gates, boss cards &amp; Bestiary details.
+              Follow all 24 stops in story order. Find {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS}{' '}
+              missable) and {TOTAL_HIDDEN_ITEMS} hidden items ({TOTAL_MISSABLE_HIDDEN} missable),
+              with boss tips and checklists for points of no return.
             </p>
           </div>
 
@@ -429,7 +429,7 @@ export function WalkthroughView({
             {nextOpenGate ? (
               <div
                 className={`flex min-w-0 flex-col items-start justify-between gap-2 rounded-md p-3 sm:flex-row sm:items-center ${
-                  nextOpenGate.gate.isPermanentPonr ? 'ff5-gate-ponr' : 'ff5-gate-pending'
+                  nextOpenGate.gate.isPermanentPonr ? 'ff5-gate-cutoff' : 'ff5-gate-pending'
                 }`}
               >
                 <div className="w-full min-w-0 space-y-0.5 sm:flex-1">
@@ -448,7 +448,7 @@ export function WalkthroughView({
                     <span className="min-w-0 break-words">
                       {nextOpenGate.gate.isPermanentPonr
                         ? 'Next Point of No Return'
-                        : 'Next Preparation Gate'}{' '}
+                        : 'Next Checklist'}{' '}
                       · {nextOpenGate.remaining} Remaining
                     </span>
                   </p>
@@ -462,7 +462,7 @@ export function WalkthroughView({
                   onClick={() => jumpToStep(nextOpenGate.step.id)}
                   className="ff5-btn ff5-btn-primary shrink-0 px-3 py-1.5 text-xs"
                 >
-                  Jump to Gate
+                  See Checklist
                 </button>
               </div>
             ) : (
@@ -472,7 +472,7 @@ export function WalkthroughView({
                   aria-hidden="true"
                 />
                 <span className="min-w-0 font-semibold text-ink">
-                  All Point-of-No-Return &amp; Preparation Gates Cleared
+                  All cutoff checks complete
                 </span>
               </div>
             )}
@@ -612,6 +612,8 @@ export function WalkthroughView({
           {visibleSteps.map((step) => {
             const stepDone = Boolean(checked[step.checkId]);
             const worldMeta = WORLD_LABELS[step.worldTag];
+            const jobsUnlocked = step.order >= 2;
+            const controlUnlocked = step.order >= 6;
 
             const linkedChestLocs = (step.linkedChestLocationIds ?? [])
               .map((id) => CHEST_LOCATION_BY_ID[id])
@@ -729,10 +731,8 @@ export function WalkthroughView({
                           ONE-TIME DUNGEON — PERMANENT POINT OF NO RETURN
                         </p>
                         <p className="mt-0.5 leading-relaxed">
-                          This dungeon collapses, sinks, or seals permanently once cleared. Confirm
-                          every missable chest ({step.missableChestCount} chests), local Bestiary
-                          entry,
-                          and boss steal before triggering the exit sequence.
+                          You can’t return to this area after its cutoff. Follow the checklist below
+                          before moving on.
                         </p>
                       </div>
                     </div>
@@ -744,7 +744,7 @@ export function WalkthroughView({
                   {/* Numbered Route Directions */}
                   <div className="ff5-panel p-3.5">
                     <h3 className="font-display text-xs font-bold uppercase tracking-wider text-drake">
-                      Route Directions
+                      What to Do
                     </h3>
                     <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
                       {step.directions.map((line, i) => (
@@ -781,7 +781,7 @@ export function WalkthroughView({
                   {step.pickupChecks.length > 0 && (
                     <div className="space-y-2">
                       <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink-muted">
-                        Key Pickups, Genji Steals, Pianos &amp; Milestones ({step.pickupChecks.length})
+                        What to Check Off ({step.pickupChecks.length})
                       </h3>
                       <div className="grid gap-2 sm:grid-cols-2">
                         {step.pickupChecks.map((pickup) => (
@@ -809,7 +809,7 @@ export function WalkthroughView({
                   {step.bossCards && step.bossCards.length > 0 && (
                     <div className="space-y-2.5">
                       <h3 className="font-display text-xs font-bold uppercase tracking-wider text-drake">
-                        Boss Quick-Cards
+                        Boss Tips
                       </h3>
                       <div className="grid gap-3 lg:grid-cols-2">
                         {step.bossCards.map((boss) => (
@@ -880,12 +880,9 @@ export function WalkthroughView({
                                 )}
                                 badge={<RecoveryBadge status={loc.recovery} compact />}
                                 subtitle={
-                                  <>
-                                    <span className="block text-ink-secondary">
-                                      <strong>Notable:</strong> {loc.notableLoot.join(', ')}
-                                    </span>
-                                    <span className="block">{loc.notes}</span>
-                                  </>
+                                  <span className="block text-ink-secondary">
+                                    <strong>What to find:</strong> {loc.notableLoot.join(', ')}
+                                  </span>
                                 }
                               />
                             );
@@ -959,6 +956,10 @@ export function WalkthroughView({
                                   );
                                 }
 
+                                const loot = jobsUnlocked
+                                  ? full.drops
+                                  : full.drops.filter((drop) => drop.kind === 'drop');
+
                                 return (
                                   <CheckBoxRow
                                     key={full.id}
@@ -984,17 +985,16 @@ export function WalkthroughView({
                                         {full.isBoss && (
                                           <span className="ff5-pill school-song">Boss</span>
                                         )}
-                                        {full.blueMagic && (
-                                          <span className="ff5-pill school-blue">
-                                            Blue: {full.blueMagic}
-                                          </span>
-                                        )}
+                                        {jobsUnlocked && full.blueMagic &&
+                                          (controlUnlocked || !full.blueMagic.includes('Control')) && (
+                                            <span className="ff5-pill school-blue">
+                                              Blue Magic: {full.blueMagic}
+                                            </span>
+                                          )}
                                         {full.isRare && (
                                           <span className="ff5-pill recovery-cutoff">
                                             <Flame className="h-3 w-3" aria-hidden="true" />
-                                            <span>
-                                              Rare{full.rareRate ? ` · ${full.rareRate}` : ''}
-                                            </span>
+                                            <span>Rare</span>
                                           </span>
                                         )}
                                       </span>
@@ -1002,9 +1002,11 @@ export function WalkthroughView({
                                     subtitle={
                                       <span className="mt-1 block space-y-1">
                                         <span className="flex flex-wrap gap-x-2.5 gap-y-0.5 font-mono text-[11px] font-semibold text-ink">
-                                          <span>Lv.{full.level}</span>
+                                          <span>Lv. {full.level}</span>
                                           <span>HP {full.hp}</span>
-                                          <span>ABP {full.abp}</span>
+                                          {jobsUnlocked && (
+                                            <span title="Ability Points">ABP {full.abp}</span>
+                                          )}
                                           <span>Gil {US_NUMBER.format(full.gil)}</span>
                                           <span>EXP {US_NUMBER.format(full.exp)}</span>
                                         </span>
@@ -1017,29 +1019,35 @@ export function WalkthroughView({
                                           </span>
                                           <span className="block">
                                             <strong className="text-teal-800 dark:text-emerald-300">
-                                              Elemental Resists:
+                                              Elemental Resistances:
                                             </strong>{' '}
                                             {full.elementalResistances}
                                           </span>
                                           <span className="block">
                                             <strong className="text-amber-800 dark:text-amber-300">
-                                              Status Vulns:
+                                              Statuses That Work:
                                             </strong>{' '}
                                             {full.statusVulnerabilities}
                                           </span>
                                         </span>
-                                        {full.drops.length > 0 && (
+                                        {loot.length > 0 && (
                                           <span className="block text-ink-secondary">
-                                            <strong className="text-ink">Drops / Steals:</strong>{' '}
-                                            {full.drops
-                                              .map(
-                                                (d) =>
-                                                  `${resolveSpoilerText(d.item, d.spoilerItem, spoilerSafe, false)} (${d.kind})`,
-                                              )
+                                            <strong className="text-ink">
+                                              {jobsUnlocked ? 'Drops / Steals:' : 'Drops:'}
+                                            </strong>{' '}
+                                            {loot
+                                              .map((drop) => {
+                                                const item = resolveSpoilerText(
+                                                  drop.item,
+                                                  drop.spoilerItem,
+                                                  spoilerSafe,
+                                                  false,
+                                                );
+                                                return jobsUnlocked ? `${item} (${drop.kind})` : item;
+                                              })
                                               .join(', ')}
                                           </span>
                                         )}
-                                        <span className="block text-ink-muted">{full.notes}</span>
                                       </span>
                                     }
                                   />
@@ -1057,7 +1065,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Sparkles className="h-4 w-4 text-drake" aria-hidden="true" />
                             <span>
-                              Spells, Blue Magic &amp; Songs (
+                              Spells to Learn (
                               {linkedSpells.filter((s) => Boolean(checked[s.id])).length}/
                               {linkedSpells.length})
                             </span>
@@ -1084,7 +1092,7 @@ export function WalkthroughView({
                                 />
                               }
                               badge={<RecoveryBadge status={spell.recovery} compact />}
-                              subtitle={`${spell.source} — ${spell.effect}`}
+                              subtitle={spell.effect}
                             />
                           ))}
                         </div>
@@ -1097,7 +1105,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Swords className="h-4 w-4 text-drake" aria-hidden="true" />
                             <span>
-                              Crystal Jobs Unlocked ({linkedJobs.length} Jobs ·{' '}
+                              Jobs Unlocked ({linkedJobs.length} ·{' '}
                               {linkedJobs.filter((j) => Boolean(checked[j.checkId])).length}{' '}
                               Mastered)
                             </span>
@@ -1108,10 +1116,6 @@ export function WalkthroughView({
                           />
                         </summary>
                         <div className="space-y-2 p-3">
-                          <p className="text-[11px] leading-relaxed text-ink-muted">
-                            Story milestone reference — track full single-character ABP mastery
-                            (12,813 ABP) in the <strong className="text-ink">22 Jobs</strong> tab.
-                          </p>
                           {linkedJobs.map((job) => {
                             const isMastered = Boolean(checked[job.checkId]);
                             return (
@@ -1135,17 +1139,13 @@ export function WalkthroughView({
                                       </span>
                                     )}
                                   </div>
-                                  <p className="text-ink-secondary">{job.role}</p>
-                                  <p className="text-ink-muted">
-                                    Inherits: {job.freelancerInheritance}
-                                  </p>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={() => onNavigate('jobs', job.id)}
                                   className="ff5-btn shrink-0 px-2.5 py-1 text-xs"
                                 >
-                                  <span>Inspect ABP Table</span>
+                                  <span>See Abilities</span>
                                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                                 </button>
                               </div>
@@ -1161,7 +1161,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Trophy className="h-4 w-4 text-drake" aria-hidden="true" />
                             <span>
-                              Linked Trophies / Achievements (
+                              Trophies &amp; Achievements (
                               {
                                 linkedAchievements.filter((a) => Boolean(checked[a.checkId]))
                                   .length
@@ -1207,7 +1207,7 @@ export function WalkthroughView({
                           : 'ff5-panel-muted'
                       }`}
                     >
-                      <strong className="text-ink">GBA Advance / Version Note:</strong>{' '}
+                      <strong className="text-ink">Edition Note:</strong>{' '}
                       <span className="text-ink-secondary">{step.editionNote}</span>
                     </div>
                   )}

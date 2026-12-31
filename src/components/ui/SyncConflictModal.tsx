@@ -11,7 +11,7 @@ interface SyncConflictModalProps {
 }
 
 function formatStamp(ts: number): string {
-  if (!ts) return 'No timestamp';
+  if (!ts) return 'No save time';
   try {
     return new Date(ts).toLocaleString();
   } catch {
@@ -51,7 +51,7 @@ export function SyncConflictModal({
       className="ff5-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Resolve Cloud Sync Conflict"
+      aria-label="Choose which progress to keep"
     >
       <div
         ref={dialogRef}
@@ -60,12 +60,12 @@ export function SyncConflictModal({
       >
         <div className="ff5-window-header flex items-center gap-2 px-4 py-3">
           <ShieldAlert className="h-5 w-5 text-amber-200" aria-hidden="true" />
-          <h2 className="font-display text-base font-bold text-white">Sync Conflict Detected</h2>
+          <h2 className="font-display text-base font-bold text-white">Which Progress Should We Keep?</h2>
         </div>
 
         <div className="space-y-4 overflow-y-auto p-5 text-sm">
           <p className="text-ink-secondary">
-            Your browser and cloud save both have different checklist items marked. Choose how you want to reconcile them.
+            Your device and cloud account have different items checked. Choose one save or combine both checklists.
           </p>
 
           <div className="grid gap-3 sm:grid-cols-2">
@@ -124,7 +124,7 @@ export function SyncConflictModal({
               className="ff5-btn ff5-btn-primary flex-1"
             >
               <GitMerge className="h-4 w-4" aria-hidden="true" />
-              <span>Merge Both</span>
+              <span>Combine Both</span>
             </button>
             <button
               type="button"
@@ -133,7 +133,7 @@ export function SyncConflictModal({
               className="ff5-btn flex-1"
             >
               <HardDrive className="h-4 w-4" aria-hidden="true" />
-              <span>Keep Device</span>
+              <span>Keep This Device’s Save</span>
             </button>
             <button
               type="button"
@@ -142,7 +142,7 @@ export function SyncConflictModal({
               className="ff5-btn flex-1"
             >
               <CloudDownload className="h-4 w-4" aria-hidden="true" />
-              <span>Use Cloud</span>
+              <span>Keep Cloud Save</span>
             </button>
           </div>
         </div>

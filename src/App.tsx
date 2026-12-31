@@ -264,9 +264,9 @@ export default function App() {
     return [
       { id: 'drakehub', label: 'Wind Drake Hub', badge: `${playstyleSummary.percent}%` },
       { id: 'walkthrough', label: 'Walkthrough', badge: `${stepsDone}/${orderedSteps.length}` },
-      { id: 'chests', label: 'Chests & 12 Weapons', badge: `${chestsDone}/${totalChests}` },
-      { id: 'jobs', label: '22 Jobs & ABP', badge: `${jobsDone}/${JOB_CLASSES.length}` },
-      { id: 'magic', label: 'Magic, Blue & Shops', badge: `${spellsDone}/${MAGIC_SPELLS.length}` },
+      { id: 'chests', label: 'Chests & Items', badge: `${chestsDone}/${totalChests}` },
+      { id: 'jobs', label: '22 Jobs', badge: `${jobsDone}/${JOB_CLASSES.length}` },
+      { id: 'magic', label: 'Magic & Shops', badge: `${spellsDone}/${MAGIC_SPELLS.length}` },
       { id: 'bestiary', label: 'Bestiary', badge: `${bestiaryDone}/${BESTIARY_COUNT}` },
       {
         id: 'achievements',
@@ -328,12 +328,12 @@ export default function App() {
   }
 
   const syncBadgeLabel = useMemo(() => {
-    if (!firebaseEnabled) return 'Local';
-    if (syncStatus === 'conflict') return 'Conflict';
+    if (!firebaseEnabled) return 'Saved on this device';
+    if (syncStatus === 'conflict') return 'Choose a save';
     if (syncStatus === 'syncing') return 'Syncing';
     if (syncStatus === 'synced' && user) return 'Synced';
-    if (syncStatus === 'error') return 'Error';
-    return 'Sync';
+    if (syncStatus === 'error') return 'Could not sync';
+    return 'Cloud account';
   }, [firebaseEnabled, syncStatus, user]);
 
   const renderSidebar = (playstyleIdPrefix: string) => (
@@ -365,7 +365,7 @@ export default function App() {
       {/* Main Wind Drake Command Menu */}
       <nav aria-label="Guide sections" className="ff5-window p-2.5">
         <p className="px-2 pb-2 font-display text-[11px] font-bold uppercase tracking-widest text-drake">
-          Wind Drake Ledger
+          Guide Sections
         </p>
         <ul className="space-y-1">
           {navItems.map((item) => {
@@ -404,7 +404,7 @@ export default function App() {
       {nextGate ? (
         <div
           className={`space-y-2 rounded-lg p-3 text-xs ${
-            nextGate.isPermanentPonr ? 'ff5-gate-ponr' : 'ff5-gate-pending'
+            nextGate.isPermanentPonr ? 'ff5-gate-cutoff' : 'ff5-gate-pending'
           }`}
         >
           <p className="flex items-center gap-1.5 font-bold text-ink">
@@ -419,7 +419,7 @@ export default function App() {
                 aria-hidden="true"
               />
             )}
-            <span>{nextGate.isPermanentPonr ? 'Next Point of No Return' : 'Next Cutoff Gate'}</span>
+            <span>{nextGate.isPermanentPonr ? 'Next Point of No Return' : 'Next Checklist'}</span>
           </p>
           <p className="text-ink-secondary">
             Step #{String(nextGate.stepOrder).padStart(2, '0')}: {nextGate.title}
@@ -438,7 +438,7 @@ export default function App() {
             className="h-4 w-4 shrink-0 text-emerald-800 dark:text-emerald-300"
             aria-hidden="true"
           />
-          <span className="font-semibold text-ink">All Cutoff Gates Cleared</span>
+          <span className="font-semibold text-ink">All cutoff checks complete</span>
         </div>
       )}
     </div>
@@ -447,11 +447,11 @@ export default function App() {
   const viewTitleMap: Record<ActiveView, string> = {
     drakehub: 'Wind Drake Hub',
     walkthrough: 'Walkthrough',
-    chests: `${TOTAL_CHESTS} Chests, ${TOTAL_HIDDEN_ITEMS} Hidden, 12 Weapons & Items`,
-    jobs: '22 Jobs, ABP Tables & Mix/Gaia Reference',
-    magic: 'Magic, 30 Blue Magic, 8 Songs & Shops',
-    bestiary: '302 Bestiary Tracker',
-    achievements: '39 Trophies & GBA Edition Deltas',
+    chests: 'Chests & Items',
+    jobs: 'Jobs & Abilities',
+    magic: 'Magic & Shops',
+    bestiary: 'Bestiary',
+    achievements: 'Trophies & Editions',
   };
 
   return (
@@ -534,12 +534,12 @@ export default function App() {
               aria-label={
                 spoilerSafe
                   ? 'Spoiler-Safe Mode is ON. Activate to reveal late-game names.'
-                  : 'Spoiler-Safe Mode is OFF. Activate to redact late-game names.'
+                  : 'Spoiler-Safe Mode is OFF. Activate to hide late-game names.'
               }
               title={
                 spoilerSafe
                   ? 'Spoiler-Safe Mode is ON (click to reveal late-game names globally)'
-                  : 'Spoiler-Safe Mode is OFF (click to redact late-game plot names)'
+                  : 'Spoiler-Safe Mode is OFF (click to hide late-game names)'
               }
             >
               {spoilerSafe ? (
@@ -590,12 +590,8 @@ export default function App() {
                   ? 'ff5-rail-btn-active'
                   : ''
               }`}
-              aria-label={
-                firebaseEnabled
-                  ? `Cloud progress sync: ${syncBadgeLabel}`
-                  : 'Local browser save status'
-              }
-              title="Cloud progress sync"
+              aria-label={firebaseEnabled ? `Cloud account: ${syncBadgeLabel}` : syncBadgeLabel}
+              title={firebaseEnabled ? 'Cloud account' : 'Saved on this device'}
             >
               {firebaseEnabled ? (
                 <Cloud className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
@@ -627,7 +623,7 @@ export default function App() {
           >
             <div className="mb-3 flex items-center justify-between">
               <span className="font-display text-sm font-bold text-ink">
-                Wind Drake Command Menu
+                Guide Menu
               </span>
               <button
                 type="button"
@@ -660,7 +656,7 @@ export default function App() {
             <Suspense
               fallback={
                 <div className="ff5-window p-6 text-center font-mono text-xs text-ink-muted">
-                  Loading Wind Drake ledger section…
+                  Loading guide section…
                 </div>
               }
             >

@@ -28,18 +28,18 @@ export const PLAYSTYLE_META: Record<
     label: 'Story / Casual · Zero Missables',
     shortLabel: 'Story',
     description:
-      'All 24 chronological stops plus EVERY permanent missable (90 missable chests, 16 missable hidden items, all 4 Genji steals, Shiva/Catoblepas/Carbuncle, W1/W3 missable Bard Songs, and all 81 one-run missable Bestiary entries) — zero ABP/kill grinding.',
+      'Follow all 24 stops and get everything you could miss: 90 chests, 16 hidden items, 4 Genji steals, 3 summons, 3 songs, and 81 Bestiary entries. No extra battles for job mastery or defeat counts.',
   },
   platinum: {
     label: 'Platinum / Achievements',
     shortLabel: 'Platinum',
-    description: `Every requirement for Master of V: all 24 stops, route pickups, 215 chests, 56 hidden items, 8 Pianos, 12 Sealed Weapons, all 22 PR Jobs (${TOTAL_MASTER_ABP.toLocaleString('en-US')} ABP on one character), 30 Blue Magic, 302 Bestiary entries, and all 39 trophies.`,
+    description: `Finish every stop and pickup, open 215 chests, find 56 hidden items, play 8 pianos, and unseal 12 weapons. Master all 22 Pixel Remaster jobs on one character (${TOTAL_MASTER_ABP.toLocaleString('en-US')} Ability Points), learn 30 Blue Magic spells, log 302 Bestiary entries, and unlock all 39 trophies.`,
   },
   '100%': {
     label: 'True 100% Completion',
     shortLabel: 'True 100%',
     description:
-      'Everything in Platinum plus all 107 Pixel Remaster Spells & Songs (18 White, 18 Black, 18 Time, 15 Summons, 30 Blue Magic, 8 Bard Songs) — exact 1:1 canonical completion count.',
+      'Do everything in Platinum, plus learn all 107 Pixel Remaster spells and songs: 18 White, 18 Black, 18 Time, 15 Summons, 30 Blue Magic, and 8 Bard Songs.',
   },
 };
 

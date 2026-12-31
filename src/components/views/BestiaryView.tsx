@@ -43,7 +43,7 @@ const BestiaryCard = memo(function BestiaryCard({
   const steals = entry.drops.filter((d) => d.kind === 'steal');
   const drops = entry.drops.filter((d) => d.kind === 'drop');
   const worldLabel =
-    entry.world === 4 ? (spoilerSafe ? 'Final' : 'Rift') : `W${entry.world}`;
+    entry.world === 4 ? (spoilerSafe ? 'Final Domain' : 'Rift') : `World ${entry.world}`;
 
   return (
     <article
@@ -115,7 +115,7 @@ const BestiaryCard = memo(function BestiaryCard({
           <dd className="font-bold text-ink">{entry.hp}</dd>
         </div>
         <div className="ff5-panel-muted p-1.5">
-          <dt className="text-[10px] uppercase text-ink-muted">ABP</dt>
+          <dt className="text-[10px] uppercase text-ink-muted" title="Ability Points">ABP</dt>
           <dd className="font-bold text-drake">{entry.abp}</dd>
         </div>
         <div className="ff5-panel-muted p-1.5">
@@ -135,11 +135,11 @@ const BestiaryCard = memo(function BestiaryCard({
           {entry.weaknesses}
         </p>
         <p className="text-ink-secondary">
-          <strong className="text-teal-800 dark:text-emerald-300">Elemental Resists:</strong>{' '}
+          <strong className="text-teal-800 dark:text-emerald-300">Elemental Resistances:</strong>{' '}
           {entry.elementalResistances}
         </p>
         <p className="text-ink-secondary">
-          <strong className="text-amber-800 dark:text-amber-300">Status Vulns:</strong>{' '}
+          <strong className="text-amber-800 dark:text-amber-300">Statuses That Work:</strong>{' '}
           {entry.statusVulnerabilities}
         </p>
       </div>
@@ -378,14 +378,12 @@ export function BestiaryView({
               aria-hidden="true"
             />
             <p className="leading-relaxed text-ink-secondary">
-              <strong className="text-ink">PR Shared Bestiary &amp; Transform Quirks:</strong> The
-              Pixel Remaster Bestiary persists <strong className="text-ink">globally across saves</strong>{' '}
-              (302 entries; GBA&apos;s 21 Sealed Temple entries are excluded). Watch conditional
-              spawns: kill all 3 Cur Nakks first so Sergeant transforms into{' '}
-              <span className="font-mono">#238 Iron Claw</span>; let Magissa summon{' '}
-              <span className="font-mono">#233 Forza</span>; drop Gilgamesh #3 below 6,000 HP for{' '}
-              <span className="font-mono">#263 Enkidu</span>; and let an Alte Roite transform into{' '}
-              <span className="font-mono">#291 Jura Aevis</span>!
+              Pixel Remaster shares its 302 Bestiary entries across saves. It doesn’t include the
+              21 extra entries from GBA Advance. Some enemies only appear under certain conditions.
+              Defeat the three Cur Nakks first to bring out <strong>#238 Iron Claw</strong>, and let
+              Magissa call <strong>#233 Forza</strong> before you beat her. In the third Gilgamesh
+              fight, lower him below 6,000 HP for <strong>#263 Enkidu</strong>. Let an Alte Roite
+              transform to fight <strong>#291 Jura Aevis</strong>.
             </p>
           </div>
 
@@ -393,7 +391,7 @@ export function BestiaryView({
           <section
             id="genji-steals"
             aria-label="All 4 Gilgamesh Genji Steals sequence"
-            className={`ff5-gate-ponr space-y-2.5 rounded-lg p-3.5 text-xs scroll-mt-32 sm:scroll-mt-24 ${
+            className={`ff5-gate-cutoff space-y-2.5 rounded-lg p-3.5 text-xs scroll-mt-32 sm:scroll-mt-24 ${
               focusedEntryId === 'genji-steals' ? 'ff5-target-highlight' : ''
             }`}
           >
@@ -471,7 +469,7 @@ export function BestiaryView({
           {(stats.remainingMissables.length > 0 || stats.remainingRares.length > 0) && (
             <div className="grid gap-3 lg:grid-cols-2">
               {stats.remainingMissables.length > 0 && (
-                <div className="ff5-gate-ponr rounded-md p-3 text-xs">
+                <div className="ff5-gate-cutoff rounded-md p-3 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="flex items-center gap-1.5 font-bold text-ink">
                       <AlertTriangle

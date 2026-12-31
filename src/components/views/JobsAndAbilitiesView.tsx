@@ -90,7 +90,7 @@ const FREELANCER_INHERITANCE_ROWS: readonly {
   },
 ];
 
-interface JobDossierCardProps {
+interface JobCardProps {
   job: JobClassEntry;
   isChecked: boolean;
   isFocused: boolean;
@@ -98,13 +98,13 @@ interface JobDossierCardProps {
   onToggle: (id: string) => void;
 }
 
-const JobDossierCard = memo(function JobDossierCard({
+const JobCard = memo(function JobCard({
   job,
   isChecked,
   isFocused,
   spoilerSafe,
   onToggle,
-}: JobDossierCardProps) {
+}: JobCardProps) {
   const crystalDisplay =
     spoilerSafe && job.crystal === 'Sunken Walse' ? 'Secret Shard' : job.crystal;
 
@@ -178,7 +178,7 @@ const JobDossierCard = memo(function JobDossierCard({
           {job.freelancerInheritance}
         </p>
         <p className="text-ink-muted">
-          <strong className="text-ink">Synergies:</strong> {job.synergies}
+          <strong className="text-ink">Good Pairings:</strong> {job.synergies}
         </p>
       </div>
 
@@ -203,7 +203,7 @@ const JobDossierCard = memo(function JobDossierCard({
                 <tr className="border-b-2 ff5-divider font-display text-[11px] uppercase tracking-wider text-drake">
                   <th className="py-1.5 pr-2">Lv</th>
                   <th className="py-1.5 pr-2">+ABP</th>
-                  <th className="py-1.5 pr-2">Cum.</th>
+                  <th className="py-1.5 pr-2">Total ABP</th>
                   <th className="py-1.5 pr-2">Ability</th>
                   <th className="py-1.5 pr-2">Type</th>
                   <th className="py-1.5">Effect</th>
@@ -425,12 +425,12 @@ export function JobsAndAbilitiesView({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-                22 Pixel Remaster Jobs, ABP Tables &amp; Sub-Abilities
+                22 Pixel Remaster Jobs &amp; Abilities
               </h1>
               <p className="text-xs text-emerald-100 sm:text-sm">
-                Complete PR ABP tables ({US_NUMBER.format(TOTAL_MASTER_ABP)} ABP total; PR Dragoon
-                Jump = 10 ABP → 560 ABP), Freelancer/Mime inheritance, Chemist Mix, Gaia, Animals,
-                Dances, Spellblade &amp; 4 GBA bonus jobs.
+                See the Ability Points (ABP) each job needs to learn its abilities. In Pixel
+                Remaster, Dragoon learns Jump for 10 ABP and takes 560 ABP to master. All 22 jobs
+                take {US_NUMBER.format(TOTAL_MASTER_ABP)} ABP in total.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-emerald-100">
@@ -458,18 +458,17 @@ export function JobsAndAbilitiesView({
               aria-hidden="true"
             />
             <p className="leading-relaxed text-ink-secondary">
-              <strong className="text-ink">Management Laborer Warning:</strong> All{' '}
-              <strong className="text-ink">22 jobs</strong> ({US_NUMBER.format(TOTAL_MASTER_ABP)}{' '}
-              ABP total) must be mastered on <strong className="text-ink">ONE character</strong>—do
-              not split mastery across the party if chasing the Platinum/1000G! Freelancer
-              auto-masters once the other 21 jobs are complete.
+              <strong className="text-ink">Management Laborer:</strong> Master 21 jobs on{' '}
+              <strong className="text-ink">one character</strong>. Freelancer counts as mastered
+              automatically once that character finishes the other jobs. Splitting jobs across the
+              party won’t unlock the trophy or achievement.
             </p>
           </div>
         </div>
       </section>
 
       {/* Interactive 22-Job Crystal Mastery Matrix Schematic */}
-      <section className="ff5-window p-4 sm:p-5" aria-label="22-Job Crystal Mastery Matrix">
+      <section className="ff5-window p-4 sm:p-5" aria-label="Jobs by crystal">
         <CrystalJobMatrixSchematic
           jobs={JOB_CLASSES}
           checked={checked}
@@ -480,7 +479,7 @@ export function JobsAndAbilitiesView({
       </section>
 
       {/* Job Filters & 22 Job Dossiers */}
-      <section className="ff5-window p-4 sm:p-5" aria-label="Filter 22 job dossiers">
+      <section className="ff5-window p-4 sm:p-5" aria-label="Filter 22 jobs">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative min-w-[200px] flex-1">
             <Search
@@ -544,9 +543,9 @@ export function JobsAndAbilitiesView({
           </p>
         </div>
       ) : (
-        <section className="grid gap-3 md:grid-cols-2" aria-label="22 Pixel Remaster Job Dossiers">
+        <section className="grid gap-3 md:grid-cols-2" aria-label="22 Pixel Remaster Jobs">
           {visibleJobs.map((job) => (
-            <JobDossierCard
+            <JobCard
               key={job.id}
               job={job}
               isChecked={Boolean(checked[job.checkId])}
@@ -567,11 +566,11 @@ export function JobsAndAbilitiesView({
         <div className="ff5-window-header px-3.5 py-4 sm:px-5">
           <div className="space-y-1">
             <h2 className="font-display text-lg font-bold text-white">
-              Sub-Ability, Mix, Gaia &amp; Mastery Reference
+              Job Ability Guide
             </h2>
             <p className="text-xs text-emerald-100">
-              Complete Gate 0 mechanical appendices: Chemist Mix, Geomancer Gaia terrains, Ranger
-              Animals, Dancer Dances, Spellblade, Freelancer/Mime inheritance &amp; 4 GBA bonus jobs.
+              Look up Mix recipes, Gaia attacks by terrain, Animals, Dances, Spellblade, abilities
+              that carry over to Freelancer and Mime, and the four extra jobs from GBA Advance.
             </p>
           </div>
 
@@ -626,13 +625,12 @@ export function JobsAndAbilitiesView({
               className="space-y-4"
             >
               <div className="ff5-drake-banner rounded-lg p-3 text-xs leading-relaxed text-ink-secondary">
-                <strong className="text-ink">Key PR Chemist Notes:</strong> All Mixes bypass
-                Reflect and benefit from <strong className="text-ink">Pharmacology</strong> (2×
-                healing). <strong className="text-ink">Hero Cocktail</strong> is a purchasable{' '}
-                <span className="font-mono">!Drink</span> item, <em>not</em> a Mix recipe.{' '}
-                <strong className="text-ink">Turtle Soup</strong> (Turtle Shell + Antidote) is an
-                enemy <em>debuff</em> that halves DEF &amp; MDEF, and PR English uses{' '}
-                <strong className="text-ink">Blessed Kiss</strong> (Maiden&apos;s Kiss + Holy Water).
+                Mix works through Reflect, and <strong className="text-ink">Pharmacology</strong>{' '}
+                doubles healing from Mix recipes. Buy <strong className="text-ink">Hero Cocktail</strong>{' '}
+                to use with Drink; you can’t make it with Mix.{' '}
+                <strong className="text-ink">Turtle Soup</strong> (Turtle Shell + Antidote) halves an
+                enemy’s physical and magic defense. For{' '}
+                <strong className="text-ink">Blessed Kiss</strong>, mix Maiden&apos;s Kiss with Holy Water.
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -681,7 +679,7 @@ export function JobsAndAbilitiesView({
                       <th className="py-2 pr-3">Mix Result</th>
                       <th className="py-2 pr-3">Type</th>
                       <th className="py-2 pr-3">Ingredients</th>
-                      <th className="py-2">Verified Effect</th>
+                      <th className="py-2">Effect</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y ff5-divider">
@@ -940,9 +938,8 @@ export function JobsAndAbilitiesView({
                   Mobile-Steam)
                 </p>
                 <p className="mt-1 leading-relaxed text-ink-secondary">
-                  Pixel Remaster uses the authentic 22-job roster. These 4 bonus jobs are unlocked
-                  only inside the GBA post-game Sealed Temple and do NOT count toward PR&apos;s{' '}
-                  <span className="font-mono">Management Laborer</span> trophy.
+                  These 4 jobs come from the bonus dungeon in Final Fantasy V Advance. They don’t
+                  count toward <span className="font-mono">Management Laborer</span> in Pixel Remaster.
                 </p>
               </div>
 

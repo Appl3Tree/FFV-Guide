@@ -146,7 +146,7 @@ const ChestLocationCard = memo(function ChestLocationCard({
 
       <div className="space-y-1.5 px-1 text-xs">
         <p className="text-ink-secondary">
-          <strong className="text-ink">Notable Loot:</strong> {loc.notableLoot.join(', ')}
+          <strong className="text-ink">What to Find:</strong> {loc.notableLoot.join(', ')}
         </p>
         <p className="leading-relaxed text-ink-muted">{loc.notes}</p>
       </div>
@@ -729,9 +729,10 @@ export function ChestsAndCollectiblesView({
                 {TOTAL_CHESTS} Chests, {TOTAL_HIDDEN_ITEMS} Hidden, 12 Weapons &amp; 8 Pianos
               </h1>
               <p className="text-xs text-emerald-100 sm:text-sm">
-                Complete Pixel Remaster treasure ledger ({TOTAL_MISSABLE_CHESTS} missable chests ·{' '}
-                {TOTAL_MISSABLE_HIDDEN} missable hidden), Kuza Castle 12 Sealed Weapons, Chicken vs.
-                Brave Blade, 8 Pianos &amp; Equipment Catalog.
+                Find every Pixel Remaster chest and hidden item, including {TOTAL_MISSABLE_CHESTS}{' '}
+                missable chests and {TOTAL_MISSABLE_HIDDEN} missable hidden items. This section also
+                covers the 12 Sealed Weapons at Kuza Castle, the Chicken Knife and Brave Blade choice,
+                all 8 pianos, and equipment.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-emerald-100">
@@ -791,7 +792,7 @@ export function ChestsAndCollectiblesView({
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="ff5-panel space-y-1 p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-ink-secondary">Canonical PR Chests</span>
+                    <span className="font-semibold text-ink-secondary">Treasure Chests</span>
                     <span className="font-mono font-bold text-ink">
                       {totals.doneChests} / {totals.totalChests}
                     </span>
@@ -800,7 +801,7 @@ export function ChestsAndCollectiblesView({
                     className="ff5-progress ff5-progress-drake"
                     value={totals.doneChests}
                     max={Math.max(totals.totalChests, 1)}
-                    aria-label="Canonical chests opened"
+                    aria-label="Treasure chests opened"
                   />
                 </div>
                 <div className="ff5-panel space-y-1 p-3">
@@ -848,19 +849,14 @@ export function ChestsAndCollectiblesView({
                 />
                 <p className="leading-relaxed text-ink-secondary">
                   <strong className="text-ink">
-                    215 Canonical Chests vs. Steam (225/226/227) &amp; SNES (252) Explained:
+                    What Counts Toward Each Trophy:
                   </strong>{' '}
-                  FF V Pixel Remaster tracks <strong className="text-ink">215 physical chests</strong>{' '}
-                  (<span className="font-mono">Legendary Treasure Hunter</span>) separately from{' '}
-                  <strong className="text-ink">56 hidden items</strong> (
-                  <span className="font-mono">Item Detector</span>). Steam&apos;s raw internal
-                  counter reads <span className="font-mono">225–227</span> because it double-counts
-                  11 Forest of Moore chests, counts a Ship Graveyard crate (+1), and excludes Lone
-                  Wolf&apos;s stealable Tycoon/Jachol chests—while SNES/Mr. Clio&apos;s{' '}
-                  <span className="font-mono">252</span> combines chests and hidden items together
-                  (GBA = <span className="font-mono">335</span>). Don&apos;t skip the{' '}
-                  <strong className="text-ink">11F Empty Chest</strong> in World 2&apos;s final
-                  citadel—it counts!
+                  In Pixel Remaster, <strong className="text-ink">Legendary Treasure Hunter</strong>{' '}
+                  needs 215 chests, while <strong className="text-ink">Item Detector</strong> needs
+                  56 hidden items. The original game and GBA Advance count both kinds of treasure
+                  together (252 and 335, respectively). Open the{' '}
+                  <strong className="text-ink">empty chest on 11F</strong> of World 2&apos;s final
+                  castle. It counts even though there’s nothing inside.
                 </p>
               </div>
 
@@ -1002,12 +998,10 @@ export function ChestsAndCollectiblesView({
                   aria-hidden="true"
                 />
                 <p className="leading-relaxed text-ink-secondary">
-                  <strong className="text-ink">Tule Piano Myth Correction:</strong> Despite older
-                  trophy-page text claiming Tule&apos;s Piano is World 1-only,{' '}
-                  <strong className="text-ink">Tule IS fully revisitable in World 3</strong>. None
-                  of the 8 Pianos are permanently missable—play Crescent&apos;s piano again and speak
-                  to the Minstrel after #8 to receive <strong className="text-ink">Hero&apos;s Rime</strong>{' '}
-                  and pop <span className="font-mono">Piano Maestro</span>!
+                  You can return to all 8 pianos in World 3, including the one in Tule. Play all 8
+                  to earn <strong className="text-ink">Piano Maestro</strong>. Then play the piano in
+                  Crescent again and talk to the minstrel to learn{' '}
+                  <strong className="text-ink">Hero&apos;s Rime</strong>.
                 </p>
               </div>
             </div>
@@ -1262,7 +1256,7 @@ export function ChestsAndCollectiblesView({
           >
             <div className="ff5-window-header px-3.5 py-3.5 sm:px-5">
               <h2 className="font-display text-base font-bold text-white">
-                Chicken Knife vs. Brave Blade — Exact PR Formulas &amp; v1.0.7 Patch
+                Chicken Knife or Brave Blade?
               </h2>
               <p className="mt-0.5 text-xs text-emerald-100">
                 {CHICKEN_VS_BRAVE.location} · {CHICKEN_VS_BRAVE.treasureTrophyImpact}
@@ -1275,7 +1269,7 @@ export function ChestsAndCollectiblesView({
                     <h3 className="font-display text-sm font-bold text-ink">
                       {CHICKEN_VS_BRAVE.chickenKnife.name}
                     </h3>
-                    <span className="ff5-pill school-summon">Recommended (99% Runs)</span>
+                    <span className="ff5-pill school-summon">Higher Damage Potential</span>
                   </div>
                   <p className="font-mono font-semibold text-drake">
                     {CHICKEN_VS_BRAVE.chickenKnife.weaponType} · Max ATK{' '}
@@ -1295,7 +1289,7 @@ export function ChestsAndCollectiblesView({
                     <h3 className="font-display text-sm font-bold text-ink">
                       {CHICKEN_VS_BRAVE.braveBlade.name}
                     </h3>
-                    <span className="ff5-pill school-white">PR v1.0.7 Recoverable</span>
+                    <span className="ff5-pill school-white">Regains Power with Wins</span>
                   </div>
                   <p className="font-mono font-semibold text-crystal">
                     {CHICKEN_VS_BRAVE.braveBlade.weaponType} · Base ATK{' '}

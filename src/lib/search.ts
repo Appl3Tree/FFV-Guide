@@ -75,15 +75,15 @@ interface IconicItemSummary {
 
 const ICONIC_ITEM_SUMMARIES: readonly IconicItemSummary[] = [
   // 4 Genji Steals
-  { id: 'item-acc-genji-gloves', name: 'Genji Gloves', subtitle: "GENJI STEAL #1 · DEF 12 · Steal from Gilgamesh (#262) on Xezat's Fleet (W2)", keywords: 'genji gloves steal gilgamesh xezat fleet missable 262 accessory', badge: 'Genji #1' },
+  { id: 'item-acc-genji-gloves', name: 'Genji Gloves', subtitle: "GENJI STEAL #1 · DEF 12 · Steal from Gilgamesh (#262) on Xezat's Fleet (World 2)", keywords: 'genji gloves steal gilgamesh xezat fleet missable 262 accessory', badge: 'Genji #1' },
   { id: 'item-arm-genji-helm', name: 'Genji Helm', subtitle: 'GENJI STEAL #2 · DEF 15 · Steal from Transformed Gilgamesh (#272) on 11F (open Empty Chest!)', keywords: 'genji helm steal gilgamesh 11f empty chest transformed missable 272 helm', spoilerKeywords: 'Castle Exdeath', badge: 'Genji #2' },
   { id: 'item-arm-genji-shield', name: 'Genji Shield', subtitle: 'GENJI STEAL #3 · DEF 9 · EVA 50% · Turn-1 Steal from Solo Gilgamesh (#295) Final Floor Area 1', keywords: 'genji shield steal gilgamesh final floor turn 1 missable 295', spoilerKeywords: 'Interdimensional Rift', badge: 'Genji #3' },
   { id: 'item-arm-genji-armor', name: 'Genji Armor', subtitle: 'GENJI STEAL #4 · DEF 22 · Steal from Gilgamesh (#298) during Final Floor Area 4 Guardian (<10,000 HP!)', keywords: 'genji armor steal gilgamesh final floor area 4 guardian 10000 hp self-destruct missable 298', spoilerKeywords: 'Interdimensional Rift Necrophobe', badge: 'Genji #4' },
 
   // Iconic Weapons & Battle-Usable Rods
-  { id: 'item-wep-chicken-knife', name: 'Chicken Knife', subtitle: 'Knife · Max 127 ATK (254 escapes) · AGI +5 · STR+AGI multiplier · Moore W3 Right Chest', keywords: 'weapon knife chicken knife brave blade moore rapid fire flee bypass best physical', badge: 'Ultimate' },
-  { id: 'item-wep-brave-blade', name: 'Brave Blade', subtitle: 'Knight Sword · Base 150 ATK · STR +5 · PR v1.0.7 recovers ATK via wins · Moore W3 Left Chest', keywords: 'weapon sword brave blade chicken knife moore patch v1.0.7 recover wins', badge: 'Ultimate' },
-  { id: 'item-wep-ragnarok', name: 'Ragnarok', subtitle: 'Knight Sword · ATK 140 · Final Floor Area 3 Chest (#300 Superboss MIB)', keywords: 'weapon sword ragnarok final floor chest 215', spoilerKeywords: 'Shinryu Interdimensional Rift Neo Exdeath', badge: 'Weapon' },
+  { id: 'item-wep-chicken-knife', name: 'Chicken Knife', subtitle: 'Knife · Max 127 ATK (254 escapes) · AGI +5 · STR+AGI multiplier · Moore World 3 Right Chest', keywords: 'weapon knife chicken knife brave blade moore rapid fire flee bypass best physical', badge: 'Ultimate' },
+  { id: 'item-wep-brave-blade', name: 'Brave Blade', subtitle: 'Knight Sword · Base 150 ATK · STR +5 · Regains ATK via wins in Pixel Remaster · Moore Left Chest', keywords: 'weapon sword brave blade chicken knife moore patch v1.0.7 recover wins', badge: 'Ultimate' },
+  { id: 'item-wep-ragnarok', name: 'Ragnarok', subtitle: 'Knight Sword · ATK 140 · Final Floor Area 3 Chest (guarded by Superboss #300)', keywords: 'weapon sword ragnarok final floor chest 215', spoilerKeywords: 'Shinryu Interdimensional Rift Neo Exdeath', badge: 'Weapon' },
   { id: 'item-wep-dragon-lance', name: 'Dragon Lance', subtitle: 'Spear · ATK 119 · Dragon Slayer (2x Jump) · Rare Steal: Crystal Dragon #222 / Jura Aevis #291', keywords: 'weapon spear dragon lance crystal dragon jura aevis jump', spoilerKeywords: 'Shinryu Neo Exdeath', badge: 'Weapon' },
   { id: 'item-wep-twin-lance', name: 'Twin Lance', subtitle: 'Spear · ATK 61 · Strikes TWICE per attack · Thief / Ninja / Mime / Freelancer', keywords: 'weapon spear twin lance double hit phantom village hidden shop king behemoth', badge: 'Weapon' },
   { id: 'item-wep-thief-knife', name: 'Thief Knife', subtitle: 'Knife · ATK 66 · 50% Mug proc on Attack · Phantom Village Pub rear barrel', keywords: 'weapon knife thief knife mug steal phantom village mirage barrel', badge: 'Weapon' },
@@ -94,7 +94,7 @@ const ICONIC_ITEM_SUMMARIES: readonly IconicItemSummary[] = [
   { id: 'item-wep-spear', name: 'Spear', subtitle: 'Spear · ATK 25 · Permanently missable rare steal from Shell Bear (#072) illusion basement!', keywords: 'weapon spear shell bear 072 missable rare steal illusion basement', spoilerKeywords: 'Castle Exdeath', badge: 'Missable' },
 
   // Iconic Armor & Accessories
-  { id: 'item-arm-ribbon', name: 'Ribbon', subtitle: 'Helm · DEF 12 · All Stats +5 · Blocks 8+ Ailments · Karnak B3 / Regole W3 Free / Pyramid 8F / Void Forest', keywords: 'armor helm ribbon status immune karnak b3 regole free pyramid void forest dancer freelancer', spoilerKeywords: 'Interdimensional Rift', badge: 'Armor' },
+  { id: 'item-arm-ribbon', name: 'Ribbon', subtitle: 'Helm · DEF 12 · All Stats +5 · Blocks 8+ Ailments · Karnak B3 / Regole World 3 Free / Pyramid 8F / Void Forest', keywords: 'armor helm ribbon status immune karnak b3 regole free pyramid void forest dancer freelancer', spoilerKeywords: 'Interdimensional Rift', badge: 'Armor' },
   { id: 'item-arm-mirage-vest', name: 'Mirage Vest', subtitle: 'Body · DEF 14 · Auto-Image at battle start · Phantom Village Chocobo Tour / Oiseaurare steal', keywords: 'armor body mirage vest chocobo tour phantom village oiseaurare tonberry image', badge: 'Armor' },
   { id: 'item-arm-rainbow-dress', name: 'Rainbow Dress', subtitle: 'Body · DEF 18 · Boosts Dancer Sword Dance to 50% · Void Castle / Parthenope steal', keywords: 'armor body rainbow dress sword dance 50% dancer phoenix tower parthenope', spoilerKeywords: 'Interdimensional Rift', badge: 'Armor' },
   { id: 'item-acc-red-slippers', name: 'Red Slippers', subtitle: 'Accessory · DEF 11 · Boosts Dancer Sword Dance to 50% · Void Castle / Cherie steal', keywords: 'accessory red slippers sword dance 50% dancer phoenix tower', spoilerKeywords: 'Interdimensional Rift', badge: 'Accessory' },
@@ -107,7 +107,7 @@ const ICONIC_ITEM_SUMMARIES: readonly IconicItemSummary[] = [
   { id: 'item-acc-thiefs-gloves', name: "Thief's Gloves", subtitle: 'Accessory · Doubles Steal rate (40% -> 80%) · Fire-Powered Ship Engine Room chest', keywords: 'accessory thief gloves steal 80% fire powered ship sekhmet genji', spoilerKeywords: 'Necrophobe', badge: 'Accessory' },
   { id: 'item-acc-kornago-gourd', name: 'Kornago Gourd', subtitle: 'Accessory · Raises Catch threshold 1/8 -> 1/2 HP · Quelb quest & Omniscient rare steal', keywords: 'accessory kornago gourd catch beastmaster quelb omniscient fork tower', badge: 'Accessory' },
   { id: 'item-acc-kaiser-knuckles', name: 'Kaiser Knuckles', subtitle: 'Accessory · STR +5 · +50 Barehanded ATK · Great Sea Trench B8 / Steel Fist drop', keywords: 'accessory kaiser knuckles barehanded monk +50 atk great sea trench steel fist', badge: 'Accessory' },
-  { id: 'item-con-elixir', name: 'Elixir', subtitle: 'Consumable · Full HP/MP · Feeds Phoenix Tower Magic Pots (1 Elixir = 100 ABP in PR!)', keywords: 'consumable elixir magic pot 100 abp phoenix tower goliath tonic phantom village', badge: 'Item' },
+  { id: 'item-con-elixir', name: 'Elixir', subtitle: 'Consumable · Full HP/MP · Feeds Phoenix Tower Magic Pots (1 Elixir = 100 ABP in Pixel Remaster)', keywords: 'consumable elixir magic pot 100 abp phoenix tower goliath tonic phantom village', badge: 'Item' },
   { id: 'item-con-dark-matter', name: 'Dark Matter', subtitle: 'Mix Catalyst · Shadowflare / Antilixir / Dark Breath · 100% drop from Prototype #056', keywords: 'consumable dark matter mix shadowflare prototype pyramid', badge: 'Mix Item' },
   { id: 'item-key-magic-lamp', name: 'Magic Lamp', subtitle: 'Key Item · 0-MP Reusable Summon Lamp · Istory Falls top of waterfall (World 3 Boko)', keywords: 'key item magic lamp summon bahamut leviathan odin istory falls waterfall boko 0 mp', badge: 'Key Item' },
   { id: 'item-key-omega-badge', name: 'Superboss Machine Badge', spoilerName: 'Omega Badge', subtitle: 'Key Item · 100% drop from Void Cave Superboss #299', keywords: 'key item superboss machine badge 299 ultimate machine', spoilerKeywords: 'Omega Badge Omega Interdimensional Rift', badge: 'Key Item' },
@@ -174,7 +174,6 @@ function buildDocuments(): readonly SearchDocument[] {
       step.id === 'step-15-great-forest-of-moore' ? "Krile Galuf's sacrifice Galuf dies" : '',
       step.id === 'step-16-world2-dark-castle' ? 'Castle Exdeath Exdeath' : '',
       step.id === 'step-17-world3-tycoon-library-moore' ? 'Merged World' : '',
-      step.id === 'step-19-phantom-village-sidequests' ? 'Famed Mimic Gogo Halicarnassus' : '',
       step.id === 'step-22-rift-desert-forest-cave' ? 'Interdimensional Rift Omega' : '',
       step.id === 'step-23-rift-castle' ? 'Interdimensional Rift Dimension Castle Halicarnassus' : '',
       step.id === 'step-24-rift-final-floor' ? 'Interdimensional Rift Necrophobe Shinryu Exdeath Neo Exdeath' : '',
@@ -297,8 +296,8 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-item-chicken-vs-brave',
     kind: 'item',
-    title: 'Chicken Knife vs. Brave Blade (Moore W3 Choice)',
-    subtitle: 'Exact PR formulas, v1.0.7 Brave Blade recovery & Rapid Fire Flee bypass',
+    title: 'Chicken Knife vs. Brave Blade (Moore Choice)',
+    subtitle: 'Exact Pixel Remaster formulas, Brave Blade recovery & Rapid Fire escape bypass',
     keywords: sanitizeSafeText(
       `chicken knife brave blade moore village choice formula escape v1.0.7 recover rapid fire ${CHICKEN_VS_BRAVE.recommendation}`,
     ),
@@ -542,8 +541,8 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-ability-gaia-terrains',
     kind: 'ability',
-    title: `Geomancer !Gaia Terrain Table (${GAIA_TERRAINS.length} PR Terrains)`,
-    subtitle: '0-MP terrain attacks scaling at Lv 0 / 11 / 21 / 51 (Stalactite, Cave-In, Wind Slash, Twister)',
+    title: `Geomancer Gaia Terrain Table (${GAIA_TERRAINS.length} Terrains)`,
+    subtitle: '0-MP terrain attacks scaling at Lv. 0 / 11 / 21 / 51 (Stalactite, Cave-In, Wind Slash, Twister)',
     keywords: sanitizeSafeText(
       `geomancer gaia terrain table ${GAIA_TERRAINS.map((g) => `${g.terrain} ${g.spells}`).join(' ')}`,
     ),
@@ -555,8 +554,8 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-ability-ranger-animals',
     kind: 'ability',
-    title: `Ranger !Animals Table (${RANGER_ANIMALS.length} Level Bands)`,
-    subtitle: 'Mysidian Rabbit -> Squirrel -> Nightingale -> Falcon -> Wild Boar -> Unicorn (Lv 60+ full heal!)',
+    title: `Ranger Animals Table (${RANGER_ANIMALS.length} Level Bands)`,
+    subtitle: 'Mysidian Rabbit, Squirrel, Nightingale, Falcon, Wild Boar, and Unicorn (Lv. 60+ full heal)',
     keywords: sanitizeSafeText(
       `ranger animals ${RANGER_ANIMALS.map((a) => `${a.name} ${a.effect}`).join(' ')}`,
     ),
@@ -568,7 +567,7 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-ability-dancer-dances',
     kind: 'ability',
-    title: `Dancer !Dance Rolls (${DANCER_DANCES.length} Dances — 50% Sword Dance Boost)`,
+    title: `Dancer Dance Rolls (${DANCER_DANCES.length} Dances — 50% Sword Dance Boost)`,
     subtitle: "Tempting Tango, Mystery Waltz, Jitterbug Duet & 4x Sword Dance (Lamia's Tiara / Rainbow Dress / Red Slippers)",
     keywords: sanitizeSafeText(
       `dancer dance sword dance 50% ${DANCER_DANCES.map((d) => `${d.name} ${d.effect}`).join(' ')}`,
@@ -581,8 +580,8 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-ability-spellblade-table',
     kind: 'ability',
-    title: `Mystic Knight !Spellblade Reference (${SPELLBLADE_NOTES.length} Enchantment Tiers)`,
-    subtitle: 'PR MP fixes (Sleep 2, Break 8, Bio 3), 4x elemental weakness & Break 1-shot vs Odin',
+    title: `Mystic Knight Spellblade Reference (${SPELLBLADE_NOTES.length} Tiers)`,
+    subtitle: 'Pixel Remaster MP costs (Sleep 2, Break 8, Bio 3), 4x weakness bonus & Break vs. Odin',
     keywords: sanitizeSafeText(
       `mystic knight spellblade ${SPELLBLADE_NOTES.map((s) => `${s.spell} ${s.effect}`).join(' ')}`,
     ),
@@ -636,7 +635,7 @@ function buildDocuments(): readonly SearchDocument[] {
     docs.push({
       id: `search-delta-${delta.id}`,
       kind: 'achievement',
-      title: `Edition Delta: ${sanitizeSafeText(delta.topic)}`,
+      title: `Edition Comparison: ${sanitizeSafeText(delta.topic)}`,
       subtitle: 'Pixel Remaster vs. GBA Advance',
       keywords: sanitizeSafeText(
         `${delta.topic} ${delta.pixelRemaster} ${delta.gbaAdvance} edition difference gba advance sealed temple cloister of the dead`,

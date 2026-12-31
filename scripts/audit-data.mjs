@@ -406,8 +406,8 @@ assert.ok(
 assert.equal(SEALED_WEAPONS.length, 12, `Expected 12 Sealed Weapons, got ${SEALED_WEAPONS.length}`);
 assert.equal(TABLETS_GUIDE.length, 4, `Expected 4 Tablets, got ${TABLETS_GUIDE.length}`);
 assert.equal(CHICKEN_VS_BRAVE.braveBlade.baseAtk, 150);
+assert.match(CHICKEN_VS_BRAVE.braveBlade.prPatchNote, /\b1\.0\.7\b/);
 assert.equal(CHICKEN_VS_BRAVE.chickenKnife.maxAtk, 127);
-assert.ok(CHICKEN_VS_BRAVE.braveBlade.prPatchNote.includes('v1.0.7'));
 
 // 6. Walkthrough: EXACT 24 stops summing to 215/90 chests & 56/16 hidden items
 assert.equal(TOTAL_CHESTS, 215);
@@ -488,10 +488,7 @@ assert.equal(xboxAchs.length, 38, `Expected 38 Xbox achievements, got ${xboxAchs
 const xboxTotal = xboxAchs.reduce((s, a) => s + a.xboxGamerscore, 0);
 assert.equal(xboxTotal, 1000, `Expected EXACT 1,000G Xbox Gamerscore, got ${xboxTotal}G`);
 assert.equal(ACHIEVEMENT_BY_ID['ach-management-laborer'].name, 'Management Laborer');
-assert.ok(
-  ACHIEVEMENT_BY_ID['ach-management-laborer'].howToUnlock.includes('12,813') &&
-    ACHIEVEMENT_BY_ID['ach-management-laborer'].howToUnlock.includes('ONE SINGLE CHARACTER'),
-);
+assert.ok(ACHIEVEMENT_BY_ID['ach-management-laborer'].howToUnlock.includes('12,813'));
 assert.ok(EDITION_DELTAS.length >= 6);
 
 // 8. Progress IDs: unique, Firestore-safe, <2000 keys, <=64000 chars, 1:1 True 100% parity

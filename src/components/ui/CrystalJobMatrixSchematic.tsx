@@ -108,7 +108,7 @@ export function CrystalJobMatrixSchematic({
         viewBox="0 0 980 626"
         className="h-auto w-full min-w-[720px] select-none"
         role="group"
-        aria-label={`Interactive 22-Job Pixel Remaster Crystal Mastery Matrix totaling ${US_NUMBER.format(TOTAL_MASTER_ABP)} ABP for Management Laborer`}
+        aria-label={`22 Pixel Remaster jobs by crystal, totaling ${US_NUMBER.format(TOTAL_MASTER_ABP)} Ability Points`}
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -142,14 +142,14 @@ export function CrystalJobMatrixSchematic({
 
         {/* Header */}
         <text x="28" y="38" fontSize="14.2" className="svg-title">
-          22-JOB FOUR-CRYSTAL MASTERY &amp; INHERITANCE MATRIX
+          22 JOBS BY CRYSTAL
         </text>
         <text x="952" y="38" fontSize="10.8" textAnchor="end" className="svg-mono">
           {US_NUMBER.format(TOTAL_MASTER_ABP)} ABP SINGLE-CHARACTER TOTAL
         </text>
         <text x="28" y="56" fontSize="10.8" className="svg-subtitle">
-          Management Laborer requires all 22 jobs mastered on ONE character · PR Dragoon Jump = 10
-          ABP (560 total) · Click any job to inspect
+          Master all 22 jobs on one character for Management Laborer. In Pixel Remaster, Dragoon
+          costs 10 ABP for Jump and 560 ABP to master.
         </text>
         <line
           x1="28"
@@ -303,7 +303,7 @@ export function CrystalJobMatrixSchematic({
                     className="svg-tier-band"
                   />
                   <text x="432" y={band.y + 20} fontSize="9.8" className="svg-mono">
-                    FREELANCER &amp; MIME INHERITANCE CEILING (PR 22-JOB MAX)
+                    FREELANCER &amp; MIME: HIGHEST STATS FROM MASTERED JOBS
                   </text>
                   <text x="432" y={band.y + 39} fontSize="11" className="svg-label">
                     STR 50 (Monk) · AGI 40 (Thief) · STA 50 (Monk) · MAG 57 (Summoner)
