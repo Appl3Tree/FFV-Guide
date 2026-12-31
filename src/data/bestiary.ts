@@ -629,7 +629,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     "exp": 65,
     "gil": 84,
     "abp": 1,
-    "locations": "Tower of Walse (2F, 3F, 5F, 6F, 8F, 9F), Castle Walse Water Tower (1F-4F)",
+    "locations": "Tower of Walse (1F-3F, 5F, 6F, 8F, 9F), Castle Walse Water Tower (1F-4F)",
     "weaknesses": "Fire",
     "elementalResistances": "Absorbs: Ice",
     "statusVulnerabilities": "KO, Petrify, Mini, Silence, Darkness, Poison, Sleep, Paralyze, Confuse, Berserk, Slow, Stop, Old",
@@ -647,7 +647,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
         "kind": "drop"
       }
     ],
-    "notes": "Reported Pixel Remaster floor rates: Tower of Walse 2F 65%, 3F/5F/6F/9F 35%, 8F 23%; Castle Walse Water Tower 1F–4F 65% each. Get this entry in the castle’s Water Tower to avoid the main tower’s earlier cutoff after Garula.",
+    "notes": "Spawns in both Castle Walse (Water Tower) and Tower of Walse (including 1F; reported floor rates: Tower of Walse 2F 65%, 3F/5F/6F/9F 35%, 8F 23%; Castle Walse Water Tower 1F–4F 65% each). Get this entry in the castle’s Water Tower to avoid the main tower’s earlier cutoff after Garula.",
     "world": 1,
     "isMissable": true,
     "missableCutoff": "Castle Walse / Tower of Walse — locks upon World 1 -> World 2 Meteor Warp."
