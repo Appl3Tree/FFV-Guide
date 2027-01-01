@@ -5,7 +5,8 @@ export type ActiveView =
   | 'jobs'
   | 'magic'
   | 'bestiary'
-  | 'achievements';
+  | 'achievements'
+  | 'gba-bonus';
 
 export type PlaystyleMode = 'story' | 'platinum' | '100%';
 export type GuideTheme = 'dark' | 'light';
@@ -325,6 +326,7 @@ export interface AchievementEntry {
   name: string;
   spoilerName?: string;
   description: string;
+  spoilerDescription?: string;
   category: 'story' | 'jobs' | 'exploration' | 'bestiary' | 'magic' | 'superboss' | 'platinum';
   psGrade: 'Platinum' | 'Gold' | 'Silver' | 'Bronze';
   xboxGamerscore: number | null;
@@ -355,10 +357,12 @@ export interface SearchDocument {
     | 'chest'
     | 'job'
     | 'ability'
-    | 'achievement';
+    | 'achievement'
+    | 'gba-bonus';
   title: string;
   spoilerTitle?: string;
   subtitle: string;
+  spoilerSubtitle?: string;
   keywords: string;
   spoilerKeywords?: string;
   view: ActiveView;

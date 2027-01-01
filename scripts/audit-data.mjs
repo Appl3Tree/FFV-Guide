@@ -31,6 +31,9 @@ const [
   chestsMod,
   achMod,
   progressMod,
+  gbaBonusMod,
+  gbaBonusMetaMod,
+  gbaBonusStorageMod,
 ] = await Promise.all([
   loadTsModule('src/data/walkthrough.ts'),
   loadTsModule('src/data/bestiary.ts'),
@@ -41,6 +44,9 @@ const [
   loadTsModule('src/data/chestsAndCollectibles.ts'),
   loadTsModule('src/data/achievementsAndEditions.ts'),
   loadTsModule('src/data/progressIds.ts'),
+  loadTsModule('src/data/gbaBonus.ts'),
+  loadTsModule('src/data/gbaBonusMeta.ts'),
+  loadTsModule('src/lib/gbaBonusStorage.ts'),
 ]);
 
 const {
@@ -97,6 +103,24 @@ for (const relFile of ['src/data/progressIds.ts', 'src/lib/search.ts']) {
   assert.ok(
     !/from\s+['"][^'"]*itemsEncyclopedia(?:\.ts)?['"]/.test(src),
     `Cold-load violation: ${relFile} must NOT statically import itemsEncyclopedia.ts!`,
+  );
+}
+for (const relFile of [
+  'src/data/progressIds.ts',
+  'src/lib/search.ts',
+  'src/data/gbaBonusMeta.ts',
+  'src/components/ui/CommandPalette.tsx',
+  'src/App.tsx',
+  'src/components/views/DrakeHubView.tsx',
+]) {
+  const src = fs.readFileSync(path.join(root, relFile), 'utf8');
+  assert.ok(
+    !/(?:from|import\s*\()\s*['"][^'"]*gbaBonus(?:\.ts)?['"]/.test(src),
+    `Cold-load violation: ${relFile} must NOT statically import gbaBonus.ts (use gbaBonusMeta.ts)!`,
+  );
+  assert.ok(
+    !/from\s+['"][^'"]*GbaBonusView(?:\.tsx)?['"]/.test(src),
+    `Cold-load violation: ${relFile} must NOT statically import GbaBonusView.tsx!`,
   );
 }
 
@@ -510,6 +534,63 @@ for (const mode of ['story', 'platinum', '100%']) {
   assert.equal(new Set(ids).size, ids.length, `Duplicate IDs in playstyle '${mode}'`);
 }
 
+// 9. Isolated GBA Advance Bonus Postgame Checks (599 PR IDs untouched)
+const {
+  ALL_GBA_BONUS_CHECK_IDS,
+  SEALED_TEMPLE_REGIONS,
+  SEALED_TEMPLE_BOSSES,
+  GBA_BONUS_JOB_GUIDES,
+  COMBINE_RECIPE_FAMILIES,
+  DARK_ARTS_SPELLS,
+  CLOISTER_WAVES,
+} = gbaBonusMod;
+const { ALLOWED_GBA_BONUS_IDS } = gbaBonusStorageMod;
+
+assert.equal(TOTAL_TRACKABLES, 599, `Expected 599 untouched PR progress IDs, got ${TOTAL_TRACKABLES}`);
+assert.equal(ALL_GBA_BONUS_CHECK_IDS.length, 10, 'Expected 10 isolated GBA bonus milestone IDs');
+assert.deepEqual(
+  [...ALLOWED_GBA_BONUS_IDS].sort(),
+  [...ALL_GBA_BONUS_CHECK_IDS].sort(),
+  'ALLOWED_GBA_BONUS_IDS must match ALL_GBA_BONUS_CHECK_IDS 1:1',
+);
+for (const bonusId of ALL_GBA_BONUS_CHECK_IDS) {
+  assert.ok(!PROGRESS_ID_SET.has(bonusId), `GBA bonus ID '${bonusId}' collides with PR progressIds!`);
+}
+assert.equal(SEALED_TEMPLE_REGIONS.length, 11, 'Expected 10 Sealed Temple wings + Hall of Tranquility');
+assert.equal(SEALED_TEMPLE_BOSSES.length, 7, 'Expected 7 Sealed Temple bosses');
+assert.equal(GBA_BONUS_JOB_GUIDES.length, 4, 'Expected 4 GBA bonus jobs');
+assert.deepEqual(
+  GBA_BONUS_JOB_GUIDES.map((j) => j.totalAbp),
+  [700, 500, 520, 750],
+  'Expected verified GBA bonus job ABP totals [700, 500, 520, 750]',
+);
+assert.equal(COMBINE_RECIPE_FAMILIES.length, 16, 'Expected 16 Combine families (48 recipes)');
+assert.equal(DARK_ARTS_SPELLS.length, 10, 'Expected 10 Dark Arts spells');
+assert.equal(CLOISTER_WAVES.length, 6, 'Expected 6 Cloister waves');
+assert.equal(
+  CLOISTER_WAVES.reduce((sum, w) => sum + w.bosses.length, 0),
+  30,
+  'Expected 30 total Cloister of the Dead bosses',
+);
+
+// Verify 1:1 boss & job anchor parity in lightweight gbaBonusMeta.ts
+const gbaMetaAnchors = new Set(gbaBonusMetaMod.GBA_BONUS_SEARCH_SUMMARIES.map((m) => m.anchorId));
+for (const expectedAnchor of [
+  'sealed-temple-unlock',
+  'cloister-overview',
+  'cloister-waves',
+  'gba-combine-recipes',
+  'gba-predict-table',
+  'gba-dark-arts',
+  ...SEALED_TEMPLE_BOSSES.map((b) => b.id),
+  ...GBA_BONUS_JOB_GUIDES.map((j) => j.id),
+]) {
+  assert.ok(
+    gbaMetaAnchors.has(expectedAnchor),
+    `gbaBonusMeta.ts missing search summary for anchor '${expectedAnchor}'`,
+  );
+}
+
 console.log(
-  `[audit-data] PASS — 302 Bestiary (228+74, 4 Genji steals), ${ITEMS_ENCYCLOPEDIA.length} Items (100% bidirectional), 107 Spells (18W/18B/18T/15S/30Blue/8Songs), 16 Shops, 22 Jobs (${TOTAL_MASTER_ABP} ABP, Dragoon 560), 215/90 Chests (Moore 12/9), 56/16 Hidden, 8 Pianos, 12 Sealed Weapons, 39 Trophies / 38 Xbox (1,000G), ${TOTAL_TRACKABLES} Firestore-safe progress IDs.`,
+  `[audit-data] PASS — 302 Bestiary (228+74, 4 Genji steals), ${ITEMS_ENCYCLOPEDIA.length} Items (100% bidirectional), 107 Spells (18W/18B/18T/15S/30Blue/8Songs), 16 Shops, 22 Jobs (${TOTAL_MASTER_ABP} ABP, Dragoon 560), 215/90 Chests (Moore 12/9), 56/16 Hidden, 8 Pianos, 12 Sealed Weapons, 39 Trophies / 38 Xbox (1,000G), ${TOTAL_TRACKABLES} Firestore-safe progress IDs, plus isolated GBA Advance Bonus (10 wings + Hall of Tranquility, 7 bosses, 4 jobs [700/500/520/750 ABP], 16 Combine families, 10 Dark Arts, 30-boss Cloister of the Dead).`,
 );

@@ -48,6 +48,7 @@ const VIEW_LABELS: Record<ActiveView, string> = {
   magic: 'Magic & Shops',
   bestiary: 'Bestiary',
   achievements: 'Trophies',
+  'gba-bonus': 'GBA Advance Bonus',
 };
 
 export function AchievementsView({
@@ -338,7 +339,9 @@ export function AchievementsView({
               }
               subtitle={
                 <span className="mt-1 block space-y-1">
-                  <span className="block text-ink-secondary">{ach.description}</span>
+                  <span className="block text-ink-secondary">
+                    {resolveSpoilerText(ach.description, ach.spoilerDescription, spoilerSafe, false)}
+                  </span>
                   <span className="block text-ink-muted">{ach.howToUnlock}</span>
                 </span>
               }
@@ -441,6 +444,27 @@ export function AchievementsView({
               </dl>
             </article>
           ))}
+        </div>
+
+        <div className="border-t ff5-divider px-4 py-3.5 sm:px-5">
+          <div className="ff5-panel flex flex-wrap items-center justify-between gap-3 p-3.5">
+            <div className="space-y-0.5">
+              <p className="font-display text-sm font-bold text-ink">
+                Playing GBA Advance or the discontinued 2013 Mobile/Steam port?
+              </p>
+              <p className="text-xs text-ink-secondary">
+                Open the separate GBA Advance Bonus Guide for the Sealed Temple routes, exclusive gear, bonus superbosses, all 4 bonus jobs (Gladiator, Cannoneer, Oracle, Necromancer), and the 30-boss Cloister of the Dead — with zero impact on your 599 Pixel Remaster checklist.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('gba-bonus')}
+              className="ff5-btn ff5-btn-viridian text-xs"
+            >
+              <span>Open GBA Bonus Guide</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
     </div>

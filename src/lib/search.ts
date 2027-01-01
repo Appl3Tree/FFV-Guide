@@ -1,6 +1,7 @@
 import type { SearchDocument } from '../types/guide';
 import { ACHIEVEMENTS, EDITION_DELTAS } from '../data/achievementsAndEditions';
 import { BESTIARY_SPOILER_NAMES, BESTIARY_SUMMARY_ROWS } from '../data/bestiaryMeta';
+import { GBA_BONUS_SEARCH_SUMMARIES } from '../data/gbaBonusMeta';
 import {
   CHEST_LOCATIONS,
   CHICKEN_VS_BRAVE,
@@ -36,9 +37,10 @@ import { WALKTHROUGH_STEPS } from '../data/walkthrough';
 const PROTECTED_SPOILER_PATTERNS: readonly [RegExp, string][] = [
   [/\bNeo Exdeath\b/gi, 'Final Void Avatar'],
   [/\bCastle Exdeath\b/gi, 'World 2 Dark Castle'],
-  [/\bExdeath'?s?\b/gi, 'Dark Sovereign'],
+  [/\bExdeath(?:['’]s)?\b/gi, 'Dark Sovereign'],
   [/\bKrile\b/gi, 'Successor Warrior'],
   [/\bGaluf['’]?s?\s+sacrifice\b/gi, 'Veteran Hero Climax'],
+  [/\bGaluf\s+dies\b/gi, 'Veteran Hero Climax'],
   [/\bGaluf['’]?s?\s+World\b/gi, 'World 2'],
   [/\bInterdimensional Rift\b/gi, 'Final Dimensional Void'],
   [/\bRift\b/gi, 'Void'],
@@ -595,6 +597,8 @@ function buildDocuments(): readonly SearchDocument[] {
   for (const ach of ACHIEVEMENTS) {
     const achSpoiler = [
       ach.spoilerName ?? '',
+      ach.spoilerDescription ?? '',
+      ach.id === 'ach-whole-new-realm' ? "Galuf's World" : '',
       ach.id === 'ach-powers-bequeathed' ? "Krile Galuf's sacrifice" : '',
       ach.id === 'ach-the-return-home' ? 'Exdeath Castle Exdeath Merged World' : '',
       ach.id === 'ach-four-hearts-together' ? 'Neo Exdeath Interdimensional Rift' : '',
@@ -647,6 +651,23 @@ function buildDocuments(): readonly SearchDocument[] {
     });
   }
 
+  // 10. Isolated GBA Advance Bonus Postgame Guide (via lightweight gbaBonusMeta.ts)
+  for (const entry of GBA_BONUS_SEARCH_SUMMARIES) {
+    docs.push({
+      id: `search-${entry.id}`,
+      kind: 'gba-bonus',
+      title: sanitizeSafeText(entry.title),
+      ...(entry.spoilerTitle ? { spoilerTitle: entry.spoilerTitle } : {}),
+      subtitle: sanitizeSafeText(entry.subtitle),
+      ...(entry.spoilerSubtitle ? { spoilerSubtitle: entry.spoilerSubtitle } : {}),
+      keywords: sanitizeSafeText(entry.keywords),
+      ...(entry.spoilerKeywords ? { spoilerKeywords: entry.spoilerKeywords } : {}),
+      view: 'gba-bonus',
+      anchorId: entry.anchorId,
+      badge: entry.badge,
+    });
+  }
+
   return docs;
 }
 
@@ -670,6 +691,10 @@ const quickJumpCache: {
   full?: readonly SearchDocument[];
 } = {};
 
+function normalizeQuotes(text: string): string {
+  return text.replace(/[\u2018\u2019]/g, "'");
+}
+
 function getIndexed(spoilerSafe: boolean): readonly IndexedEntry[] {
   const key = spoilerSafe ? 'safe' : 'full';
   const cached = indexCache[key];
@@ -677,12 +702,18 @@ function getIndexed(spoilerSafe: boolean): readonly IndexedEntry[] {
 
   const built: IndexedEntry[] = SEARCH_DOCUMENTS.map((doc) => {
     const resolvedTitle = !spoilerSafe && doc.spoilerTitle ? doc.spoilerTitle : doc.title;
+    const resolvedSubtitle =
+      !spoilerSafe && doc.spoilerSubtitle ? doc.spoilerSubtitle : doc.subtitle;
     const resolved: SearchDocument =
-      resolvedTitle === doc.title ? doc : { ...doc, title: resolvedTitle };
-    const titleLower = resolvedTitle.toLowerCase();
-    const subtitleLower = doc.subtitle.toLowerCase();
+      resolvedTitle === doc.title && resolvedSubtitle === doc.subtitle
+        ? doc
+        : { ...doc, title: resolvedTitle, subtitle: resolvedSubtitle };
+    const titleLower = normalizeQuotes(resolvedTitle).toLowerCase();
+    const subtitleLower = normalizeQuotes(resolvedSubtitle).toLowerCase();
     const extraSpoiler = !spoilerSafe && doc.spoilerKeywords ? ` ${doc.spoilerKeywords}` : '';
-    const haystack = `${titleLower} ${subtitleLower} ${doc.keywords.toLowerCase()}${extraSpoiler.toLowerCase()}`;
+    const haystack = normalizeQuotes(
+      `${titleLower} ${subtitleLower} ${doc.keywords.toLowerCase()}${extraSpoiler.toLowerCase()}`,
+    );
     return { doc, resolved, titleLower, subtitleLower, haystack };
   });
 
@@ -714,7 +745,7 @@ export function searchGuide(
   limit = 24,
 ): SearchDocument[] {
   const cap = Math.max(1, limit);
-  const normalized = query.trim().toLowerCase();
+  const normalized = normalizeQuotes(query.trim()).toLowerCase();
   if (!normalized) {
     return getQuickJumps(spoilerSafe).slice(0, cap);
   }

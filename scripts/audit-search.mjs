@@ -20,20 +20,33 @@ async function loadTsModule(relPath) {
   return import(dataUrl);
 }
 
-const [searchMod, walkthroughMod] = await Promise.all([
+const [searchMod, walkthroughMod, achMod] = await Promise.all([
   loadTsModule('src/lib/search.ts'),
   loadTsModule('src/data/walkthrough.ts'),
+  loadTsModule('src/data/achievementsAndEditions.ts'),
 ]);
 
 const { SEARCH_DOCUMENTS, searchGuide } = searchMod;
 const { WALKTHROUGH_STEPS } = walkthroughMod;
+const { ACHIEVEMENTS } = achMod;
 
-// 1. ALL 9 SearchDocument kinds populated & zero duplicate document IDs
+// 1. ALL 10 SearchDocument kinds populated & zero duplicate document IDs
 const kinds = new Set(SEARCH_DOCUMENTS.map((d) => d.kind));
 assert.deepEqual(
   [...kinds].sort(),
-  ['ability', 'achievement', 'bestiary', 'chest', 'item', 'job', 'shop', 'spell', 'walkthrough'],
-  'SEARCH_DOCUMENTS must span ALL 9 SearchDocument kinds',
+  [
+    'ability',
+    'achievement',
+    'bestiary',
+    'chest',
+    'gba-bonus',
+    'item',
+    'job',
+    'shop',
+    'spell',
+    'walkthrough',
+  ],
+  'SEARCH_DOCUMENTS must span ALL 10 SearchDocument kinds',
 );
 
 const seenIds = new Set();
@@ -52,6 +65,7 @@ const PROTECTED_SPOILER_TERMS = [
   'Exdeath',
   'Krile',
   "Galuf's sacrifice",
+  'Galuf’s sacrifice',
   "Galuf's World",
   'Galuf’s World',
   'Galuf dies',
@@ -102,12 +116,26 @@ for (const step of WALKTHROUGH_STEPS) {
 }
 
 // 3. Every protected spoiler query MUST return 0 hits when spoilerSafe=true and >= 1 hit when spoilerSafe=false
+// Also verify raw ACHIEVEMENTS safe fields never leak protected spoiler terms in AchievementsView
+for (const ach of ACHIEVEMENTS) {
+  const safeAchProse = `${ach.name} ${ach.description} ${ach.howToUnlock}`;
+  for (const term of PROTECTED_SPOILER_TERMS) {
+    const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+    assert.ok(
+      !re.test(safeAchProse),
+      `SPOILER LEAK in ACHIEVEMENTS safe text '${ach.id}': found '${term}'`,
+    );
+  }
+}
+
 for (const secretQuery of [
   'Neo Exdeath',
   'Exdeath',
   'Krile',
   "Galuf's sacrifice",
   "Galuf's World",
+  'Galuf’s World',
+  'Galuf dies',
   'Interdimensional Rift',
   'Halicarnassus',
   'Necrophobe',
@@ -116,6 +144,7 @@ for (const secretQuery of [
   'Shinryu',
   'Merged World',
   'Famed Mimic Gogo',
+  'Gogo',
   'Enuo',
 ]) {
   const safeHits = searchGuide(secretQuery, true);
@@ -196,6 +225,34 @@ for (const [query, expectedAnchor] of REQUIRED_RECALL) {
   );
 }
 
+// Verify GBA Advance bonus high-recall & spoiler toggles
+for (const [q, expectedAnchor] of [
+  ['Grand Aevis', 'boss-grand-aevis'],
+  ['Archeodemon', 'boss-archeodemon'],
+  ['Ultima Weapon', 'gear-ultima-weapon'],
+  ['Force Shield', 'gear-force-shield'],
+  ['Medal of Smiting', 'gear-medal-of-smiting'],
+  ['Dark Arts', 'gba-dark-arts'],
+  ['Needle Cannon', 'gba-combine-recipes'],
+  ['Cloister of the Dead', 'cloister-overview'],
+]) {
+  const hit = searchGuide(q, true).find((d) => d.anchorId === expectedAnchor);
+  assert.ok(hit, `Missing GBA bonus safe search hit for '${q}' -> '${expectedAnchor}'`);
+}
+
+const fullEnuo = searchGuide('Enuo', false).find((d) => d.anchorId === 'boss-void-sovereign');
+assert.ok(fullEnuo && fullEnuo.title.includes('Enuo'), 'Missing Enuo in spoilerSafe=false search');
+const fullMk2 = searchGuide('Omega Mk.II', false).find((d) => d.anchorId === 'boss-machine-mk2');
+assert.ok(fullMk2 && fullMk2.title.includes('Omega Mk.II'), 'Missing Omega Mk.II in spoilerSafe=false search');
+const fullNeo = searchGuide('Neo Shinryu', false).find((d) => d.anchorId === 'boss-dragon-neo');
+assert.ok(fullNeo && fullNeo.title.includes('Neo Shinryu'), 'Missing Neo Shinryu in spoilerSafe=false search');
+
+// Verify spoilerSubtitle toggles cleanly between spoilerSafe=true and spoilerSafe=false
+const safeUltima = searchGuide('Ultima Weapon', true).find((d) => d.anchorId === 'gear-ultima-weapon');
+assert.ok(safeUltima && !safeUltima.subtitle.includes('Shinryu'), 'Ultima Weapon safe subtitle must redact Shinryu');
+const fullUltima = searchGuide('Ultima Weapon', false).find((d) => d.anchorId === 'gear-ultima-weapon');
+assert.ok(fullUltima && fullUltima.subtitle.includes('Neo Shinryu'), 'Ultima Weapon full subtitle must reveal Neo Shinryu');
+
 console.log(
-  `[audit-search] PASS — ${SEARCH_DOCUMENTS.length} indexed documents across all 9 kinds, zero spoiler leaks in spoilerSafe=true, all ${REQUIRED_RECALL.length} player queries & 14 spoiler toggles verified.`,
+  `[audit-search] PASS — ${SEARCH_DOCUMENTS.length} indexed documents across all 10 kinds, zero spoiler leaks in spoilerSafe=true, all ${REQUIRED_RECALL.length + 8} player queries & spoiler toggles verified.`,
 );

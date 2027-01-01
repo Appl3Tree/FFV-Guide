@@ -11,6 +11,7 @@ import {
   Eye,
   EyeOff,
   Home,
+  Layers,
   Menu,
   Moon,
   Package,
@@ -81,6 +82,9 @@ const BestiaryView = lazy(() =>
 );
 const AchievementsView = lazy(() =>
   import('./components/views/AchievementsView').then((m) => ({ default: m.AchievementsView })),
+);
+const GbaBonusView = lazy(() =>
+  import('./components/views/GbaBonusView').then((m) => ({ default: m.GbaBonusView })),
 );
 
 const ALL_GUIDES_URL = 'https://appl3tree.github.io/FF-Guides/';
@@ -273,6 +277,11 @@ export default function App() {
         label: 'Trophies & Editions',
         badge: `${trophiesDone}/${ACHIEVEMENTS.length}`,
       },
+      {
+        id: 'gba-bonus',
+        label: 'GBA Advance Bonus',
+        badge: 'GBA Only',
+      },
     ];
   }, [orderedSteps, state.checked, playstyleSummary.percent]);
 
@@ -324,6 +333,8 @@ export default function App() {
         return <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />;
       case 'achievements':
         return <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      case 'gba-bonus':
+        return <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />;
     }
   }
 
@@ -452,6 +463,7 @@ export default function App() {
     magic: 'Magic & Shops',
     bestiary: 'Bestiary',
     achievements: 'Trophies & Editions',
+    'gba-bonus': 'GBA Advance Bonus Postgame',
   };
 
   return (
@@ -751,6 +763,15 @@ export default function App() {
                     updatePreferences({ platform: nextPlatform })
                   }
                   onNavigate={navigateTo}
+                />
+              )}
+
+              {activeView === 'gba-bonus' && (
+                <GbaBonusView
+                  spoilerSafe={spoilerSafe}
+                  sessionUid={user?.uid ?? null}
+                  highlightId={highlightTarget?.id ?? null}
+                  highlightNonce={highlightTarget?.nonce ?? 0}
                 />
               )}
             </Suspense>

@@ -112,7 +112,8 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
   {
     id: 'ach-whole-new-realm',
     name: 'Whole New Realm',
-    description: "Arrived in Galuf's world.",
+    description: 'Arrived in World 2.',
+    spoilerDescription: "Arrived in Galuf's world.",
     category: 'story',
     psGrade: 'Bronze',
     xboxGamerscore: 15,
@@ -525,13 +526,13 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     id: 'delta-jobs-roster',
     topic: 'Job Roster (22 vs. 26 Jobs)',
     pixelRemaster: 'Mastering all 22 jobs (Freelancer, 20 crystal jobs, and Mime) takes 12,813 ABP. Dragoon learns Jump for 10 ABP and takes 560 ABP to master.',
-    gbaAdvance: 'The bonus dungeon adds four jobs for a total of 26: Gladiator (700 ABP), Cannoneer (500 ABP), Oracle (525 ABP; raises max MAG to 60), and Necromancer (750 ABP).',
+    gbaAdvance: 'The bonus dungeon adds four jobs for a total of 26: Gladiator (700 ABP), Cannoneer (500 ABP), Oracle (520 ABP; raises max MAG to 60), and Necromancer (750 ABP).',
   },
   {
     id: 'delta-sealed-temple',
     topic: 'Postgame Dungeon & Superbosses',
     pixelRemaster: 'There’s no Sealed Temple or Cloister of the Dead. After #302, save your starred clear data to return to Tule before the final battle, keep #301 and #302 in the Bestiary for Field Research- Professional, and fight #296 again. There are two optional endgame bosses (#299 Machine and #300 Dragon).',
-    gbaAdvance: 'Adds the 10-area underwater Sealed Temple, 30-boss Cloister of the Dead gauntlet, 13 bonus endgame weapons/armor, and 3 bonus superbosses.',
+    gbaAdvance: 'Adds the 10-area underwater Sealed Temple, 30-boss Cloister of the Dead gauntlet, 20 bonus endgame weapons, armor, and accessories, and 3 bonus superbosses.',
     spoilerGbaAdvance: 'Adds Sealed Temple, Cloister of the Dead, Ultima Weapon / Apocalypse / Force Shield / Robe of Lords, plus Omega Mk.II (65,000 HP), Neo Shinryu (65,000 HP), and Enuo (60,000 HP x2).',
   },
   {

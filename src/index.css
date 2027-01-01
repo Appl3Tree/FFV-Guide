@@ -645,6 +645,12 @@
     color: #fda4af;
   }
 
+  .ff5-window-header .recovery-gba {
+    color: #e9d5ff;
+    background-color: rgba(7, 26, 28, 0.82);
+    border-color: rgba(216, 180, 254, 0.55);
+  }
+
   /* Recovery Status Badges */
   .recovery-missable {
     color: #9f1239;

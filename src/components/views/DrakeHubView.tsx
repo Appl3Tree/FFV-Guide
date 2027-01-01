@@ -697,6 +697,32 @@ export function DrakeHubView({
           );
         })}
       </section>
+
+      {/* Optional GBA Advance Bonus Bridge (Zero impact on 599 Pixel Remaster IDs) */}
+      <section
+        className="ff5-window flex flex-wrap items-center justify-between gap-3 p-4 sm:px-5"
+        aria-label="Optional GBA Advance bonus postgame guide"
+      >
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="ff5-pill recovery-gba">GBA Advance Only</span>
+            <h2 className="font-display text-sm font-bold text-ink">
+              Optional GBA Advance Bonus Postgame Guide
+            </h2>
+          </div>
+          <p className="text-xs leading-relaxed text-ink-secondary">
+            Playing GBA Advance or the discontinued 2013 port? Open the separate bonus guide for the Sealed Temple, bonus superbosses, all 4 extra jobs (Gladiator, Cannoneer, Oracle, Necromancer), and the 30-boss Cloister of the Dead. Playing Pixel Remaster? You can skip this section completely.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('gba-bonus')}
+          className="ff5-btn ff5-btn-viridian text-xs"
+        >
+          <span>Open GBA Bonus Guide</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </section>
     </div>
   );
 }

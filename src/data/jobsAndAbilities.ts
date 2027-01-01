@@ -822,18 +822,18 @@ export const GBA_BONUS_JOBS: readonly GbaBonusJobEntry[] = [
     name: 'Gladiator (GBA Advance Only)',
     unlock: 'Sealed Temple entrance after collecting all 12 Kuza Sealed Weapons (ABSENT in Pixel Remaster).',
     abilities: 'Lv1 Lure (30), Lv2 Finisher (70), Lv3 Long Reach (150), Lv4 Bladeblitz (450) — 700 ABP total.',
-    note: 'Ties Monk STR 50; Finisher can deal 9,999 elemental damage; Bladeblitz hits all enemies for ~75% Attack. None of its passives auto-inherit.',
+    note: 'Ties Monk STR 50; Finisher’s 9,999 elemental strike scales with Gladiator Job Level (25% to 50%) using each hero’s Crystal element; Bladeblitz hits all enemies for 75% (3/4) Attack. None of its passives auto-inherit.',
   },
   {
     name: 'Cannoneer (GBA Advance Only)',
     unlock: 'Sealed Temple entrance alongside Gladiator & Oracle (ABSENT in Pixel Remaster).',
     abilities: 'Lv1 Open Fire (50), Lv2 EXP Up (150), Lv3 Combine (300) — 500 ABP total.',
-    note: 'Combine fires ammo mixes (Buckshot/Blastshot/Blitzshot) for status/AoE damage; EXP Up grants +50% EXP (not auto-inherited).',
+    note: 'Combine fires 48 ammo mixes (Buckshot/Blastshot/Blitzshot) for unblockable AoE damage/statuses; EXP Up grants +50% EXP (not auto-inherited).',
   },
   {
     name: 'Oracle (GBA Advance Only)',
     unlock: 'Sealed Temple entrance alongside Gladiator & Cannoneer (ABSENT in Pixel Remaster).',
-    abilities: 'Lv1 Condemn (25), Lv2 Predict (50), Lv3 ABP Up (150), Lv4 Read Ahead (300) — 525 ABP total.',
+    abilities: 'Lv1 Condemn (20), Lv2 Predict (50), Lv3 ABP Up (150), Lv4 Read Ahead (300) — 520 ABP total.',
     note: 'Raises the maximum Magic stat of Freelancer and Mime to 60 in GBA Advance, up from 57 in Pixel Remaster. You still have to equip ABP Up (+50% ABP) and Read Ahead.',
   },
   {
